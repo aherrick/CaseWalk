@@ -1,0 +1,19 @@
+{
+  "name": "casewalk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline 3D architectural tours",
+  "scripts": {
+    "test": "node build/test.mjs && node build/sample.mjs && node build/check-package.mjs",
+    "start": "node build/serve.mjs",
+    "offline": "node build/offline.mjs",
+    "assets": "node build/branding.cjs && node build/covers.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6"
+  }
+}

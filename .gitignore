@@ -1,0 +1,15 @@
+node_modules/
+build/tmp-*
+
+# Local settings and credentials
+.vscode/
+.claude/
+.env*
+*.pem
+*.key
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

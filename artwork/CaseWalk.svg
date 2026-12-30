@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200">
+<title>CaseWalk</title>
+<defs>
+ <linearGradient id="gold" x2=".32" y2="1"><stop stop-color="#ffdd50"/><stop offset="1" stop-color="#ffac00"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#2479c4"/><stop offset="1" stop-color="#10396f"/></linearGradient>
+ <linearGradient id="light" x2=".4" y2="1"><stop stop-color="#fff8d0"/><stop offset="1" stop-color="#ffca2a"/></linearGradient>
+</defs>
+<path fill="url(#blue)" d="M27 105Q27 99 33 94L94 46Q100 41 106 46L167 94Q173 99 173 105V165Q173 181 157 181H43Q27 181 27 165Z"/>
+<path fill="url(#blue)" d="M15 77L88 18Q100 8 112 18L132 34V25Q132 19 138 19H153Q159 19 159 25V56L185 77C194 85 183 100 173 92L100 33L27 92C17 100 6 85 15 77Z"/>
+<circle cx="96" cy="119" r="45" fill="#10233e"/>
+<path fill="url(#light)" d="M76 153V113a20 20 0 0 1 40 0V153Q97 165 76 153"/>
+<path fill="#bd6a0a" d="M76 151v-36l25-7v46l-9 5z"/>
+<circle fill="#fff5cd" cx="95" cy="132" r="2.7"/>
+<path d="M127 151L158 181" fill="none" stroke="#10233e" stroke-width="25" stroke-linecap="round"/>
+<path d="M127 150L158 180" fill="none" stroke="#ffb006" stroke-width="18" stroke-linecap="round"/>
+<circle cx="96" cy="119" r="44" fill="none" stroke="url(#gold)" stroke-width="11.5"/>
+</svg>

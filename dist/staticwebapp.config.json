@@ -1,0 +1,8 @@
+{
+  "mimeTypes": {
+    ".mjs": "text/javascript",
+    ".bin": "application/octet-stream",
+    ".webp": "image/webp",
+    ".ico": "image/x-icon"
+  }
+}
