@@ -11,7 +11,6 @@ for(const key of propertyIds){
   const link=document.createElement('a')
   link.className='property '+key
   link.href='?house='+key
-  link.setAttribute('aria-label','Enter '+title+', '+city+', '+month)
   link.innerHTML=`
     <picture class="cover">
       <source media="(max-width: 500px)" srcset="${cover}-760.webp">

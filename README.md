@@ -4,6 +4,8 @@
 
 <p align="center">Walk through six historic homes in 3D. Follow a guided route, jump to a room on the floor plan, or explore at your own pace.</p>
 
+<p align="center"><a href="https://red-sea-00c750910.3.azurestaticapps.net/"><strong>Explore CaseWalk</strong></a></p>
+
 | The Ramsey House | Fox Hollow Farm | The Borden House |
 | :--- | :--- | :--- |
 | ![Illustrated front of the Ramsey House in winter](dist/gallery/ramsey-760.webp) | ![Illustrated exterior of Fox Hollow Farm](dist/gallery/fox-760.webp) | ![Illustrated front of the Borden House](dist/gallery/borden-760.webp) |
@@ -14,7 +16,9 @@
 
 ## Take a first walk
 
-Open **CaseWalk.html** from a downloaded copy of this project in a browser that supports WebGL and JavaScript. The single file contains all six tours. Only the external references require an internet connection. Some phone file previews disable scripts.
+Open the [live gallery](https://red-sea-00c750910.3.azurestaticapps.net/) on a phone or desktop. It needs WebGL and JavaScript.
+
+To explore offline, download **CaseWalk.html** and open it in a browser. The single file contains all six tours. Only the external references require an internet connection. Some phone file previews disable scripts.
 
 Try **The Ramsey House → Walk to → Ransom note**. Follow the camera from the front walk to the rear staircase. Next, select **Wine cellar** to see how the route changes floors. At any point, stop walking and compare your position with the floor plan.
 

@@ -195,8 +195,8 @@ dialog strong{color:var(--ivory);font-weight:550}
 @media(max-width:24rem){
   nav{gap:.95rem}
   nav button{font-size:.88rem}
-  .wordmark{font-size:1.59rem}
-  .wordmark img{width:1.78rem;height:1.78rem}
+  .wordmark{font-size:min(1.59rem,7.95vw)}
+  .wordmark img{width:min(1.78rem,8.9vw);height:auto}
   .enter{padding:0 .7rem}
   [data-layout=list] .property{gap:.73rem}
   [data-layout=list] h2{font-size:1.25rem}

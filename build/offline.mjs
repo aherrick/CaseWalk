@@ -40,7 +40,7 @@ for(const [key,val] of Object.entries(imports)){
 const sheets={'gallery/home.css':read('gallery/home.css'),'style.css':read('style.css')}
 const script='<script>globalThis.embedded='+JSON.stringify(files)+';globalThis.sheets='+JSON.stringify(sheets)+';addEventListener("hashchange",()=>location.reload());</script>\n'+
  '<script type="importmap">'+JSON.stringify({imports})+'</script>\n<script type="module">import "cw/start.mjs"</script>'
-let html=read('index.html').replace(/<link rel="icon" href="favicon.ico".*\n/,'')
+let html=read('index.html').replace(/<link rel="icon" href="favicon-32.png".*\n/,'')
  .replace(/<link rel="apple-touch-icon".*\n/,'').replace(/<link rel="modulepreload".*\n/g,'')
  .replaceAll('href="./"','href="#home"').replaceAll('src="mark.svg"','src="'+data('image/svg+xml',bytes('mark.svg'))+'"')
  .replace('href="favicon.svg"','href="'+data('image/svg+xml',bytes('favicon.svg'))+'"')

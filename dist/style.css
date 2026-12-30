@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fffaf1;background:#171e27;--gold:#f5d197;--glass:rgba(18,26,34,.72);--edge:clamp(24px,3.25vw,62px);--bottom:clamp(25px,5.2vh,62px);color-scheme:dark}
+:root{font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fffaf1;background:#171e27;--gold:#f5d197;--shade:0 0 2px #060c15,0 0 5px #060c15,0 1px 12px #060c15cc;--glass:rgba(18,26,34,.72);--edge:clamp(24px,3.25vw,62px);--bottom:clamp(25px,5.2vh,62px);color-scheme:dark}
 body,html{margin:0;overflow:hidden;overscroll-behavior:none;height:100%}
 #stage,#scene,#vignette{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 #stage{overflow:hidden;isolation:isolate;background:linear-gradient(#202e42,#65534d)}
@@ -14,7 +14,7 @@ header{top:max(25px,calc(env(safe-area-inset-top) + 12px));z-index:4}
 header button,header a,footer button{pointer-events:auto}
 nav,#actions,.tool,.hints,.hints span,#brand,.eyebrow,#enter span,.subtle,.mapKey,.mapKey span,.dialogHead{display:flex;align-items:center}
 nav,#actions{gap:10px}
-#brand{color:inherit;text-decoration:none;font:normal 2.01rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em;gap:9px;text-shadow:0 1px 8px #05102456}
+#brand{color:inherit;text-decoration:none;font:normal 2.01rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em;gap:9px;text-shadow:var(--shade)}
 #brand img{width:38px;height:40px}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tool,#enter span,#compass{background:var(--glass);border:1px solid #e3e9ef52;box-shadow:0 3px 17px #00000012;color:#fffaf3;transition:background .16s}
@@ -26,7 +26,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 #enter:after{content:"";height:27px;width:1px;background:linear-gradient(#fbe0b296,#ffdda9);order:1}
 #enter i,#reticle{display:block;width:42px;height:16px;border-radius:50%;border:2px solid #fff5dd;order:2;box-shadow:0 0 0 5px #ffebc748,inset 0 0 0 6px #ffe7bc78}
 #reticle{position:absolute;transform:translate(-50%,-50%);pointer-events:none;width:30px;height:13px}
-footer{bottom:max(var(--bottom),calc(env(safe-area-inset-bottom) + 13px));align-items:flex-end;gap:12px;z-index:3;text-shadow:0 2px 18px #0008}
+footer{bottom:max(var(--bottom),calc(env(safe-area-inset-bottom) + 13px));align-items:flex-end;gap:12px;z-index:3;text-shadow:var(--shade)}
 .eyebrow{font-weight:600;font-size:.775rem;letter-spacing:.148em;text-transform:uppercase;gap:12px;color:#ffe0ad}
 .eyebrow svg{width:17px;height:19px;margin-right:-5px}
 .eyebrow b{width:3px;height:3px;border-radius:50%;background:currentColor}
@@ -52,7 +52,7 @@ a{color:#ffe0a9;text-underline-offset:3px}
 #about{width:min(555px,calc(100vw - 28px));padding:27px 29px}
 #about section{padding-top:9px;line-height:1.55}
 .levels{display:flex;border-radius:12px;background:#0e141b;padding:4px;margin-top:17px;gap:4px}
-.levels button{border-radius:9px;flex:1;color:#d8dee6;font-weight:550;font-size:.94rem;height:40px}
+.levels button{border-radius:9px;flex:1;color:#d8dee6;font-weight:550;font-size:.94rem;line-height:1.2;min-height:40px}
 .levels [aria-pressed=true]{background:#384554;color:#fff}
 #drawing svg{display:block;width:100%;height:min(49dvh,451px);stroke-width:.075;stroke:#aaa29a;stroke-linejoin:miter;stroke-linecap:butt}
 #drawing g.room{cursor:pointer}
@@ -126,7 +126,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 #landmark i{width:12px;height:12px;border-radius:50%;order:2;background:var(--gold);box-shadow:0 0 0 4px #1a1f24b3,0 0 0 5px #ffdfacac}
 #landmark svg,.date svg{width:18px;height:19px}
 #routeMessage{top:100px;left:50%;transform:translateX(-50%)}
-#history{left:max(var(--edge),env(safe-area-inset-left));top:max(94px,calc(env(safe-area-inset-top) + 81px));width:min(356px,calc(100% - 2 * var(--edge)));background:#131e29ef;color:#fffaf1;border:1px solid #fff3;border-radius:17px;box-shadow:0 7px 38px #0002;padding:18px 20px 14px;max-height:calc(100dvh - 246px);display:flex;flex-direction:column}
+#history{left:max(var(--edge),env(safe-area-inset-left));top:max(94px,calc(env(safe-area-inset-top) + 81px));width:min(356px,calc(100% - 2 * var(--edge)));background:#131e29ef;color:#fffaf1;border:1px solid #fff3;border-radius:17px;box-shadow:0 7px 38px #0002;padding:18px 20px 14px;max-height:calc(100dvh - 15.375rem);display:flex;flex-direction:column}
 #history>*{flex:none}
 .date{display:flex;align-items:center;text-transform:uppercase;letter-spacing:.1em;gap:7px;color:var(--gold);font-weight:600;font-size:.742rem}
 #history h2{margin:9px 0 6px;font-size:1.82rem}
@@ -165,7 +165,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 }
 @media(max-width:398px){
  :root{--edge:13px}
- #brand{font-size:1.37rem}#brand img{width:24px}
+ #brand{font-size:min(1.37rem,6.85vw)}#brand img{width:24px}
  #guideButton svg{display:none}
  #stopList .floor{display:none}
  #actions .tool{font-size:.863rem;padding:0 11px}
@@ -224,7 +224,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  .joystick #caption h1{margin:5px 0 0;font-size:clamp(1.89rem,8.45vw,2.59rem)}
  .joystick #actions{min-height:108px;justify-content:center}
  .joystick #actions button{min-height:44px}
- .joystick #history{max-height:calc(100dvh - 304px)}
+ .joystick #history{max-height:calc(100dvh - 19rem)}
  .eyebrow{font-size:clamp(.669rem,2.85vw,.76rem);letter-spacing:.083em}
  .levels button{font-size:.868rem}
  #guide,#map{max-height:calc(100dvh - max(24px,env(safe-area-inset-bottom)) - max(24px,env(safe-area-inset-top)))}
@@ -235,7 +235,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  .joystick #movePad{width:94px;height:94px}
  .joystick #actions{min-height:94px}
  .joystick #actions button{min-height:41px}
- .joystick #history{top:max(69px,calc(env(safe-area-inset-top) + 62px));max-height:calc(100dvh - 260px)}
+ .joystick #history{top:max(69px,calc(env(safe-area-inset-top) + 62px));max-height:calc(100dvh - 16.25rem)}
  .joystick #caption h1{font-size:1.78rem}
  .levels button{font-size:.79rem}
  #actions .tool{height:41px;padding:0 10px;font-size:.827rem}
@@ -273,8 +273,8 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  .joystick #history{max-height:42dvh;padding:10px 13px 8px}
 }
 @media(max-height:525px) and (orientation:landscape){
- #history{left:max(14px,env(safe-area-inset-left));top:58px;width:46vw;max-height:calc(100dvh - 163px)}
- .joystick #history{max-height:calc(100dvh - 176px)}
+ #history{left:max(14px,env(safe-area-inset-left));top:58px;width:46vw;max-height:calc(100dvh - 10.1875rem)}
+ .joystick #history{max-height:calc(100dvh - 11rem)}
  #history .date{display:none}
  #history h2{margin-top:0}
 }
