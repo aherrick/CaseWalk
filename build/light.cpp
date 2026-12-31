@@ -86,7 +86,8 @@ int main(int argc, char**argv){
   int nr=f.w*f.h>15?12:5;
   for(int j=0;j<f.h;j++)for(int i=0;i<f.w;i++){
     float u=f.w==1?.5f:(.21f+i)/(f.w-.58f),w=f.h==1?.5f:(.21f+j)/(f.h-.58f);
-    V p=(f.a*(1-u)+f.b*u)*(1-w)+(f.d*(1-u)+f.c*u)*w+norm*.012f;
+    // The same two triangles the page draws, so light lands where it was sampled.
+    V p=(u>w?f.a+(f.b-f.a)*u+(f.c-f.b)*w:f.a+(f.c-f.d)*u+(f.d-f.a)*w)+norm*.012f;
     int hit=0;
     for(int k=0;k<nr;k++)if(blocked(p,dirs[(k*7)%16],k%2?.39f:1.03f,f.g==2))hit++;
     float occ=1-.54f*hit/nr;
