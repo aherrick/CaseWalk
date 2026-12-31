@@ -4,13 +4,17 @@ import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
 import {prepare,stride,builder} from '../dist/assemble.mjs'
 if(!process.argv[2]){
+ globalThis.location=new URL('../dist/',import.meta.url)
  const {cases,propertyIds,hasTour}=await import('../dist/cases.mjs')
  assert.equal(hasTour,false,'the root should open the gallery')
  assert.deepEqual([...propertyIds].sort(),Object.keys(cases).sort())
- for(const query of ['?house=invalid','?house=constructor','?house=']){
-   globalThis.location=new URL('https://example.org/'+query)
-   const page=await import('../dist/cases.mjs'+query)
-   assert.equal(page.hasTour,false,'unknown property should open the gallery')
+ const {page}=await import('./pages.mjs')
+ for(const id of propertyIds)assert.equal(readFileSync('dist/'+id+'/index.html','utf8'),page(id),'run npm run offline')
+ for(const name of ['casewalk',...propertyIds]){
+   // The frame header of a progressive JPEG holds its height, then its width.
+   const image=readFileSync('dist/share/'+name+'.jpg'),frame=image.indexOf(Buffer.from([255,194,0,17]))
+   assert.deepEqual([image.readUInt16BE(frame+7),image.readUInt16BE(frame+5)],[1200,630],name)
+   assert.ok(image.length<200000,name)
  }
  const files=['index.html','mark.svg','start.mjs','layout.mjs','landmarks.mjs','cases.mjs','gallery/home.css','gallery/home.mjs','gallery/preview.mjs','gallery/plans.mjs','gallery/domicile.svg']
  for(const width of [760,1200]){
@@ -27,7 +31,7 @@ if(!process.argv[2]){
  process.exit()
 }
 const id=process.argv[2]
-globalThis.location=new URL('https://example.org/?house='+id)
+globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {navigation,views,viewpoint,subject,ground,route,waypoints,staircase,upperFlight}=await import('../dist/nav.mjs')
 const {project,clearOf}=await import('../dist/render.mjs')
 const {key,site,hasTour}=await import('../dist/cases.mjs')

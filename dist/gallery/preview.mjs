@@ -1,4 +1,4 @@
-import {cases,propertyIds} from '../cases.mjs'
+import {cases,propertyIds,address} from '../cases.mjs'
 import {plans} from './plans.mjs'
 
 // A marker walks the main floor of each house in turn and lights the rooms it
@@ -22,7 +22,7 @@ function open(id){
     '<g class="walls">'+walls.map(wall=>`<path pathLength="1" style="--from:${wall[0]/1280}" d="${line(wall)}"/>`).join('')+'</g>'+
     '<path class="trail"/><g class="marker"><circle r="30"/><circle r="12"/></g>'
   trail=plan.querySelector('.trail');marker=plan.querySelector('.marker')
-  link.href='?house='+id
+  link.href=address(id)
   title.textContent=name
   place.textContent=city
   preview.classList.remove('leaving')

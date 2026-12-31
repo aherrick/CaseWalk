@@ -138,9 +138,12 @@ export const cases={
 }
 // Keep the cover gallery and the in-tour picker in the same order.
 export const propertyIds=[...new Set(['ramsey','fox',...Object.keys(cases)])].filter(id=>Object.hasOwn(cases,id))
-const selection=new URLSearchParams(globalThis.location?.search).get('house')
-export const hasTour=Object.hasOwn(cases,selection)
-export const key=hasTour?selection:'ramsey'
+// Each tour has its own page under the gallery, so a shared link shows that house.
+export const gallery=new URL('./',import.meta.url).href
+export const address=id=>gallery+id+'/'
+const selection=propertyIds.find(id=>globalThis.location?.href.includes(address(id)))
+export const hasTour=Boolean(selection)
+export const key=selection||'ramsey'
 export const site=cases[key],ramsey=key==='ramsey',stair=site.stair||{l:50,r:51,start:49,end:50}
 export const direction=Math.sign(stair.end-stair.start)
 export const roads=ramsey?boulder:[[-7,.01,4.5,15,0,'Front walk'],...site.rooms]

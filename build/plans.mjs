@@ -42,7 +42,7 @@ export async function plan(mesh){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const id=process.argv[2]
  if(id){
-  globalThis.location=new URL('https://example.org/?house='+id)
+  globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
   const raw=gunzipSync(readFileSync('dist/'+(id==='ramsey'?'house':id)+'.bin'))
   console.log(JSON.stringify(await plan(JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0))))))
  }else{

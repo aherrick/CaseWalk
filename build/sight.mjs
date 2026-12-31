@@ -12,7 +12,7 @@ if(!id){
  for(const {stdout} of await Promise.all(propertyIds.map(run)))process.stdout.write(stdout)
  process.exit()
 }
-globalThis.location=new URL('https://example.org/?house='+id)
+globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {navigation,ground,loc}=await import('../dist/nav.mjs')
 const {hidden}=await import('../dist/render.mjs')
 const {roads,stair,site,ramsey}=await import('../dist/cases.mjs')

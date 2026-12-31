@@ -6,7 +6,7 @@ async function fallback(key){
 export async function loadMesh(key='ramsey'){
  if(!window.DecompressionStream)return fallback(key)
  try{
-  const res=await fetch(key==='ramsey'?'house.bin':key+'.bin')
+  const res=await fetch(new URL((key==='ramsey'?'house':key)+'.bin',import.meta.url))
   if(!res.ok)throw Error('Missing mesh')
   const buffer=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const p=new DataView(buffer).getUint32(0,true)

@@ -6,8 +6,8 @@
   "scripts": {
     "test": "node build/test.mjs && node build/sample.mjs && node build/check-package.mjs",
     "start": "node build/serve.mjs",
-    "offline": "node build/offline.mjs",
-    "assets": "node build/branding.cjs && node build/covers.cjs"
+    "offline": "node build/pages.mjs && node build/offline.mjs",
+    "assets": "node build/branding.cjs && node build/covers.cjs && node build/share.mjs"
   },
   "engines": {
     "node": ">=24"

@@ -7,7 +7,7 @@ if(!process.argv[2]){
  process.exit()
 }
 const key=process.argv[2]
-globalThis.location=new URL('https://example.org/?house='+key)
+globalThis.location=new URL('../dist/'+key+'/',import.meta.url)
 const {navigation,views,viewpoint,loc}=await import('../dist/nav.mjs')
 const {noteFor,roomView}=await import('../dist/notes.mjs')
 const {site,roads}=await import('../dist/cases.mjs')

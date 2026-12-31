@@ -20,19 +20,18 @@ const scripts=['','gallery/'].flatMap(dir=>readdirSync('dist/'+dir).filter(f=>f.
 for(let path of scripts){
  let code=read(path)
  switch(path){
-  case 'cases.mjs':code=code.replace('globalThis.location?.search','location.hash.slice(1)');break
+  case 'cases.mjs':code=code.replace("new URL('./',import.meta.url).href","'#home'").replace("gallery+id+'/'","'#house='+id");break
   case 'start.mjs':
-   code=code.slice(0,code.indexOf('function preload'))+
+   code=code.slice(0,code.indexOf('const local'))+
    'function preload(){}\nfunction styles(path){const style=document.createElement("style");style.textContent=globalThis.sheets[path];document.head.appendChild(style)}\n'+code.slice(code.indexOf('async function openPage'))
    break
-  case 'mesh.mjs':code=code.replace('await fetch(key===','await fetch(globalThis.embedded[key===').replace("key+'.bin')","key+'.bin'])");break
-  case 'app.mjs':code=code.replace("i.src=s+'.webp'","i.src=globalThis.embedded[s+'.webp']");break
+  case 'mesh.mjs':code=code.replace(/new URL\((.*\.bin'),import\.meta\.url\)/,'globalThis.embedded[$1]');break
+  case 'app.mjs':code=code.replace("new URL(s+'.webp',import.meta.url)","globalThis.embedded[s+'.webp']");break
   case 'gallery/home.mjs':
    code=code.replace(/<source media=[\s\S]*?alt=""/,'<img src="$'+'{globalThis.embedded[cover]}" alt=""')
    break
  }
- code=code.replaceAll('?house=','#house=').replaceAll('href="./"','href="#home"')
-  .replace(/(['"])(\.\.?\/[\w/-]+\.mjs)\1/g,(match,quote,file)=>"'cw/"+posix.join(posix.dirname(path),file)+"'")
+ code=code.replace(/(['"])(\.\.?\/[\w/-]+\.mjs)\1/g,(match,quote,file)=>"'cw/"+posix.join(posix.dirname(path),file)+"'")
  imports['cw/'+path]=data('text/javascript',Buffer.from(code))
 }
 for(const [key,val] of Object.entries(imports)){
@@ -43,6 +42,7 @@ const sheets={'gallery/home.css':read('gallery/home.css'),'style.css':read('styl
 const script='<script>globalThis.embedded='+JSON.stringify(files)+';globalThis.sheets='+JSON.stringify(sheets)+';addEventListener("hashchange",()=>location.reload());</script>\n'+
  '<script type="importmap">'+JSON.stringify({imports})+'</script>\n<script type="module">import "cw/start.mjs"</script>'
 let html=read('index.html').replace(/<link rel="icon" href="favicon-32.png".*\n/,'')
+ .replace(/<(?:link rel="canonical"|meta (?:property="og|name="twitter):).*\n/g,'')
  .replace(/<link rel="apple-touch-icon".*\n/,'').replace(/<link rel="modulepreload".*\n/g,'')
  .replaceAll('href="./"','href="#home"').replaceAll('src="mark.svg"','src="'+data('image/svg+xml',bytes('mark.svg'))+'"')
  .replace('src="gallery/domicile.svg"','src="'+data('image/svg+xml',bytes('gallery/domicile.svg'))+'"')

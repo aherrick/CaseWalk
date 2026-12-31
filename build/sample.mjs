@@ -4,7 +4,7 @@ if(!id){
  for(const k of (await import(base+'cases.mjs')).propertyIds)execFileSync(process.execPath,['build/sample.mjs',k],{stdio:'inherit'})
  process.exit()
 }
-globalThis.location=new URL('https://example.org/?house='+id)
+globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {model}=await import(base+'world.mjs'),{builder}=await import(base+'assemble.mjs')
 const house=model(await builder(id))
 const {navigation,waypoints,route,viewpoint}=await import(base+'nav.mjs')

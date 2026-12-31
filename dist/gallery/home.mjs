@@ -1,4 +1,4 @@
-import {cases,propertyIds} from '../cases.mjs'
+import {cases,propertyIds,address} from '../cases.mjs'
 import './preview.mjs'
 
 const properties=document.querySelector('.properties')
@@ -12,7 +12,7 @@ for(const key of propertyIds){
   const cover='gallery/'+key
   const link=document.createElement('a')
   link.className='property '+key
-  link.href='?house='+key
+  link.href=address(key)
   link.innerHTML=`
     <picture class="cover">
       <source media="(max-width: 500px)" srcset="${cover}-760.webp">

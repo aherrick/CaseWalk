@@ -47,7 +47,7 @@ From the directory containing this README, use Node.js 24. No install step is ne
 npm start
 ```
 
-Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Links use `?house=ramsey`, `?house=fox`, `?house=borden`, `?house=moore`, `?house=petersen` or `?house=james`. The portable build uses the same IDs with `#house=`.
+Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Each tour has its own address, such as `/ramsey/`, so a shared link shows that house. The IDs are `ramsey`, `fox`, `borden`, `moore`, `petersen` and `james`. The portable build uses them with `#house=`.
 
 ## Development
 
@@ -57,6 +57,7 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 | --- | --- |
 | Landing page and covers | `dist/gallery/`, `dist/start.mjs`, `artwork/` |
 | Floor plans on the landing page | `build/plans.mjs`, `dist/gallery/preview.mjs` |
+| Shared link previews | `dist/index.html`, `build/pages.mjs`, `build/share.mjs` |
 | Property records, references and room notes | `dist/cases.mjs`, `dist/landmarks.mjs`, `dist/notes.mjs` |
 | Guided stops and floor plan | `dist/guide.mjs`, `dist/app.mjs` |
 | Movement, doors and stairs | `dist/nav.mjs`, `dist/stick.mjs`, `dist/app.mjs` |
@@ -66,13 +67,15 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 
 Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 50 openings in both directions, 759 ordered routes across 57 viewpoints, 624 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
 
-After editing the source, run `npm run offline` followed by `npm test`. Keep the regenerated **CaseWalk.html** with the source.
+After editing the source, run `npm run offline` followed by `npm test`. The first command copies `dist/index.html` to a page for each tour and rebuilds **CaseWalk.html**. Commit both with the source.
+
+The site's address appears in the tags at the top of `dist/index.html`. If it moves, change it there and run `npm run offline` again.
 
 A push to `main` runs the tests, then publishes only **dist/** to Azure Static Web Apps.
 
 ### Regenerate assets
 
-Run `npm install` for the optional artwork and lighting tools. **npm run assets** regenerates covers and icons. **node build/art.cjs** rebuilds material and foliage textures.
+Run `npm install` for the optional artwork and lighting tools. **npm run assets** regenerates covers, icons and link preview images. **node build/art.cjs** rebuilds material and foliage textures.
 
 For geometry changes, keep the visible mesh and collision bounds aligned. Register new openings with the clearance tests. The sight-line test reports any gap in a wall and any exterior surface left inside a room. Rebuild the affected property in Linux or WSL with a C++17 compiler and OpenMP. Substitute the appropriate property ID for `ramsey`.
 

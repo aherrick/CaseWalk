@@ -386,7 +386,7 @@ async function start(){
  $('room').textContent=site.title;$('place').textContent=site.city;$('period').textContent=site.month
  document.title='CaseWalk · '+site.title
  const images=Promise.all(['surfaces',ramsey?'illumination':key+'-illumination','foliage'].map(s=>new Promise((resolve,reject)=>{
-  let i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Unable to load the room textures.'));i.src=s+'.webp'
+  let i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Unable to load the room textures.'));i.src=new URL(s+'.webp',import.meta.url)
  })))
  house=await loadMesh(key);house.daylight=!ramsey;house.pool=key==='fox';nav=navigation(house)
  draw=renderer(canvas,house,await images)

@@ -1,5 +1,5 @@
 import {noteFor,roomView} from './notes.mjs'
-import {site,key,cases,ramsey,propertyIds} from './cases.mjs'
+import {site,key,cases,ramsey,propertyIds,gallery,address} from './cases.mjs'
 import {subject,viewpoint,views,waypoints} from './nav.mjs'
 const $=id=>document.getElementById(id),guide=$('guide'),card=$('history'),pin=$('landmark'),map=$('map')
 const stopFor=id=>site.stops.find(e=>e[0]===id)
@@ -135,8 +135,8 @@ export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}
  $('stopList').innerHTML='<p class="guideHint">Choose a stop to walk there from your current position.</p>'+site.stops.map(([id,label,desc])=>'<button data-stop="'+id+'"><span class="num">'+svg('flag')+'</span><span class="itemName"><strong>'+label+'</strong><small>'+desc+'</small></span><span class="floor">'+(viewpoint(id).f?site.floors[viewpoint(id).f]:'Main')+'</span></button>').join('')+'<button class="subtle" id="frontWalk">'+svg('door')+'Return to front walk</button>'
  for(const el of $('stopList').querySelectorAll('[data-stop]'))el.onclick=()=>visit(stopFor(el.dataset.stop))
  $('frontWalk').onclick=()=>{guide.close();jump(viewpoint('front'))}
- $('caseList').innerHTML=propertyIds.map(id=>{const c=cases[id];return '<a href="?house='+id+'" '+(id===key?'aria-current="page"':'')+'><svg class="houseLine" viewBox="0 0 64 40"><path d="'+houses[id]+'"/></svg><span class="itemName"><strong>'+c.title+'</strong><small>'+c.city+' · '+c.month.slice(-4)+'</small></span>'+(id===key?svg('check'):'')+'</a>'}).join('')
- $('caseList').insertAdjacentHTML('beforeend','<a href="./" class="allProperties">'+svg('grid')+'All properties</a>')
+ $('caseList').innerHTML=propertyIds.map(id=>{const c=cases[id];return '<a href="'+address(id)+'" '+(id===key?'aria-current="page"':'')+'><svg class="houseLine" viewBox="0 0 64 40"><path d="'+houses[id]+'"/></svg><span class="itemName"><strong>'+c.title+'</strong><small>'+c.city+' · '+c.month.slice(-4)+'</small></span>'+(id===key?svg('check'):'')+'</a>'}).join('')
+ $('caseList').insertAdjacentHTML('beforeend','<a href="'+gallery+'" class="allProperties">'+svg('grid')+'All properties</a>')
  $('caseList').querySelector('[aria-current]').onclick=e=>{e.preventDefault();show(false)}
  $('guideButton').onclick=()=>show(false)
  $('walkTab').onclick=()=>show(false)
