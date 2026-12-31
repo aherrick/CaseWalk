@@ -8,6 +8,10 @@ if(!process.argv[2]){
  const {cases,propertyIds,hasTour}=await import('../dist/cases.mjs')
  assert.equal(hasTour,false,'the root should open the gallery')
  assert.deepEqual([...propertyIds].sort(),Object.keys(cases).sort())
+ for(const [path,opens] of [['ramsey/',true],['fox',true],['james?from=chat',true],['nowhere/',false]]){
+   globalThis.location=new URL('../dist/'+path,import.meta.url)
+   assert.equal((await import('../dist/cases.mjs?'+path)).hasTour,opens,path)
+ }
  const {page}=await import('./pages.mjs')
  for(const id of propertyIds)assert.equal(readFileSync('dist/'+id+'/index.html','utf8'),page(id),'run npm run offline')
  for(const name of ['casewalk',...propertyIds]){

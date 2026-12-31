@@ -20,7 +20,7 @@ const scripts=['','gallery/'].flatMap(dir=>readdirSync('dist/'+dir).filter(f=>f.
 for(let path of scripts){
  let code=read(path)
  switch(path){
-  case 'cases.mjs':code=code.replace("new URL('./',import.meta.url).href","'#home'").replace("gallery+id+'/'","'#house='+id");break
+  case 'cases.mjs':code=code.replace("new URL('./',import.meta.url).href","'#home'").replace("gallery+id+'/'","'#house='+id").replace("href.replace(/[?#]|$/,'/')",'hash');break
   case 'start.mjs':
    code=code.slice(0,code.indexOf('const local'))+
    'function preload(){}\nfunction styles(path){const style=document.createElement("style");style.textContent=globalThis.sheets[path];document.head.appendChild(style)}\n'+code.slice(code.indexOf('async function openPage'))

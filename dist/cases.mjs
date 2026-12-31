@@ -141,7 +141,8 @@ export const propertyIds=[...new Set(['ramsey','fox',...Object.keys(cases)])].fi
 // Each tour has its own page under the gallery, so a shared link shows that house.
 export const gallery=new URL('./',import.meta.url).href
 export const address=id=>gallery+id+'/'
-const selection=propertyIds.find(id=>globalThis.location?.href.includes(address(id)))
+// Hosts and chat apps may drop the last slash or add a query.
+const selection=propertyIds.find(id=>globalThis.location?.href.replace(/[?#]|$/,'/').startsWith(address(id)))
 export const hasTour=Boolean(selection)
 export const key=selection||'ramsey'
 export const site=cases[key],ramsey=key==='ramsey',stair=site.stair||{l:50,r:51,start:49,end:50}

@@ -10,7 +10,7 @@ createServer(async(req,res)=>{
  try{
   // URL parsing resolves ../ segments, so a request cannot leave dist/.
   let {pathname}=new URL(req.url,'http://localhost')
-  if(pathname.endsWith('/'))pathname+='index.html'
+  if(!extname(pathname))pathname=pathname.replace(/\/?$/,'/index.html')
   const body=await readFile(new URL('../dist'+pathname,import.meta.url))
   res.writeHead(200,{'content-type':types[extname(pathname)]||'application/octet-stream'}).end(body)
  }catch{
