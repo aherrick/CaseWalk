@@ -10,13 +10,20 @@ export function prepare(build){
  const groups=new Map()
  function batch(g,m,d,p){
   const key=m*100+g*10+d
-  let x=p[0],z=p[2],s=g===2?6:3.8
+  let x=p[0],z=p[2],s=g===2||g===4?6:3.8
   let cell=key+':'+(d||m===3?'fixed':Math.floor(x/s)+':'+Math.floor(z/s))
   if(!groups.has(cell))groups.set(cell,{key,g,m,d,items:[],lo:[100,100,100],hi:[-100,-100,-100]})
   return groups.get(cell).items
  }
- house.faces.forEach(f=>batch(f.group,f.i>=16?2:1,f.door,f.p[0]).push(f))
- house.glows.forEach(f=>batch(f.group,3,f.door,[f.x,f.y,f.z]).push(f))
+ // Some of the exterior passes through the rooms. Those surfaces become layer 4,
+ // which is drawn only from outside.
+ const crosses=p=>house.rooms.some(room=>[0,1,2].every(k=>{
+  const v=p.map(q=>q[k]),inset=k===1?.01:.08
+  return Math.max(...v)>room[k]+inset&&Math.min(...v)<room[k+3]-inset
+ }))
+ const layer=(f,p)=>f.group===2&&!f.door&&crosses(p)?4:f.group
+ house.faces.forEach(f=>batch(layer(f,f.p),f.i>=16?2:1,f.door,f.p[0]).push(f))
+ house.glows.forEach(f=>{const p=[f.x,f.y,f.z];batch(layer(f,[p]),3,f.door,p).push(f)})
  let count=house.faces.length+house.glows.length+1
  let data=new Uint8Array(count*stride*4),idx=0,A=new Int16Array(data.buffer)
  let min,max

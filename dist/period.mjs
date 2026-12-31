@@ -19,9 +19,9 @@ export function period(id,api,parts){
   }
  }
  for(let i=0;i<35;i++){
-  const a=i*2*PI/35,x=sin(a)*19,z=6+cos(a)*19
+  const a=i*2*PI/35,x=sin(a)*19,z=6+cos(a)*(cos(a)<0?33:19)
   banner(x,4,z,13,11,1,-a,'c8de9c',1.19)
-  if(!city)banner(x,4.53,z,12,13,2,-a,'9bb171',1.07)
+  if(!city)banner(x+sin(a)*.3,4.53,z+cos(a)*.3,12,13,2,-a,'9bb171',1.07)
  }
  for(let [x,z] of (city?[[-6.53,3.67],[5.96,3.7],[2.63,15.44],[-9.54,15.26]]:[[-6.5,1.84],[6,.61],[-9,-4],[7.38,7.42],[-8.1,9.24],[1.44,14.96]])){
   beam([x,yard,z],[x+.18,5.81,z],.241,timber,9,.114)
@@ -46,7 +46,7 @@ export function period(id,api,parts){
   for(const [mid,w,bottom,height,m] of [[-9.36,7.6,yard,9.36,stone],[5.62,7.64,yard,9.87,tex(1,'dab299',1.86)],[-1.88,7.36,H-.02,6.54,red]]){
    const main=mid===-1.88,T=bottom+height
    box(mid,bottom,-.019,w,height,.293,m)
-   for(const [d,t] of [[.114,.199],[.043,.21],[-.518,.092]])box(mid,T+t,.128,w+.163,.12,d+.382,stone)
+   for(const [d,t] of [[.114,.199],[.043,.21],[-.246,.092]])box(mid,T+t,.128,w+.163,.12,d+.382,stone)
    for(let i=0;i<13;i++)box(mid-w*.45+w*.9*i/12,T-.457,.263,.161,.563,.32,trim)
    for(let j=0;j<3;j++){
     const x=mid+(j-1)*w*.293
@@ -62,12 +62,12 @@ export function period(id,api,parts){
    box(x,-.919,.195,1.135,.76,.08,iron)
    for(let j=0;j<5;j++)box(x+(j-2)*.194,-.91,.245,.127,.717,.009,'6a625d')
   }
-  for(let [a,b] of [[-5.56,-.594],[.594,1.8]])box((a+b)/2,yard,-.017,b-a,H-yard,.294,red)
+  for(let [a,b] of [[-5.56,-.594],[.594,1.8]])box((a+b)/2,yard,-.012,b-a,H-yard,.294,red)
   box(0,2.28,.024,1.232,H-2.28,.219,red)
   box(0,2.296,.195,1.113,.312,.102,light)
-  for(let k of [-1,1])box(k*.186,2.296,.273,.032,.312,.045,trim)
+  for(let k of [-1,1])box(k*.186,2.384,.273,.032,.224,.045,trim)
   box(0,2.651,.231,1.663,.192,.427,stone)
-  box(0,2.842,.209,1.785,.094,.558,trim)
+  box(0,2.842,.222,1.785,.094,.558,trim)
   box(0,yard,.46,1.808,-yard,.929,stone)
   stairs(1.771,7,.895,.259,stone,trim)
   for(const x of [-.837,.837]){
@@ -82,7 +82,7 @@ export function period(id,api,parts){
   box(-3.3,yard+.974,1.112,4.631,.049,.061,iron)
  }else{
   siding(-3.24,-.604,.133,yard,3.644);siding(.604,3.24,.133,yard,3.644)
-  siding(-.604,.604,.133,2.224,.747)
+  siding(-.604,.604,.133,2.236,.735)
   for(let x of [-3.23,3.23])box(x,yard,-3.45,.156,3.65,7.04,trim)
   for(let x of [-1.88,1.88])sash(x,.668,.215,1.079,1.528,1,true)
   gable(0,.191,2.955,3.237,1.863,9.3)

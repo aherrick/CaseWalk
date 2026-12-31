@@ -20,15 +20,24 @@ export const home=()=>({x:-3.54,z:11.92,f:0,a:.131,p:.186})
 export function navigation(house){
  const occ=house.blocks,ok=new Uint8Array(N*(ramsey?4:site.stair?2:1)),prev=new Int32Array(N),queue=new Int32Array(N)
  const R=.16
+ // A round footprint lets a shoulder clear the corner of a door frame.
+ function clear(x,z,f){
+  for(const b of occ){
+   if(b[4]!==f||x<=b[0]-R||z<=b[1]-R||x>=b[2]+R||z>=b[3]+R)continue
+   const dx=Math.max(b[0]-x,0,x-b[2]),dz=Math.max(b[1]-z,0,z-b[3])
+   if(dx*dx+dz*dz<R*R)return false
+  }
+  return true
+ }
  function free(x,z,f){
   if(f===5){
    const d=Math.hypot(x-winding.x,z-winding.z)
-   return x>3.837&&d>.313&&d<1.108&&x<5.774&&Math.abs(z-winding.z)<.945
+   return x>3.837&&d>.313&&d<(x<4.2?1.108:.87)
   }
   if(f===2||f===4)return x>=l+.256&&x<=r-.256&&alongStair(z)>0&&alongStair(z)<1
   if(f===0&&z>0&&!(key==='moore'&&z<=1.78&&x< -1.05)){
-   if(key==='moore'&&z<1.81)return x<3.2&&(x>-.805||x>=-1.05&&z>=.333&&z<=1.103)&&(z>.26||Math.abs(x)<.405)
-   if(z<.23&&Math.abs(x)>.405)return false
+   if(z<.44&&Math.abs(x)>.405||!clear(x,z,f))return false
+   if(key==='moore'&&z<1.81)return x<3.2&&(x>-.805||x>=-1.05&&z>=.333&&z<=1.103)
    if(key==='petersen'&&z<2.74&&Math.abs(x)>.609)return false
    if(key==='james'&&z<2.99&&Math.abs(x)>.826)return false
    return z<14.88&&(Math.abs(x+.036*Math.max(0,z-2)**2)<.932||Math.hypot(x,z)<2.21&&z>.28)
@@ -41,14 +50,7 @@ export function navigation(house){
   for(let i=1;i<roads.length;i++){
     const q=roads[i]
     if(q[4]!==f||x<q[0]-.005||x>q[2]+.005||z<q[1]-.005||z>q[3]+.005)continue
-    for(let j=0;j<occ.length;j++){
-      let b=occ[j]
-      if(b[4]!==f||x<=b[0]-R||z<=b[1]-R||x>=b[2]+R||z>=b[3]+R)continue
-      // A round footprint lets a shoulder clear the corner of a door frame.
-      let dx=Math.max(b[0]-x,0,x-b[2]),dz=Math.max(b[1]-z,0,z-b[3])
-      if(dx*dx+dz*dz<R*R)return false
-    }
-    return true
+    return clear(x,z,f)
   }
   return false
  }
@@ -147,9 +149,14 @@ export function navigation(house){
    if(straight(start,end))return [end]
    if(start.f!==end.f||inFlight(start.f))return []
    init()
-   const base=start.f*N,src=ix(start.x,start.z,0),goal=ix(end.x,end.z,0)
-   let best=src,score=Infinity,tail=1
-   prev.fill(-1);prev[src]=src;queue[0]=src
+   const base=start.f*N,near=ix(start.x,start.z,0),goal=ix(end.x,end.z,0)
+   let best=-1,score=Infinity,tail=0
+   prev.fill(-1)
+   // Set out from every cell within a short step, so a tight corner has a way out.
+   for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){
+    const i=near+dx+dz*W
+    if(ok[base+i]&&straight(start,read(base+i))){prev[i]=i;queue[tail++]=i}
+   }
    for(let head=0;head<tail;head++){
      let i=queue[head],{x,z}=read(i)
      let ds=(x-end.x)**2+(z-end.z)**2
@@ -164,7 +171,7 @@ export function navigation(house){
    }
    let steps=[]
    if(score>.24)return []
-   for(let i=best;i!==src;i=prev[i])steps.push(read(i+base))
+   for(let i=best;steps.push(read(i+base)),prev[i]!==i;)i=prev[i]
    let p=start,result=[]
    while(steps.length){
     let j=steps.length-1,lo=0

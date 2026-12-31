@@ -1,0 +1,93 @@
+// Look around every room, up the stairs and in from the porch at the geometry a
+// visitor sees. No wall may show the sky or the outside of the house, and nothing
+// may change outdoors when the interior starts to be drawn.
+import assert from 'node:assert/strict'
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
+import {prepare,builder,stride} from '../dist/assemble.mjs'
+const id=process.argv[2]
+if(!id){
+ const {propertyIds}=await import('../dist/cases.mjs')
+ const run=k=>promisify(execFile)(process.execPath,['build/sight.mjs',k])
+ for(const {stdout} of await Promise.all(propertyIds.map(run)))process.stdout.write(stdout)
+ process.exit()
+}
+globalThis.location=new URL('https://example.org/?house='+id)
+const {navigation,ground,loc}=await import('../dist/nav.mjs')
+const {hidden}=await import('../dist/render.mjs')
+const {roads,stair,site,ramsey}=await import('../dist/cases.mjs')
+const mesh=prepare(await builder(id)),nav=navigation(mesh),pool=id==='fox'
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const bounds=(list,of)=>[0,1,2].map(k=>[Math.min(...list.map(v=>of(v,k,0))),Math.max(...list.map(v=>of(v,k,1)))])
+// Two triangles for each solid quad. Leaves count only where they pass through a room.
+const xyz=new Int16Array(mesh.data.buffer),triangles=[]
+for(const call of mesh.calls){
+ if(call.m===3||call.m===2&&call.g!==4)continue
+ for(let q=call.start;q<call.end;q++){
+  const p=[0,1,2,3].map(i=>[0,1,2].map(k=>xyz[(q*4+i)*stride/2+k]/640))
+  for(const [a,b,c] of [[p[0],p[1],p[2]],[p[0],p[2],p[3]]])triangles.push({call,a,u:sub(b,a),v:sub(c,a),box:bounds([a,b,c],(v,k)=>v[k])})
+ }
+}
+function tree(list){
+ const box=[0,1,2].map(k=>[1e9,-1e9])
+ for(const t of list)for(let k=0;k<3;k++){box[k][0]=Math.min(box[k][0],t.box[k][0]);box[k][1]=Math.max(box[k][1],t.box[k][1])}
+ if(list.length<7)return {box,list}
+ const size=box.map(([a,b])=>b-a),k=size.indexOf(Math.max(...size)),mid=list.length>>1
+ list.sort((a,b)=>a.box[k][0]+a.box[k][1]-b.box[k][0]-b.box[k][1])
+ return {box,halves:[tree(list.slice(0,mid)),tree(list.slice(mid))]}
+}
+const root=tree(triangles)
+// The first surface along a ray, among those the test accepts.
+function look(o,d,test){
+ let far=1e9,hit=null
+ const stack=[root]
+ while(stack.length){
+  const node=stack.pop()
+  let near=0,end=far
+  for(let k=0;k<3;k++){
+   const s=(node.box[k][0]-o[k])/(d[k]||1e-12),t=(node.box[k][1]-o[k])/(d[k]||1e-12)
+   near=Math.max(near,Math.min(s,t));end=Math.min(end,Math.max(s,t))
+  }
+  if(near>end+1e-6)continue
+  if(node.halves){stack.push(...node.halves);continue}
+  for(const t of node.list){
+   if(!test(t.call))continue
+   const h=cross(d,t.v),det=dot(t.u,h)
+   if(Math.abs(det)<1e-9)continue
+   const s=sub(o,t.a),q=cross(s,t.u),i=dot(s,h)/det,j=dot(d,q)/det,r=dot(t.v,q)/det
+   if(i>=-1e-6&&j>=-1e-6&&i+j<=1+1e-6&&r>.02&&r<far){far=r;hit=t.call}
+  }
+ }
+ return hit&&{call:hit,at:o.map((v,k)=>v+d[k]*far)}
+}
+const rays=Array.from({length:240},(_,i)=>{
+ const y=-.9+1.85*(i+.5)/240,a=i*2.399963,r=Math.sqrt(1-y*y)
+ return [r*Math.cos(a),y,r*Math.sin(a)]
+})
+const eye=(x,z,f)=>[x,ground(x,z,f)+1.584,z],faults=[]
+const note=(what,room,o,p)=>faults.push(what+' from '+room+' '+o.map(v=>v.toFixed(2))+(p?' at '+p.map(v=>v.toFixed(2)):''))
+const spots=[]
+for(const [a,b,c,d,f] of roads.slice(1))if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f)&&z<0)spots.push([eye(x,z,f),loc(x,z,f)])
+if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++)spots.push([eye((stair.l+stair.r)/2,stair.start+(stair.end-stair.start)*i/8,f),'the stairs'])
+for(const [o,room] of spots)for(const d of rays){
+ const hit=look(o,d,c=>!hidden(c,o,pool,false))
+ if(!hit)note('sky',room,o)
+ else if(hit.call.g===2&&!hit.call.d&&hit.at[2]<-.12)note('exterior',room,o,hit.at)
+}
+// Through the open front door, then at each step where a layer starts to be drawn.
+let views=0,changes=0
+for(const z of [.6,1,1.4])for(const x of [-.35,0,.35])for(const d of rays){
+ const o=eye(x,z,0),t=-z/d[2]
+ if(t<0||Math.abs(x+d[0]*t)>.55||o[1]+d[1]*t>2.15||o[1]+d[1]*t<.05)continue
+ const hit=look(o,d,c=>!c.d&&!hidden(c,o,pool,true))
+ if(!hit||hit.call.g===4&&hit.at[2]<-.7)note('exterior','the porch',o,hit?.at)
+}
+for(const z of [2.23,1.74])for(const x of [-.6,-.2,.2,.6])for(const d of rays){
+ const o=eye(x,z,0),before=[x,o[1],z+.001],after=[x,o[1],z-.001]
+ views++
+ if(look(o,d,c=>!hidden(c,before,pool,true))?.call!==look(o,d,c=>!hidden(c,after,pool,true))?.call)changes++
+}
+console.log(id,spots.length*rays.length,'sight lines',faults.length,'faults',faults.slice(0,6),changes,'of',views,'porch views change')
+assert.equal(faults.length,0)
+assert.ok(changes<views*.01)

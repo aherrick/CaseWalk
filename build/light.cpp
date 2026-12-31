@@ -47,8 +47,12 @@ struct Node{
   for(int i=begin;i<end;i++)if(tris[i].hit(p,d,range))return true;
   return false;
  }
-}*tree;
-bool blocked(V p,V d,float dist){return tree->hit(p,d,{1/(d.x+1e-12f),1/(d.y+1e-12f),1/(d.z+1e-12f)},dist);}
+}*rooms,*shell;
+// The exterior passes through the rooms, so only outdoor surfaces fall in its shade.
+bool blocked(V p,V d,float dist,bool outdoors){
+ V inv={1/(d.x+1e-12f),1/(d.y+1e-12f),1/(d.z+1e-12f)};
+ return rooms->hit(p,d,inv,dist)||(outdoors&&shell->hit(p,d,inv,dist));
+}
 struct Face{int g,door,x,y,w,h;V a,b,c,d;int mat;};
 struct Light{V p,c;float r;};
 int main(int argc, char**argv){
@@ -57,11 +61,17 @@ int main(int argc, char**argv){
  vector<Face> fs(N);
  for(auto &f:fs){
   cin>>f.g>>f.door>>f.x>>f.y>>f.w>>f.h>>f.a>>f.b>>f.c>>f.d>>f.mat;
-  if(f.door||f.mat>=16||f.w==0)continue;
-  auto tri=[&](V a,V b,V c){if((b-a).cross(c-a).len()>.0003)tris.push_back({a,b-a,c-a,(a+b+c)*(1/3.f)});};
-  tri(f.a,f.b,f.c);tri(f.a,f.c,f.d);
  }
- tree=new Node(0,tris.size());
+ auto solid=[&](bool outdoors){
+  int first=tris.size();
+  for(auto &f:fs){
+   if((f.g==2)!=outdoors||f.door||f.mat>=16||f.w==0)continue;
+   auto tri=[&](V a,V b,V c){if((b-a).cross(c-a).len()>.0003)tris.push_back({a,b-a,c-a,(a+b+c)*(1/3.f)});};
+   tri(f.a,f.b,f.c);tri(f.a,f.c,f.d);
+  }
+  return new Node(first,tris.size());
+ };
+ rooms=solid(false);shell=solid(true);
  vector<unsigned char> pix(n*n*3,102);
  V hemi[16],samples[5]={{.08,.064,.065},{-.096,.053,-.045},{.074,-.052,-.067},{-.039,-.045,.096},{0,.006,.002}};
  for(int i=0;i<16;i++){
@@ -78,13 +88,13 @@ int main(int argc, char**argv){
     float u=f.w==1?.5f:(.21f+i)/(f.w-.58f),w=f.h==1?.5f:(.21f+j)/(f.h-.58f);
     V p=(f.a*(1-u)+f.b*u)*(1-w)+(f.d*(1-u)+f.c*u)*w+norm*.012f;
     int hit=0;
-    for(int k=0;k<nr;k++)if(blocked(p,dirs[(k*7)%16],k%2?.39f:1.03f))hit++;
+    for(int k=0;k<nr;k++)if(blocked(p,dirs[(k*7)%16],k%2?.39f:1.03f,f.g==2))hit++;
     float occ=1-.54f*hit/nr;
     V col;
     if(f.g==2){
      col=V{.46,.545,.73}*(.92f+norm.y*.20f);
      V dir=V{-.56,.39,.63}.unit();
-     if(norm.dot(dir)>0&&!blocked(p,dir,14))col=col+V{.29,.198,.125}*(norm.dot(dir));
+     if(norm.dot(dir)>0&&!blocked(p,dir,14,true))col=col+V{.29,.198,.125}*(norm.dot(dir));
     }else col=(f.g?V{.403,.431,.472}:V{.553,.475,.435})*(.938f+norm.y*.087f);
     V add={};
     for(auto& l:ls){
@@ -95,7 +105,7 @@ int main(int argc, char**argv){
      if(e1<.009f)continue;
      int rays=e1>.026f?4:1,vis=0;
      for(int k=0;k<rays;k++){
-       V test=d+samples[k];if(!blocked(p,test.unit(),test.len()-.015f))vis++;
+       V test=d+samples[k];if(!blocked(p,test.unit(),test.len()-.015f,f.g==2))vis++;
      }
      add=add+l.c*(e1*(.081f+.919f*vis/rays));
     }

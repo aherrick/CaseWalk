@@ -206,7 +206,7 @@ function refresh(t){
  }
  if(dirty||active&&full||!active&&!full)resize(active?quality:1)
  full=!active
- draw(eye(),camera.a,camera.p)
+ draw(eye(),camera.a,camera.p,current()==='Front walk')
  interfaceUpdate()
  if(go||looking())last=t
  else last=0

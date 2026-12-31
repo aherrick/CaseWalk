@@ -22,6 +22,7 @@ if(!process.argv[2]){
  }
  execFileSync(process.execPath,['build/pad-test.mjs'],{stdio:'inherit'})
  execFileSync(process.execPath,['build/clearance.mjs'],{stdio:'inherit'})
+ execFileSync(process.execPath,['build/sight.mjs'],{stdio:'inherit'})
  for(const k of propertyIds)execFileSync(process.execPath,['build/test.mjs',k],{stdio:'inherit'})
  process.exit()
 }

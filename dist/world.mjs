@@ -7,7 +7,7 @@ export const TAU=2*Math.PI
 const {sin,cos,PI}=Math
 export function model(build){
  const portals=[]
- let faces=[], lights=[], glows=[], walls=[], blocks=[], doors=[], group=2,level=0,door=0,seed=352
+ let faces=[], lights=[], glows=[], walls=[], blocks=[], doors=[], rooms=[], group=2,level=0,door=0,seed=352
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const colors={}
  function rgb(c){
@@ -58,8 +58,13 @@ export function model(build){
  const lamp=(x,y,z,p=1,c='ffcc8d',range=5)=>lights.push([x,y,z,...mul(rgb(c),p),range])
  const glow=(x,y,z,r,c='ffb156',strength=.53)=>glows.push({x,y,z,r,c:mul(rgb(c),strength),group,door})
  const obstacle=(x,z,w,d)=>blocks.push([x-w/2,z-d/2,x+w/2,z+d/2,level])
+ // Overlapping leaf sheets on one plane would shimmer, so each steps to its own.
+ const sheets=[]
  function banner(x,y,z,w,h,i,rot=0,c='ffffff',br=1){
-   let a=w/2*cos(rot),b=w/2*sin(rot)
+   const C=cos(rot),S=sin(rot)
+   while(sheets.some(q=>q.rot===rot&&Math.abs((z-q.z)*C-(x-q.x)*S)<.0035&&Math.abs((x-q.x)*C+(z-q.z)*S)<(w+q.w)/2&&Math.abs(y-q.y)<(h+q.h)/2)){x-=S*.004;z+=C*.004}
+   sheets.push({x,y,z,w,h,rot})
+   let a=w/2*C,b=w/2*S
    panel(x-a,y-h/2,z-b,x+a,y+h/2,z+b,tex(16+i,c,0,br))
  }
  function bush(x,y,z,r,h=r*2,s=5,br=1){
@@ -107,24 +112,30 @@ export function model(build){
    if(front&&!build)wreath(x,y+1.58,z+.131,w*.427)
    door=0
  }
+ // The casing lines its opening, which covers the bare ends of the wall.
  function frame(x,y,z,w,h,axis=0,m=white){
+   const head=h-.008
    for(let d of [-1,1]){
-    let k=(w+.097)*.5*d
-    box(x+(axis?0:k),y,z+(axis?k:0),axis?.235:.093,h+.1,axis?.093:.235,m)
+    let k=(w+.087)*.5*d
+    box(x+(axis?0:k),y,z+(axis?k:0),axis?.235:.103,head,axis?.103:.235,m)
    }
-   box(x,y+h,z,axis?.235:w+.25,.115,axis?w+.25:.235,m)
+   box(x,y+head,z,axis?.235:w+.25,.123,axis?w+.25:.235,m)
    box(x,y+h+.11,z,axis?.26:w+.3,.036,axis?w+.3:.26,m)
  }
  // Main level. Wall runs double as collision bounds and map strokes.
  let Y=0,ceil=H
- const wall=(x,z,X,Z,m=plaster,d=.12,proud=true)=>{
+ const wall=(x,z,X,Z,m=plaster,d=.12,sides=2)=>{
   let a=Math.abs(X-x),b=Math.abs(Z-z),u=(x+X)/2,v=(z+Z)/2
   box(u,Y,v,a||d,ceil,b||d,m)
-  if(proud){
-   box(u,Y,v,a||d+.054,.157,b||d+.054,white)
-   box(u,Y+.15,v,a||d+.078,.025,b||d+.078,trim)
-   box(u,Y+ceil-.132,v,a||d+.07,.13,b||d+.07,white)
-   box(u,Y+ceil-.076,v,a||d+.14,.075,b||d+.14,trim)
+  if(sides){
+   // Each trim ends on a plane of its own, so no two flicker beside an opening.
+   // An outside wall has trim on its indoor side only.
+   const run=(y,h,out,m)=>{
+    const D=(d+out)*sides/2,k=(d+out-D)/2
+    box(a?u:u-k,Y+y,a?v-k:v,a?a+out/8:D,h,b?b+out/8:D,m)
+   }
+   run(.003,.154,.054,white);run(.15,.025,.078,trim)
+   run(ceil-.132,.13,.07,white);run(ceil-.076,.072,.14,trim)
   }
   walls.push([x,z,X,Z,level]);obstacle(u,v,a||d,b||d)
  }
@@ -134,9 +145,12 @@ export function model(build){
   box(axis?pos:mid,Y+h,axis?mid:pos,axis?.13:b-a,ceil-h,axis?b-a:.13,m)
   frame(axis?pos:mid,Y,axis?mid:pos,b-a,h,axis)
  }
+ // A floor sits just above the walls below it and a ceiling just under the walls
+ // above. Surfaces sharing one plane would flicker.
  function deck(x,z,X,Z,m=parquet,top=1){
-   floor(x,z,X,Z,Y,m)
-   if(top)floor(x,z,X,Z,Y+ceil-(!build&&level===0?.044:0),tex(8,'fffcf4',1.7),false)
+   rooms.push([x,Y,z,X,Y+ceil,Z])
+   if(m)floor(x,z,X,Z,Y>0?Y+.004:Y,m)
+   if(top)floor(x,z,X,Z,Y+ceil-(level?0:build?.004:.044),tex(8,'fffcf4',1.7),false)
  }
  const runner=(x,z,w,d,y=Y+.012)=>floor(x-w/2,z-d/2,x+w/2,z+d/2,y,tex(11,'ffefe3',0))
  function painting(x,y,z,w,h,side=1,art=tex(14,'fff2e2',0)){
@@ -163,7 +177,7 @@ export function model(build){
    select:(g,f,y,h)=>{group=g;level=f;Y=y;ceil=h},wall,opening,deck,runner,table,painting,ceiling,wood,gold,white,dark,oak,timber,brick,parquet,pavers,roof,plaster,garland,sash,tree,block,trim,pine,wine}
  if(build){
   build(api)
-  return {faces,lights,glows,walls,blocks,doors,portals}
+  return {faces,lights,glows,walls,blocks,doors,portals,rooms}
  }
  // The outside shell
  floor(-37,.01,37,40,-.715,snow)
@@ -193,32 +207,32 @@ export function model(build){
   }
  }
  // Gables and stepped rooflines
- function gable(mid,z,bottom,half,rise,depth,m,barge,trimWidth=.14){
+ function gable(mid,z,bottom,half,rise,depth,m,barge,trimWidth=.14,right=depth){
    let peak=bottom+rise
    let tri=[[mid-half,bottom,z],[mid+half,bottom,z],[mid,peak,z],[mid,peak,z]]
    face(tri,m,tri.map(([x,y])=>[x/(m[2]||1),-y/(m[2]||1)]))
    for(let k of [-1,1]){
-    let a=[mid+k*(half+.17),bottom-.17*rise/half,z+.21],b=[mid,peak+.05,z+.21]
-    let p=[a,b,add(b,[0,0,-depth]),add(a,[0,0,-depth])]
+    let a=[mid+k*(half+.17),bottom-.17*rise/half,z+.21],b=[mid,peak+.05,z+.21],back=[0,0,k>0?-right:-depth]
+    let p=[a,b,add(b,back),add(a,back)]
     if(k>0)p.reverse()
     face(p,roof)
     beam(a,b,trimWidth,barge,4)
     beam(add(a,[0,.06,0]),add(b,[0,.06,0]),.053,snow,5)
-    beam(add(a,[0,-.045,.018]),add(b,[0,-.045,.018]),trimWidth*.68,barge,4)
-    beam(a,add(a,[0,0,-depth]),.102,'504239',4)
+    beam(a,add(a,back),.102,'504239',4)
    }
  }
  box(-4.073,-.73,-.601,6.104,4.36,.112,brick)
  box(1.207,-.73,-.601,.356,4.36,.112,brick)
  box(0,2.85,-.601,2.058,.78,.112,brick)
- gable(-2.87,-.542,3.627,4.256,4.65,7.4,brick,white,.166)
- box(-1.5,3.12,-4.4,11.32,.73,4.18,brick)
+ gable(-2.87,-.542,3.627,4.256,4.65,7.4,brick,white,.166,2.15)
+ // This band stops either side of the stairwell, which the open front door shows.
+ box(-4.1,3.12,-4.4,6.12,.73,4.18,brick);box(3.165,3.12,-4.4,1.99,.73,4.18,brick)
  gable(-1.3,-2.26,3.82,5.38,5.87,10,plaster,'433331',.165)
  for(let x=-6.17;x<4;x+=1.1){
    let h=5.8-Math.abs(x+1.3)*1.078
    if(h>0)box(x,3.81,-2.214,.116,h,.12,'4e4035')
  }
- box(-1.3,3.77,-2.16,10.75,.18,.13,'443231')
+ box(-1.3,3.77,-2.15,10.75,.18,.13,'443231')
  box(-5.63,2.9,-2.28,1.12,6.04,1.23,brick)
  box(-5.63,8.91,-2.28,1.25,.18,1.35,brick)
  box(-5.63,9.09,-2.28,1.33,.061,1.42,snow)
@@ -231,12 +245,15 @@ export function model(build){
  let tri=[[1.16,-.32,0],[2.97,-.32,0],[1.16,2.38,0],[1.16,2.38,0]]
  face(tri,brick,tri.map(([x,y])=>[x/1.86,-y/1.86]))
  gable(0,.105,2.38,1.16,1.63,.93,brick,white,.112)
- beam([.01,4.05,.315],[3.07,-.38,.315],.112,trim,4)
+ beam([.01,4.05,.315],[3.07,-.38,.315],.118,trim,4);obstacle(2.2,.3,.6,.2)
  beam([.01,4.12,.315],[3.07,-.31,.315],.056,snow,5)
- panel(-1.16,-.72,-.65,-1.16,2.49,0,brick)
- panel(1.16,-.72,0,1.16,2.45,-.65,brick)
- panel(1.38,-.71,-.63,1.38,3.63,-2.34,brick)
- panel(1.38,-.71,-2.31,3.89,3.81,-2.31,brick)
+ panel(-1.16,-.72,-.65,-1.16,2.49,.105,brick)
+ panel(1.16,-.72,.105,1.16,2.45,-.65,brick)
+ // The foot of the stairs, a low return beside the porch
+ panel(1.38,-.71,-.67,2.17,3.06,-.67,brick);panel(2.17,-.71,-.67,2.17,3.06,-2.31,brick)
+ box(1.785,3.06,-1.48,.85,.07,1.7,snow);panel(1.38,3.06,-.63,1.38,3.63,-2.31,brick)
+ panel(1.38,3.06,-2.31,3.89,3.81,-2.31,brick)
+ panel(2.17,-.71,-2.31,3.89,3.06,-2.31,brick)
  panel(3.88,-.71,-2.31,3.88,3.82,-9,brick)
  panel(-7.11,-.71,-9,-7.11,3.63,-.81,brick)
  for(let j=0;j<16;j++){
@@ -264,7 +281,8 @@ export function model(build){
   for(let i=0;i<=cols;i++)q(w*(i/cols-.5),-.021,dir*.095,i%3===0||!i||i===cols?.078:.027,h+.05,.06,f)
   for(let j=0;j<=rows;j++)q(0,j*h/rows-.019,dir*.094,w+.04,j==0||j==rows?.065:.027,.053,f)
   q(0,-.135,dir*.02,w+.32,.12,.28,inside?white:'966044')
-  if(!inside)q(0,-.02,.088,w+.32,.037,.2,snow)
+  if(inside)obstacle(x,z,axis?.09:w+.2,axis?w+.2:.09)
+  else q(0,-.02,.088,w+.32,.037,.2,snow)
  }
  sash(-3.58,.71,-.526,2.17,1.94,9,5)
  for(let x of [-4.95,-3.29,-1.73])sash(x,3.94,-.526,.56,1.31,2,5)
@@ -323,7 +341,7 @@ export function model(build){
  }
  for(let j=0;j<51;j++){
   let a=j/51*TAU,r=18+random()*8,h=7.5+random()*9
-  banner(sin(a)*r,h/2-1.39,5+cos(a)*r,h*(j%4?.61:1),h,j%4?1+(j%2):0,-a,'b2c0d5',.72+random()*.44)
+  banner(sin(a)*r,h/2-1.39,5+cos(a)*(cos(a)<0?r*.5+19:r),h*(j%4?.61:1),h,j%4?1+(j%2):0,-a,'b2c0d5',.72+random()*.44)
   if(j%3===0)banner(sin(a)*39,5,5+cos(a)*39,19,14,7,-a,'96a1b8')
  }
  for(let [x,z,h]of [[-9,-3.21,10.4],[-9.1,.46,8],[6.1,-2,8.8],[9,.55,10.3],[8,13,9.25],[-7.9,5.43,5.71],[-9.3,15.74,8]]){
@@ -335,18 +353,18 @@ export function model(build){
  }
  // Snow cap along the low stone walls either side of the garden
  for(let s of [-1,1]){
-   box(-1+s*7,-.73,7.3,.43,.47,15,cement)
-   box(-1+s*7,-.26,7.3,.52,.087,15,snow)
+   box(-1+s*7,-.73,7.37,.43,.47,14.86,cement)
+   box(-1+s*7,-.26,7.37,.52,.087,14.86,snow)
  }
  box(-1,-.74,16.52,18,.48,.48,cement);box(-1,-.26,16.52,18,.084,.57,snow)
  group=0
- deck(-1.03,-2.03,1.035,.018)
+ deck(-1.03,-2.03,1.035,0)
  deck(1.03,-2.03,2.025,-.82)
- deck(-1.03,-5.47,.55,-2.03);deck(-1.03,-6.64,2.02,-5.47)
+ deck(-1.03,-5.47,.55,-2.03);deck(-1.03,-6.64,2.02,-5.47);deck(.55,-5.47,2.02,-2.03,null,0)
  wall(-1.03,-.604,-1.03,.01,wallpaper);wall(1.03,-.82,1.03,.01,wallpaper)
- wall(-1.03,0,-.58,0,wallpaper);wall(.58,0,1.03,0,wallpaper)
- box(0,2.276,-.007,1.157,.61,.118,wallpaper)
- wall(1.03,-.82,2.02,-.82,wallpaper);wall(2.02,-2.03,2.02,-.82,wallpaper)
+ wall(-1.03,0,-.58,0,wallpaper,.12,1);wall(.58,0,1.03,0,wallpaper,.12,1)
+ box(0,2.276,-.007,1.157,.61,.112,wallpaper)
+ wall(1.03,-.82,2.02,-.82,wallpaper,.12,1);wall(2.02,-2.03,2.02,-.82,wallpaper)
  wall(2.02,-5.61,2.02,-2.03,wallpaper)
  wall(-1.03,-2.03,-1.03,-.604,wallpaper)
  opening(-4.08,-2.03,-1.03,1,2.41,wallpaper)
@@ -359,7 +377,7 @@ export function model(build){
  opening(-9.02,-7.92,1.46,1)
  wall(2.02,-5.61,3.68,-5.61)
  wall(3.68,-12.02,3.68,-5.61)
- opening(-6.64,-5.61,2.02,1,2.28,plaster)
+ opening(-6.64,-5.61,2.02,1,2.28,plaster);obstacle(2.02,-6.684,.2,.06)
  // Main stair above basement flight
 
  const {top,bottom}=stair
@@ -368,7 +386,7 @@ export function model(build){
    let elev=(j+1)*H/14,z=bottom-(j+.5)*D
    box(1.28,elev-.205,z,1.442,.207,D+.004,white)
    box(1.28,elev-.025,z+.01,1.47,.037,D+.035,oak)
-   box(1.28,elev-.032,z+.012,.928,.051,D+.04,'91383a')
+   box(1.28,elev-.032,z+.012,.928,.051,D+.036,'91383a')
    box(1.28,elev-.188,z+D/2+.006,.928,.17,.017,'72292b')
    box(.55,0,z,.116,elev,D+.002,wallpaper)
    box(.55,elev-.017,z,.055,.884,.057,white)
@@ -377,9 +395,9 @@ export function model(build){
  beam([.55,1.028,-2.05],[.55,3.81,-5.41],.052,timber,9)
  garland([.453,.93,-2.05],[.453,3.734,-5.41],.094)
  for(let j=0;j<4;j++)bow(.408,1.201+j*.639,-2.02-j*.78,.63)
- box(.55,0,-5.4,.13,H,.14,white)
+ box(.55,0,-5.404,.13,H,.14,white)
  box(1.28,2.431,-5.52,1.43,.46,.173,plaster)
- frame(1.28,0,top,1.252,2.306);hinged(1.28,0,top,1.252,2.306,'Basement door',-1,1)
+ frame(1.28,0,top,1.252,2.306);obstacle(.61,-5.49,.1,.075);hinged(1.28,0,top,1.252,2.306,'Basement door',-1,1)
  obstacle(1.286,-3.744,1.538,3.426)
  runner(-.008,-1.504,1.157,2.63)
  ceiling(-.13,-1.45,2.394,.179,1.17)
@@ -400,7 +418,7 @@ export function model(build){
  // Drawing room, piano, fireplace and tree
  let red=tex(8,'a63832',1.4), green=tex(8,'65745a',1.4)
  deck(-6.36,-6.68,-1.029,-.62)
- wall(-6.36,-.607,-1.03,-.607,red)
+ wall(-6.36,-.607,-1.03,-.607,red,.12,1)
  wall(-6.36,-6.68,-1.03,-6.68,red)
  wall(-6.36,-6.68,-6.36,-5.38,red)
  wall(-6.36,-4.36,-6.36,-3.23,red)
@@ -410,7 +428,7 @@ export function model(build){
  for(let z of [-5.98,-5.14,-4.3,-3.46,-2.62,-1.78,-.95])box(-1.107,0,z,.017,.11,.6,white)
  sash(-3.59,.678,-.694,2.14,1.918,9,5,0,true)
  for(let x of [-4.922,-2.245])for(let j=0;j<6;j++)cyl(x+j*.069-.17,.106,-.96+(j%2)*.046,.067,2.54,j%2?'ae764b':'c59965',7,.074)
- beam([-5.12,2.69,-.89],[-2,2.69,-.89],.033,gold)
+ beam([-5.12,2.69,-.89],[-2,2.69,-.89],.033,gold);obstacle(-3.13,-.8,4.07,.3)
  runner(-3.5,-3.61,3.47,3.83)
  function tree(x,y,z,h){
    let r=.299*h
@@ -448,7 +466,7 @@ export function model(build){
  tree(-1.976,0,-1.659,2.56)
  for(let j=0;j<6;j++){
    let x=-1.967+sin(j*2.24)*.738,z=-1.848+cos(j*2.24)*.706
-   box(x,.012,z,.366,.23,.299,j%2?wine:pine);box(x,.014,z,.069,.237,.306,gold)
+   box(x,.012,z,.366,.23+j*.004,.299,j%2?wine:pine);box(x,.014,z,.069,.237+j*.004,.306,gold)
  }
  // Diagonal hearth
  beam([-6.236,.014,-2.04],[-4.925,.014,-.729],.326,dark,4)
@@ -685,7 +703,7 @@ export function model(build){
  deck(-7.05,-3.23,-2.12,-.01,cement)
  deck(-10.24,-3.23,-7.05,-.01,cement)
  // Closed stringers and painted treads. Leave the shared stairwell open.
- box(1.28,B,-5.53,1.56,-B,.108,plaster)
+ box(1.28,B,-5.53,1.56,-B-.004,.108,plaster)
  box(2.02,B,-3.746,.114,-B,3.5,plaster)
  box(.55,B,-3.746,.106,-B,3.5,plaster)
  box(1.28,B,-3.752,1.424,.095,3.45,plaster)
@@ -802,7 +820,7 @@ export function model(build){
  for(let j=0;j<10;j++)box(-4.048,B+.374+j*.085,-1.156,1.078,.035,.036,dark)
  obstacle(-5.852,-.738,.967,.967);obstacle(-4.047,-.671,1.58,.95)
  periodRooms(api)
- return {faces,lights,glows,walls,blocks,doors,portals}
+ return {faces,lights,glows,walls,blocks,doors,portals,rooms}
 }
 
 // Deterministic shelf packing. Rounded dimensions avoid engine-specific float differences.

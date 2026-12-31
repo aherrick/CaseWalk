@@ -63,7 +63,7 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 | Mesh loading and rendering | `dist/assemble.mjs`, `dist/mesh.mjs`, `dist/render.mjs` |
 | Branding | `icons/`, `artwork/`, `build/branding.cjs` |
 
-Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 50 openings in both directions, 759 ordered routes across 57 viewpoints, 624 additional starting positions, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
+Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 50 openings in both directions, 759 ordered routes across 57 viewpoints, 624 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
 
 After editing the source, run `npm run offline` followed by `npm test`. Keep the regenerated **CaseWalk.html** with the source.
 
@@ -73,7 +73,7 @@ A push to `main` runs the tests, then publishes only **dist/** to Azure Static W
 
 Run `npm install` for the optional artwork and lighting tools. **npm run assets** regenerates covers and icons. **node build/art.cjs** rebuilds material and foliage textures.
 
-For geometry changes, keep the visible mesh and collision bounds aligned. Register new openings with the clearance tests. Rebuild the affected property in Linux or WSL with a C++17 compiler and OpenMP. Substitute the appropriate property ID for `ramsey`.
+For geometry changes, keep the visible mesh and collision bounds aligned. Register new openings with the clearance tests. The sight-line test reports any gap in a wall and any exterior surface left inside a room. Rebuild the affected property in Linux or WSL with a C++17 compiler and OpenMP. Substitute the appropriate property ID for `ramsey`.
 
 ```sh
 node build/bake.cjs ramsey

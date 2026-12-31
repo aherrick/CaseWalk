@@ -9,13 +9,13 @@ export function historic(id,api){
  const side=b?'a8a889':'e1dfd4',shade=b?'35483b':'54645d',sky=lit('dceffa',1.016)
  let y=0,h=H
  const layer=f=>{y=f?H:0;h=f?(b?2.83:2.46):H;select(0,f,y,h)}
- function crosswall(x,X,z,gaps=[],m=paper){
-  for(let [a,c] of gaps){if(a>x)wall(x,z,a,z,m);opening(a,c,z,0,2.22,m);x=c}
-  if(x<X)wall(x,z,X,z,m)
+ function crosswall(x,X,z,gaps=[],m=paper,sides=2){
+  for(let [a,c] of gaps){if(a>x)wall(x,z,a,z,m,.12,sides);opening(a,c,z,0,2.22,m);x=c}
+  if(x<X)wall(x,z,X,z,m,.12,sides)
  }
- function partition(x,z,Z,gaps=[],m=paper){
-  for(let [a,c] of gaps){if(a>z)wall(x,z,x,a,m);opening(a,c,x,1,2.22,m);z=c}
-  if(z<Z)wall(x,z,x,Z,m)
+ function partition(x,z,Z,gaps=[],m=paper,sides=2){
+  for(let [a,c] of gaps){if(a>z)wall(x,z,x,a,m,.12,sides);opening(a,c,x,1,2.22,m);z=c}
+  if(z<Z)wall(x,z,x,Z,m,.12,sides)
  }
  function sash(x,Y,z,w,t,dir=1,out=false){
   const sideways=Math.abs(dir)===2,sign=Math.sign(dir)
@@ -33,6 +33,7 @@ export function historic(id,api){
   }
   if(!out){
    lamp(x+(sideways?.365*sign:0),Y+.65,z+(sideways?0:.365*sign),1.086,'eaf6ff',4.6)
+   obstacle(x+(sideways?.093*sign:0),z+(sideways?0:.093*sign),sideways?.186:w+.5,sideways?w+.5:.186)
    for(let k of [-1,1])for(let i=0;i<5;i++)q(k*(w/2-.071+i*.068),-.236,.18+i%2*.046,.093,t+.437,.08,tex(8,i%2?'d3b896':'ecdaba',.64))
   }
  }
@@ -113,7 +114,7 @@ export function historic(id,api){
   beam([l+.043,1.03,start],[l+.043,H+.92,end],.067,walnut,8)
   beam([l,H+.909,end],[l,H+.909,start],.046,timber,7)
   for(let j=0;j<18;j++)cyl(l,H,start+(end-start)*j/18,.02,.918,timber,6)
-  box(mid,H,start+.034,r-l,.901,.09,timber)
+  box(mid,H+.003,start+.034,r-l,.898,.09,timber)
   lamp(mid,H*.71+.85,(start+end)/2,1.217,'ffe1bd',3.26)
   for(let f of [1,0]){layer(f);obstacle(mid,(start+end)/2,r-l,start-end)}
  }
@@ -130,8 +131,8 @@ export function historic(id,api){
  }
  function siding(x,X,z,t,h){
   box((x+X)/2,t,z,X-x,h,.073,side)
-  for(let k=0;k<h;k+=.142)box((x+X)/2,t+k,z+.042,X-x,.025,.034,b?'b8b796':'f3f1e4')
-  for(let a of [x+.055,X-.055])box(a,t,z+.055,.11,h,.103,trim)
+  for(let k=.003;k<h;k+=.142)box((x+X)/2,t+k,z+.042,X-x,.025,.034,b?'b8b796':'f3f1e4')
+  for(let a of [x+.052,X-.052])box(a,t-.003,z+.055,.11,h,.103,trim)
  }
  if(!cases[id].stair)return period(id,api,{layer,H,walnut,ivory,paper,sage,trim,crosswall,partition,sash,table,cupboard,picture,pendant,oilLamp,bed,couch,range,gable,siding})
  const grass=tex(9,'72a056',2.24),yard=b?-.714:-.552
@@ -147,9 +148,9 @@ export function historic(id,api){
   box(0,yard,z,w,u,.387,b?brick:walnut);box(0,yard+u-.034,z,w+.043,.039,.407,b?plaster:trim)
  }
  for(let j=0;j<45;j++){
-  let a=2*PI*j/45,R=16+random()*7,x=sin(a)*R,z=7+cos(a)*R
+  let a=2*PI*j/45,R=16+random()*7,x=sin(a)*R,z=7+cos(a)*(cos(a)<0?R+14:R)
   banner(x,5,z,13,13,1,-a,'c7e39f',1.16)
-  if(j%2)banner(x,4,z,14,12,2,-a,'74ab60',1.125)
+  if(j%2)banner(x+sin(a)*.3,4,z+cos(a)*.3,14,12,2,-a,'74ab60',1.125)
  }
  for(let [x,z] of [[-8.7,2.71],[5.18,2.66],[-9.3,9],[4.85,9.8],[-5,16],[2.3,17.5]]){
   beam([x,yard,z],[x+.445,6.61,z+.234],.275,timber,8,.121)
@@ -187,21 +188,27 @@ export function historic(id,api){
   box(-4.797,5.54,-3.16,.61,2.964,.788,brick)
   box(-4.797,8.446,-3.16,.7,.126,.864,brick)
   for(let x of [-.921,.921]){
-   box(x,0,.528,.165,2.667,.173,trim)
+   box(x,0,.528,.165,2.667,.173,trim);obstacle(x,.528,.12,.12)
    for(let t of [0,.208,2.411,2.564])box(x,t,.528,.268,.114,.277,walnut)
   }
   box(0,2.644,.432,2.22,.194,1.123,trim)
   box(0,2.789,.429,2.365,.146,1.21,walnut)
   box(0,2.306,.181,1.252,.279,.074,sky)
   for(let j=-2;j<=2;j++)box(j*.261,2.307,.224,.021,.282,.051,walnut)
-  box(0,yard,.331,2.228,-yard,.704,brick)
+  box(0,yard,.331,2.228,-yard-.004,.704,brick)
  }else{
   siding(-5.721,-1.047,1.852,yard,5.338)
   siding(-1.05,-.585,.133,yard,3.44);siding(.585,3.621,.133,yard,3.44)
-  siding(-.585,.585,.133,2.212,.696)
+  siding(-.585,.585,.133,2.216,.692)
   gable(-3.384,1.892,4.782,2.368,2.195,8.765)
   for(let z of [1.034,-1.94,-4.98])box(-5.76,yard,z,.112,5.339,3.073,side)
   box(-1.02,2.88,-2.39,.082,1.93,8.58,side)
+  // The wing meets the porch beside the front steps, around the parlor door.
+  for(let [z,w,t] of [[.115,.11,0],[1.584,.632,0],[.719,1.1,2.216]]){
+   box(-.984,t,z,.132,2.88-t,w,side)
+   for(let k=.003;k<2.8;k+=.142)if(k>=t)box(-.913,k,z,.02,.025,w,'f3f1e4')
+  }
+  frame(-1,0,.718,1.084,2.215,1,trim)
   for(let x of [-4.531,-2.211])sash(x,.648,1.936,.877,1.557,1,true)
   sash(-3.379,3.197,1.939,1.687,1.368,1,true)
   for(let i=0;i<12;i++){
@@ -210,23 +217,23 @@ export function historic(id,api){
   }
   sash(2.185,.792,.203,1.023,1.495,1,true)
   box(1.255,yard,.913,4.671,-yard,1.83,brick)
-  box(1.255,-.06,.903,4.692,.066,1.851,oak)
-  face([[-1.19,2.574,2.057],[3.856,2.574,2.057],[3.856,3.25,.01],[-1.19,3.25,.01]],roof)
+  box(1.255,-.06,.913,4.692,.066,1.87,oak)
+  face([[-1.1,2.574,2.057],[3.856,2.574,2.057],[3.856,3.25,.01],[-1.1,3.25,.01]],roof)
   face([[-1.22,2.904,.101],[3.86,2.904,.101],[3.86,4.61,-2.344],[-1.22,4.61,-2.344]],roof)
   box(1.315,2.44,2.031,5.066,.132,.134,trim)
   box(2.422,3.206,-2.036,.643,2.117,.69,brick)
   for(let x of [-.927,.98,3.503]){
-   cyl(x,.016,1.789,.085,2.448,trim,10,.067)
+   cyl(x,.016,1.789,.085,2.448,trim,10,.067);obstacle(x,1.789,.1,.1)
    for(let t of [.0,.37,2.259])cyl(x,t,1.789,.115,.14,trim,10)
    for(let k of [-1,1])beam([x,1.89,1.789],[x+k*.469,2.443,1.789],.05,trim,4)
   }
  }
- frame(0,0,.121,1.144,2.235,0,trim)
+ frame(0,0,b?.121:.131,1.144,2.215,0,trim)
  hinged(0,0,.009,1.157,2.226,'Front door',-1,1,true)
  lamp(.146,2.205,.932,1.096,'ffe8ba',4.7)
  layer(0);stairs()
  if(b){
-  deck(-1.28,-4.9,.7,0);deck(.7,-4.9,1.94,end);deck(.7,start,1.94,0)
+  deck(-1.28,-4.9,.7,0);deck(.7,-4.9,1.94,end);deck(.7,start,1.94,0);deck(l,end,r,start,undefined,0)
   deck(-6.06,-4.9,-1.28,0);deck(-6.06,-10.67,-2.55,-4.9)
   deck(-2.55,-14.2,1.94,-4.9);deck(-6.06,-12.58,-2.55,-10.67)
   crosswall(-6.06,1.94,0,[[-.58,.58]])
@@ -239,6 +246,7 @@ export function historic(id,api){
   crosswall(-2.55,1.94,-14.2,[],ivory)
   box(-5.927,0,-11.584,.126,2.228,1.08,walnut)
   for(let q of [.23,1.25])box(-5.845,q,-11.584,.066,.78,.822,oak)
+  obstacle(-5.9,-11.584,.1,1.1)
   for(let x of [-4.968,-2.667])sash(x,.723,-.104,1.035,1.695,-1)
   runner(-.29,-2.413,1.187,4.476)
   pendant(-.322,-2.401);picture(-1.211,-3.34,1.135,1.294,2)
@@ -267,7 +275,7 @@ export function historic(id,api){
   pendant(-.291,-11.433);pendant(-4.031,-11.576)
   layer(1)
   deck(-1.28,-4.9,l,-.68);deck(l,-4.9,r,end)
-  floor(l,end,r,start,H+h-.01,ivory,false)
+  deck(l,end,r,-.68,null)
   deck(-6.06,-4.9,-1.28,0);deck(-6.06,-9.4,1.94,-4.9)
   crosswall(-6.06,-1.28,0);crosswall(-1.28,1.94,-.68)
   partition(-6.06,-9.4,0);partition(1.94,-9.4,-.68)
@@ -289,11 +297,11 @@ export function historic(id,api){
  }else{
   deck(-1.05,-6.5,1.27,0);deck(1.27,-4.55,3.56,0)
   deck(-5.68,-2.55,-1.05,1.78);deck(-5.68,-6.5,l,-2.55)
-  crosswall(-1.05,3.56,0,[[-.58,.58]],ivory);crosswall(-5.68,-1.05,1.78,[],paper)
+  crosswall(-1.05,3.56,0,[[-.58,.58]],ivory);crosswall(-5.68,-1.05,1.78,[],paper,1)
   crosswall(-5.68,l,-2.55,[[-3.37,-2.304]],paper)
   crosswall(-5.68,1.27,-6.5);crosswall(-1.05,3.56,-4.55,[[-.712,.548]],ivory)
   partition(3.56,-4.55,0,[],ivory);partition(1.27,-6.5,-4.55,[],ivory)
-  partition(-1.05,-6.5,1.78,[[-2.158,-.915],[.168,1.268]])
+  partition(-1.05,-6.5,0,[[-2.158,-.915]]);partition(-1.05,0,1.78,[[.168,1.268]],paper,1)
   partition(l,-6.5,-2.55);partition(-5.68,-6.5,1.78);crosswall(l,r,end)
   sash(2.123,.686,-.087,1.036,1.58,-1);sash(3.458,.717,-2.124,1.097,1.59,-2)
   range(2.532,-4.075);cupboard(1.217,-4.059,1.015,.741,3)
@@ -309,29 +317,31 @@ export function historic(id,api){
   hinged(-1.05,0,.718,1.096,2.212,'Parlor door',-1,-1,true)
   const leaf=api.doors.at(-1)
   leaf.x=-1.05;leaf.z=1.266
-  for(let i=first;i<api.faces.length;i++)for(let p of api.faces[i].p){
-    const [x,,z]=p;p[0]=-1.05-(z-.718);p[2]=.718+(x+1.05)
+  for(let f of api.faces.slice(first)){
+   f.group=2
+   for(let p of f.p){const [x,,z]=p;p[0]=-1.05-(z-.718);p[2]=.718+(x+1.05)}
   }
   runner(-3.669,-.283,3.342,3.367);pendant(-3.495,-.235)
   couch(-5.138,-.538,2.12,true)
   table(-4.917,.937,.673,.63,.784);oilLamp(-4.92,.787,.93)
   picture(-5.591,-.633,1.379,.841,2)
-  bed(-4.446,-5.081,1.421,'dbcdba')
+  bed(-4.446,-5.081,1.421,'dbcdba');obstacle(-5.45,-6,.3,.9)
   table(-3.231,-5.767,.642,.665,.768);oilLamp(-3.23,.773,-5.76)
   runner(-3.806,-4.228,2.913,2.531)
   sash(-5.58,.684,-4.729,1.01,1.515,2);pendant(-3.947,-4.072)
   layer(1)
   deck(-5.68,-6.5,l,-2.55);deck(l,-6.5,r,end)
-  floor(l,end,r,start,H+h,ivory,false)
+  deck(l,end,r,start,null)
   deck(-5.68,-2.55,-1.05,1.78)
-  partition(-5.68,-6.5,1.78,[],sage);partition(-1.05,-6.5,1.78)
-  crosswall(-5.68,-1.05,-6.5);crosswall(-5.68,-1.05,1.78)
+  partition(-5.68,-6.5,1.78,[],sage);partition(-1.05,-6.5,1.78,[],paper,1)
+  crosswall(-5.68,-1.05,-6.5);crosswall(-5.68,-1.05,1.78,[],paper,1)
   crosswall(-5.68,-1.05,-2.55,[[-3.558,-2.481]],sage)
-  bed(-4.501,-4.883,1.482,'c5b59c')
+  bed(-4.501,-4.883,1.482,'c5b59c');obstacle(-4.6,-6.19,2,.5)
   table(-3.319,-4.433,.48,.464,.711);oilLamp(-3.319,H+.711,-4.433)
   pendant(-3.574,-4.67);sash(-3.944,H+.598,-6.399,1.118,1.277)
-  sash(-3.379,H+.49,1.681,1.38,-1)
+  sash(-3.379,H+.49,1.681,1.38,1.265,-1)
   for(let x of [-4.584,-2.16])bed(x,.317,1.269,x< -3?'a8babd':'b89370',1)
+  obstacle(-3.5,1.6,4.1,.26)
   runner(-3.417,-.839,1.163,2.726);pendant(-3.41,-.576)
   picture(-4.529,-2.461,1.021,.826)
  }

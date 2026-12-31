@@ -26,6 +26,15 @@ export function clearOf(card,point,eye,view,w,h){
  }
  return {...view,a,p}
 }
+// Which layers to skip from a viewpoint. 0 is the main floor, 1 the lower level,
+// 2 outdoors, 3 upstairs and 4 the exterior surfaces that pass through a room.
+export function hidden({g,d},[x,y,z],pool,outside,facing=0){
+ if(g===4)return !outside
+ if(g===3)return y<.6||z>1.74
+ if(g===2)return y<.05||!d&&(z<-2.5||z<-.23&&facing<-.89)
+ if(g===1)return pool?z>-.44:y>.08&&(z>-1.799||z<-8.61||x<-1.32)
+ return z>2.23||y<-.58&&(x<-.48||z<-5.7)
+}
 export function renderer(canvas,house,textures){
  const options={alpha:false,antialias:false,powerPreference:'low-power',depth:true,stencil:false,preserveDrawingBuffer:false}
  const gl=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options)
@@ -174,7 +183,7 @@ export function renderer(canvas,house,textures){
  gl.blendFunc(gl.ONE,gl.ONE)
  const draw=(a,b)=>gl.drawElements(gl.TRIANGLES,b*6,uint?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,a*(uint?24:12))
  const doors=house.doors
- return function render(pos,a,p){
+ return function render(pos,a,p,outside){
   const {f,R,U,V,X}=lens(a,p,canvas.width/canvas.height)
   gl.viewport(0,0,canvas.width,canvas.height)
   gl.disable(gl.BLEND);gl.depthMask(true)
@@ -190,14 +199,9 @@ export function renderer(canvas,house,textures){
   const planes=[-1,1].flatMap(k=>[f.map((v,j)=>v*X+R[j]*k),f.map((v,j)=>v*V+U[j]*k)])
   let mode=0,leaf=-1,first=-1,endAt=-1
   function flush(){if(first!==-1){draw(first,endAt-first);first=-1}}
-  for(let {g,m,d,start,end,lo,hi}of calls){
-   if(g===3 && (pos[1]<.6 || pos[2]>1.74 || (pos[1]<1.64 && (pos[0]<-.51||pos[2]<-6.1&&pos[0]<2.14))))continue
-   if(g===1 && !house.pool && pos[1]>.08 && (pos[2]>-1.799||pos[2]<-8.61||pos[0]<-1.32))continue
-   if(g===2 && !d && (pos[2]<-2.5||pos[1]<.05||pos[2]<-.23&&f[2]<-.89))continue
-   if(house.pool && g===1 && (pos[2]>-.44||pos[0]<-2.92&&pos[1]>1.21))continue
-   if(g===0 && pos[2]>2.23)continue
-   if(g===2 && d && pos[1]<.05)continue
-   if(g===0 && pos[1]<-.58 && (pos[0]<-.48||pos[2]<-5.7))continue
+  for(const call of calls){
+   if(hidden(call,pos,house.pool,outside,f[2]))continue
+   const {m,d,start,end,lo,hi}=call
    if(!d&&m!==3&&planes.some(n=>n[0]*((n[0]>0?hi:lo)[0]-pos[0])+n[1]*((n[1]>0?hi:lo)[1]-pos[1])+n[2]*((n[2]>0?hi:lo)[2]-pos[2])<-.035))continue
    if(m!==mode||d!==leaf||endAt!==start)flush()
    if(m!==mode){

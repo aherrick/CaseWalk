@@ -109,7 +109,7 @@ export function periodRooms(api){
   }
   box(u+.351,wy-.11,wz+.104,.021,.119,.052,gold)
  }
- box(wx,wy-.497,wz,2.789,.066,.268,white)
+ box(wx,wy-.497,wz,2.789,.066,.268,white);obstacle(wx,-12.69,2.79,.14)
  let center=[wx-.207,wy+.198,wz+.067]
  const ragged=[.084,.052,.071,.061,.101,.072,.065,.076,.049,.074,.071,.066,.072,.054,.092,.057,.081,.067]
  const shard=i=>[center[0]+cos(i*PI/9)*ragged[i%18],center[1]+sin(i*PI/9)*ragged[i%18],center[2]]
@@ -138,7 +138,7 @@ export function periodRooms(api){
    let y=B+.123+i*.467
    box(x,y,z,w,.039,d,white)
    if(wire){
-    for(let t=0;t<4;t++)box(x,y+.061+t*.068,z,w+.011,.011,d+.013,white)
+    for(let t=0;t<4;t++)box(x,y+.063+t*.068,z,w+.011,.011,d+.013,white)
     for(let j=0;j<11;j++)box(x+w/2,y,z-d/2+.142*j,.018,.32,.012,white)
    }
    for(let j=0;j<7;j++){
@@ -162,8 +162,8 @@ export function periodRooms(api){
  // Main stairs and playroom. The stair void stays open below the guard rail.
  select(3,3,H,2.67)
  const linen=tex(8,'eed8bf',1.15),rug=tex(8,'e8d7c1',.878),peach=tex(8,'ed9e7b',.456),blush=tex(7,'fbe6d4',1.58)
- deck(-1.04,-6.98,.55,-2.03,rug);deck(.55,-6.98,2.02,-5.47,rug)
- floor(.55,-5.47,2.02,-2.03,H+2.67,white,false)
+ deck(-1.04,-6.98,.55,-2.03,rug,0);deck(.55,-6.98,2.02,-5.47,rug,0)
+ deck(-1.04,-6.98,2.02,-2.03,null)
  wall(-1.04,-6.98,-1.04,-2.03,linen);wall(-1.04,-2.03,2.02,-2.03,linen)
  wall(2.02,-6.98,2.02,-2.03,linen)
  obstacle(1.28,-3.75,1.47,3.44)
@@ -189,13 +189,13 @@ export function periodRooms(api){
  }
  table(-1.468,-9.561,.847,1.496,.531,white);obstacle(-1.468,-9.561,.847,1.496)
  volumes(-1.497,H+.537,-9.811,4);post(-1.426,H+.539,-9.223,4)
- for(let i=0;i<13;i++)box(-.821+.251*random(),H+.026,-8.777+random()*.906,.084,.082,.084,color())
+ for(let i=0;i<13;i++)box(-.821+.251*random(),H+.026,-8.777+random()*.906,.084,.082+i*.002,.084,color())
  ceiling(-.108,-9.29,H+2.301,.244,1.612);lamp(-1.753,H+1.453,-8.93,.829,'e4f2ff',4.26)
  // Upper hall, laundry nook above the spiral and an open bedroom door.
  deck(-3.91,-14.2,.58,-11.92,parquet)
  deck(.58,-17.1,3.68,-11.92,parquet)
  floor(3.68,-14.2,6,-11.92,H+2.67,white,false)
- floor(3.68,-14.2,3.901,-11.92,H,parquet)
+ floor(3.68,-14.2,3.901,-11.92,H+.004,parquet)
  wall(-3.91,-14.2,-3.91,-11.92,linen);wall(-3.91,-11.92,-2.16,-11.92,linen)
  wall(2.02,-11.92,6,-11.92,linen)
  wall(6,-14.2,6,-11.92,linen);wall(3.68,-14.2,6,-14.2,linen)
@@ -234,7 +234,7 @@ export function periodRooms(api){
  function frameDoor(){
   api.frame(-3.823,H,-16.978,1.282,2.279,1,white)
   sash(-3.807,H+.241,-16.978,1.182,1.937,4,5,1,true)
-  beam([-3.587,H+2.378,-18.111],[-3.587,H+2.378,-15.854],.025,gold)
+  beam([-3.587,H+2.378,-18.111],[-3.587,H+2.378,-15.854],.025,gold);obstacle(-3.68,-16.14,.4,3.88)
   for(let s of [-1,1])for(let i=0;i<6;i++){
     let t=-16.978+s*(.538+i*.093)
     box(-3.614+(i%2)*.081,H+.052,t,.116,2.304,.118,tex(8,i%2?'406858':'628161',.756))
