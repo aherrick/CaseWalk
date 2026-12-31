@@ -1,6 +1,6 @@
 // Interior dressing informed by the photo interviews. Colors, folds, spacing and
 // arrangement are illustrative. No people or imagined events are depicted.
-import {B,H} from './layout.mjs'
+import {B,H} from '../layout.mjs'
 export function periodRooms(api){
  const {select,box,beam,cyl,face,panel,floor,obstacle,wall,deck,opening,ceiling,table,painting,runner,tex,lit,lamp,glow,random,white,trim,oak,timber,parquet,gold,dark,sash,tree,pine,wine}=api
  const {cos,sin,PI}=Math,sky='97c2d1',pink='e7969b',card='fff3e0',navy='29394f'

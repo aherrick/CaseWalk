@@ -16,7 +16,7 @@ for(let key of propertyIds){
  files['gallery/'+key]=data('image/webp',bytes('gallery/'+key+'-1200.webp'))
  assert.ok(files[key==='ramsey'?'house.bin':key+'.bin'])
 }
-const scripts=['','gallery/'].flatMap(dir=>readdirSync('dist/'+dir).filter(f=>f.endsWith('.mjs')).map(f=>dir+f))
+const scripts=['','gallery/','houses/','models/'].flatMap(dir=>readdirSync('dist/'+dir).filter(f=>f.endsWith('.mjs')).map(f=>dir+f))
 for(let path of scripts){
  let code=read(path)
  switch(path){
@@ -32,11 +32,13 @@ for(let path of scripts){
    break
  }
  code=code.replace(/(['"])(\.\.?\/[\w/-]+\.mjs)\1/g,(match,quote,file)=>"'cw/"+posix.join(posix.dirname(path),file)+"'")
+ // Imports that name a house as they run.
+ code=code.replace(/import\('(\.\.?\/[\w/]*)'\+/g,(match,dir)=>"import('cw/"+posix.join(posix.dirname(path),dir)+"'+")
  imports['cw/'+path]=data('text/javascript',Buffer.from(code))
 }
 for(const [key,val] of Object.entries(imports)){
  const code=Buffer.from(val.split(',')[1],'base64').toString()
- for(const dep of code.matchAll(/'cw\/(.*?)'/g))assert.ok(imports['cw/'+dep[1]],key+' missing '+dep[1])
+ for(const dep of code.matchAll(/'cw\/([^']*\.mjs)'/g))assert.ok(imports['cw/'+dep[1]],key+' missing '+dep[1])
 }
 const sheets={'gallery/home.css':read('gallery/home.css'),'style.css':read('style.css')}
 const script='<script>globalThis.embedded='+JSON.stringify(files)+';globalThis.sheets='+JSON.stringify(sheets)+';addEventListener("hashchange",()=>location.reload());</script>\n'+

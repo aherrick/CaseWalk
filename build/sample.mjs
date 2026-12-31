@@ -5,14 +5,14 @@ if(!id){
  process.exit()
 }
 globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
-const {model}=await import(base+'world.mjs'),{builder}=await import(base+'assemble.mjs')
+const {model}=await import(base+'models/world.mjs'),{builder}=await import(base+'models/assemble.mjs')
 const house=model(await builder(id))
 const {navigation,waypoints,route,viewpoint}=await import(base+'nav.mjs')
-const {site,roads}=await import(base+'cases.mjs')
+const {site,rooms}=await import(base+'cases.mjs')
 const nav=navigation(house)
 let results=[],arr=[],seed=8652
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-for(let [a,b,c,d,f,n] of roads.slice(1)){
+for(let [a,b,c,d,f,n] of rooms){
  for(let i=0;i<300&&arr.filter(p=>p.n===n).length<12;i++){
   let x=a+(c-a)*rand(),z=b+(d-b)*rand()
   if(!nav.free(x,z,f))continue

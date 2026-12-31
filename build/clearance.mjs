@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import {builder} from '../dist/assemble.mjs'
-import {model} from '../dist/world.mjs'
+import {builder} from '../dist/models/assemble.mjs'
+import {model} from '../dist/models/world.mjs'
 import {execFileSync} from 'node:child_process'
 if(!process.argv[2]){
  for (let id of (await import('../dist/cases.mjs')).propertyIds)execFileSync(process.execPath,['build/clearance.mjs',id],{stdio:'inherit'})
@@ -10,14 +10,14 @@ const key=process.argv[2]
 globalThis.location=new URL('../dist/'+key+'/',import.meta.url)
 const {navigation,views,viewpoint,loc}=await import('../dist/nav.mjs')
 const {noteFor,roomView}=await import('../dist/notes.mjs')
-const {site,roads}=await import('../dist/cases.mjs')
+const {site,rooms}=await import('../dist/cases.mjs')
 for(const [id] of views){
  const v=viewpoint(id),n=noteFor(id)
  assert.ok(n&&n[3].length>=75&&site.sources[n[5]],'Missing room context for '+key+' '+id)
  const name=loc(v.x,v.z,v.f)
  assert.equal(roomView(name)?.[0],id,'Room name at '+id)
 }
-for(const r of roads)assert.ok(roomView(r[5]),'Room missing from map '+r[5])
+for(const r of rooms)assert.ok(roomView(r[5]),'Room missing from map '+r[5])
 const house=model(await builder(key))
 const nav=navigation(house)
 console.log(key,house.portals.length)

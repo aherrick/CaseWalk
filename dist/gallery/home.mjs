@@ -6,7 +6,7 @@ const buttons=document.querySelectorAll('button[data-view]')
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 for(const key of propertyIds){
   const property=cases[key]
-  const {title,city,month,stops,floors}=property
+  const {title,city,month,count}=property
   const item=document.createElement('li')
   item.style.setProperty('--order',propertyIds.indexOf(key))
   const cover='gallery/'+key
@@ -25,14 +25,14 @@ for(const key of propertyIds){
       <h3>${title}</h3>
       <span class="city">${icon('pin')}${city}</span>
     </div>
-    <div class="details"><span>${icon('layers')}${floors.filter(Boolean).length} floor${floors.filter(Boolean).length===1?'':'s'}</span><span>${icon('walk')}${stops.length} stops</span></div>
+    <div class="details"><span>${icon('layers')}${count.floors} floor${count.floors===1?'':'s'}</span><span>${icon('walk')}${count.stops} stops</span></div>
     <span class="enter">${icon('door')}<span>Enter</span></span>`
   item.appendChild(link)
   properties.appendChild(item)
 }
 
-const count=list=>propertyIds.reduce((n,id)=>n+cases[id][list].length,0)
-document.querySelector('.facts').innerHTML=[[propertyIds.length,'homes'],[count('stops'),'guided stops'],[count('sources'),'linked sources']]
+const total=kind=>propertyIds.reduce((n,id)=>n+cases[id].count[kind],0)
+document.querySelector('.facts').innerHTML=[[propertyIds.length,'homes'],[total('stops'),'guided stops'],[total('sources'),'linked sources']]
   .map(([n,label])=>'<li><b>'+n+'</b> '+label+'</li>').join('')
 document.querySelector('.year').textContent=new Date().getFullYear()
 

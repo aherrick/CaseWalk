@@ -125,7 +125,7 @@ export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}
  document.title='CaseWalk · '+title
  $('scene').setAttribute('aria-label','Walkable 3D reconstruction of '+title)
  $('about').querySelector('h2').textContent=title
- $('intro').textContent=site.intro||({fox:'Explore the Westfield estate connected to the investigation of the disappearances of men from the Indianapolis area.',ramsey:'Explore the Boulder home where JonBenét Ramsey lived in December 1996.',borden:'Explore the Fall River home where Andrew and Abby Borden were found on August 4, 1892.',moore:'Explore the Villisca home where the Moore family and their two overnight guests were found on June 10, 1912.'})[key]
+ $('intro').textContent=site.intro
  $('scope').textContent=site.scope
  $('references').innerHTML=site.sources.map(([label,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a></li>').join('')
  $('lower').textContent=site.floors[1]||''

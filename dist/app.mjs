@@ -2,10 +2,10 @@ import {roomView} from './notes.mjs'
 import {movementPad,lookGesture} from './stick.mjs'
 import {loadMesh} from './mesh.mjs'
 import {clamp} from './layout.mjs'
-import {site,key,ramsey,stair,roads,whichFloor,inFlight,downhill,direction,spiralAngle} from './cases.mjs'
+import {site,key,ramsey,stair,rooms,whichFloor,inFlight,downhill,direction,spiralAngle} from './cases.mjs'
 import {tourGuide} from './guide.mjs'
 import {renderer,lens,project,clearOf} from './render.mjs'
-import {loc,point,ground,navigation,home,views,waypoints,route,staircase,frontInside,upperFlight} from './nav.mjs'
+import {loc,point,ground,outdoors,navigation,home,views,waypoints,route,staircase,inside,frontInside,upperFlight} from './nav.mjs'
 const $=id=>document.getElementById(id),stage=$('stage'),canvas=$('scene'),enter=$('enter'),next=$('next'),map=$('map'),about=$('about')
 const {sin,cos,PI,atan2,hypot,abs}=Math
 let camera=home(),house,nav,draw,keys=new Set(),tour=[],guided=false,turn=null,heading=null
@@ -15,6 +15,7 @@ const delta=(a,b)=>atan2(sin(a-b),cos(a-b))
 const eye=(v=camera)=>[v.x,ground(v.x,v.z,v.f)+1.584,v.z]
 const optics=()=>lens(camera.a,camera.p,stage.clientWidth/stage.clientHeight)
 const current=()=>loc(camera.x,camera.z,camera.f)
+const outside=(p=camera)=>outdoors(p.x,p.z,p.f)
 const request=()=>{if(!raf&&ready&&!document.hidden)raf=requestAnimationFrame(refresh)}
 const stop=(keepPad=false)=>{if(!keepPad)stick?.reset();if(camera.f!==5)climb=0;guide.reset();tour=[];guided=false;turn=null;heading=null;scroll=0;keys.clear();$('reticle').hidden=true}
 const onStart=()=>{last=0;request()}
@@ -52,9 +53,8 @@ function jump(v){
 }
 function fixFraming(){
  if(camera.z>11.91&&abs(camera.x+3.54)<.02){
-   const phone=innerWidth/innerHeight<.8
-   camera.a=key==='james'?.271:key==='petersen'?.164:phone?(ramsey?.191:.168):.131
-   camera.p=key==='petersen'?.243:key==='james'?.112:phone?(ramsey?.139:.151):.186
+   const [wide,tall]=site.facing||[[.131,.186],[.168,.151]]
+   ;[camera.a,camera.p]=innerWidth/innerHeight<.8?tall:wide
  }
 }
 function lookAt(p,tilt){
@@ -71,7 +71,7 @@ function autoPath(pts,final){
 }
 function enterHouse(){
  stop()
- autoPath(waypoints(camera,frontInside()),{a:key==='moore'?.62:.021,p:-.119})
+ autoPath(waypoints(camera,frontInside()),{a:inside[2],p:-.119})
 }
 function frontRoute(up,rear=camera.z< -10.4){
  stop()
@@ -85,8 +85,7 @@ function stairsRoute(to=Number(whichFloor(camera)!==1)){
  stop()
  const points=staircase(to,camera)
  if(ramsey&&!to)points.push(point(-.046,-6.012),point(-.047,-4.81))
- const a=ramsey?(to?-1.14:-2.932):(to?-1.72:key==='moore'?-1.995:-.86)
- autoPath(points,{a,p:-.103})
+ autoPath(points,{a:stair.turn[to],p:-.103})
 }
 const onScreen=point=>project(point,eye(),camera,stage.clientWidth,stage.clientHeight)
 function interfaceUpdate(){
@@ -102,12 +101,12 @@ function interfaceUpdate(){
  const ang=(site.north-camera.a)*180/PI
  $('needle').style.transform='rotate('+ang+'deg)'
  $('north').setAttribute('transform','rotate('+(-ang)+' 44 14)')
- let [x,y,d]=onScreen([-.034,key==='petersen'?-1.135:-.667,2.821])
+ let [x,y,d]=onScreen([-.034,ground(-.034,2.821,0),2.821])
  const upright=innerWidth<innerHeight
  if(upright)y+=Math.min(61,innerHeight*.068)
  else if(innerHeight<525)y+=9
  else y+=20
- enter.hidden=guided||camera.z<3.12||x<78||x>innerWidth-78||y<165||y>innerHeight-(upright?135:22)||d<.1
+ enter.hidden=guided||!out||camera.z<3.12||x<78||x>innerWidth-78||y<165||y>innerHeight-(upright?135:22)||d<.1
  if(!enter.hidden){enter.style.left=x+'px';enter.style.top=y+'px'}
  next.hidden=(out||!site.stair)&&!guided
  $('ascend').hidden=guided||out||!ramsey||camera.f!==0
@@ -127,13 +126,13 @@ function moving(dt){
  }
  if(tour.length){
   let q=tour[0],len=dist(q),dz=q.z-camera.z,dx=q.x-camera.x
-  let a=atan2(dx,-dz),p=camera.z>2.6?.034:-.064
+  let a=atan2(dx,-dz),p=camera.z>2.6&&outside()?.034:-.064
   const spiral=q.f===5||camera.f===5
   if(inFlight(camera.f)||inFlight(q.f)){
    const elevation=ground(q.x,q.z,q.f)-ground(camera.x,camera.z,camera.f)
    p=elevation<-.001?-.493:elevation>.001?.218:-.147
   }
-  let speed=guided?(camera.z>2.4?3.24:spiral?.884:inFlight(camera.f)?1.62:2.08):2.49
+  let speed=guided?(camera.z>2.4&&outside()?3.24:spiral?.884:inFlight(camera.f)?1.62:2.08):2.49
   if(guided){
    if(len<.62&&tour.length>1){
     let r=tour[1],b=atan2(r.x-q.x,q.z-r.z)
@@ -178,8 +177,8 @@ function moving(dt){
     if(q.f===5)climb=camera.f===0?1:-1
     Object.assign(camera,q)
     if((camera.f===2||camera.f===4)&&!looking()){
-     const slope=camera.f===4?-1:Math.sign(site.height)*direction
-     look(a,abs(cos(a))<.5?-.071:slope*cos(a)<0?.244:-.462,4.5)
+     const slope=camera.f===4?-1:Math.sign(site.height)*direction,ahead=stair.sideways?sin(a):-cos(a)
+     look(a,abs(ahead)<.5?-.071:slope*ahead>0?.244:-.462,4.5)
     }
    }
   }
@@ -206,7 +205,7 @@ function refresh(t){
  }
  if(dirty||active&&full||!active&&!full)resize(active?quality:1)
  full=!active
- draw(eye(),camera.a,camera.p,current()==='Front walk')
+ draw(eye(),camera.a,camera.p,outside())
  interfaceUpdate()
  if(go||looking())last=t
  else last=0
@@ -221,7 +220,7 @@ function clicked(x,y){
  let dir=f.map((k,i)=>k+dx*R[i]+dy*U[i])
  let horiz=hypot(dir[0],dir[2]),u=dir[0]/horiz,v=dir[2]/horiz
  let src=eye(),q=camera,t=.1
- if(current()==='Front walk'&&camera.z>1.95&&v<0&&abs(camera.x-u*(camera.z/v))<.84&&src[1]-camera.z*dir[1]/(v*horiz)>.06){enterHouse();return}
+ if(outside()&&camera.z>1.95&&v<0&&abs(camera.x-u*(camera.z/v))<.84&&src[1]-camera.z*dir[1]/(v*horiz)>.06){enterHouse();return}
  if(ramsey&&camera.f===0&&camera.z< -5.48&&camera.z> -6.77&&v>0&&abs(camera.x+u*(-5.47-camera.z)/v-1.28)<.74){stairsRoute();return}
  for(;t<12;t+=.06){
   let p=nav.step(q,camera.x+u*t,camera.z+v*t)
@@ -231,9 +230,9 @@ function clicked(x,y){
  }
  // For a tap on a visible floor, walk around a chair or a door jamb.
  // Reject long detours and lines of sight through full walls.
- if(!inFlight(camera.f)&&q.f===camera.f&&camera.z<0&&dir[1]/horiz<-.18){
+ if(!inFlight(camera.f)&&q.f===camera.f&&!outside()&&dir[1]/horiz<-.18){
   const dist=-1.584*horiz/dir[1],to=point(camera.x+dist*u,camera.z+dist*v,camera.f)
-  if(dist<7&&dist>t+.08&&to.z<0&&nav.free(to.x,to.z,to.f)){
+  if(dist<7&&dist>t+.08&&!outside(to)&&nav.free(to.x,to.z,to.f)){
    const wall=house.walls.some(([a,b,c,d,k])=>{
     if(k!==to.f)return false
     const s=a===c?(a-camera.x)/u:(b-camera.z)/v
@@ -255,7 +254,7 @@ function clicked(x,y){
   frontRoute(up,true);return
  }
  if(camera.f===2||q.f===2){
-   stairsRoute(Number(v*direction>0))
+   stairsRoute(Number((stair.sideways?u:v)*direction>0))
    return
  }
  tour=[q]
@@ -333,32 +332,34 @@ function drawMap(f){
  $('whereKey').style.visibility=f===whichFloor(camera)?'visible':'hidden'
  // Keep the front approach below the plan when switching houses.
  let list=views.slice(1).filter(v=>v[4]===f);$('mapStop').hidden=!(ramsey&&f===1)
- let r=roads.slice(1).filter(v=>v[4]===f)
+ const parts=new Map()
+ for(const room of rooms)if(room[4]===f)parts.set(room[5],[...parts.get(room[5])||[],room])
  function label(v){
-  const [id,title,,,,,,x,z]=v
-  let titleLabel=({hall:'Hall',pantry:'Pantry',sun:'Sun room',spiral:'Spiral',breakfast:'Breakfast room',back:'Back hall',landing:'Landing',upper:'Landing',bedroom:'JonBenét’s room',spiraltop:'Spiral',hallway:'Hall',common:'Laundry',patio:'Patio',pool:'Pool',bar:'Bar'})[id]||title
-  let parts=titleLabel.includes(' ')?titleLabel.split(' '):[titleLabel]
+  const [id,title,,,,,,x,z,short]=v,titleLabel=short||title
+  const words=titleLabel.split(' ')
   const badge=!!guide.stopFor(id),shift=badge?.443:0
   const avoid=f===whichFloor(camera)&&Math.abs(camera.x-x)<1.4&&Math.abs(camera.z-z-shift)<.72
   const labelZ=avoid&&site.floors.length===1?z+(camera.z>z?-.47:.39):z
-  let labels=parts.map((s,i)=>'<tspan x="'+x+'" y="'+(labelZ+shift+.19+(i-(parts.length-1)*.5)*.655)+'">'+s+'</tspan>').join('')
-  return (badge?'<use href="#flag" x="'+(x-.481)+'" y="'+(labelZ-(parts.length>1?1.119:.956))+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+labels+'</text>'
+  const lines=words.map((s,i)=>'<tspan x="'+x+'" y="'+(labelZ+shift+.19+(i-(words.length-1)*.5)*.655)+'">'+s+'</tspan>').join('')
+  return (badge?'<use href="#flag" x="'+(x-.481)+'" y="'+(labelZ-(words.length>1?1.119:.956))+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+lines+'</text>'
  }
  $('roomList').innerHTML='<option value="" selected>Go to room…</option>'+list.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')
  $('roomList').onchange=e=>{if(e.target.value){guide.jumpRoom(e.target.value)}}
  let stroke=house.walls.filter(a=>a[4]===f).map(a=>'M'+a[0]+','+a[1]+' L'+a[2]+','+a[3]).join(' ')
- for(let [a,b,c,d,,t] of r){
-  let v=roomView(t)
-  if(!v)continue
-  let where=current()===t
-  h+='<g role="button" class="room '+(where?'where ':'')+(guide.stopFor(v[0])?'marked':'')+'" data-room="'+v[0]+'" aria-label="'+(t==='Foyer'?t:v[1])+'" tabindex="0"><rect x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'"/></g>'
-  if(t!=='Foyer')labels+='<g class="room'+(guide.stopFor(v[0])?' marked':'')+'" data-label="'+v[0]+'">'+label(v)+'</g>'
+ const labelled=new Set()
+ for(const [name,rects] of parts){
+  const v=roomView(name),marked=guide.stopFor(v[0])?'marked':''
+  h+='<g role="button" class="room '+(current()===name?'where ':'')+marked+'" data-room="'+v[0]+'" aria-label="'+(name==='Foyer'?name:v[1])+'" tabindex="0">'+
+   rects.map(([a,b,c,d])=>'<rect x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'"/>').join('')+'</g>'
+  if(!labelled.has(v))labels+='<g class="room '+marked+'" data-label="'+v[0]+'">'+label(v)+'</g>'
+  labelled.add(v)
  }
  h+='<g pointer-events="none"><path stroke="#d4cbc0" d="'+stroke+'"/>'
  if(site.stair){
- const l=stair.l,rr=stair.r,t=Math.min(stair.start,stair.end),b=Math.max(stair.start,stair.end)
- h+='<path d="M'+l+' '+t+'V'+b+'H'+rr+'V'+t+'Z" fill="#202b37"/>'
- for(let i=1;i<13;i++)h+='<path d="M'+l+' '+(t+i*(b-t)/13)+'H'+rr+'" stroke="#a7adb3" stroke-width=".043"/>'
+  const {l,r}=stair,near=Math.min(stair.start,stair.end),run=abs(stair.end-stair.start)
+  h+='<g'+(stair.sideways?' transform="matrix(0 1 1 0 0 0)"':'')+'><path d="M'+l+' '+near+'V'+(near+run)+'H'+r+'V'+near+'Z" fill="#202b37"/>'
+  for(let i=1;i<13;i++)h+='<path d="M'+l+' '+(near+i*run/13)+'H'+r+'" stroke="#a7adb3" stroke-width=".043"/>'
+  h+='</g>'
  }
  if(ramsey&&f!==1){
   h+='<circle cx="4.82" cy="-13.05" r=".94" fill="none" stroke="#e6d6bf"/>'
@@ -367,12 +368,11 @@ function drawMap(f){
    h+='<path d="M4.82 -13.05l'+(.942*cos(a))+' '+(.942*sin(a))+'" stroke="#aab1ba" stroke-opacity=".42" stroke-width=".038"/>'
   }
  }
- if(key==='fox'&&f===1)h+='<rect x="-8.1" y="-14.31" width="10.7" height="5.27" fill="#568a9b" fill-opacity=".26" stroke="#92cfdb"/>'
- if(key==='moore'&&!f)h+='<path d="M-1.076 .163Q-.21 .163-.21 1.268H-1.076" stroke-width=".051"/>'
+ h+=site.marks?.[f]||''
  if(!f)h+='<path d="M-.74 .08Q0 1.35 .74 .08M-1.04 .19Q0 1.83 1.04 .19" stroke-width=".055"/>'
  if(f===whichFloor(camera)){
   let x=camera.x,z=camera.z
-  if(current()==='Front walk'){x=0;z=1.02}
+  if(outside()){x=0;z=1.02}
   h+='<g transform="translate('+x+' '+z+') rotate('+camera.a*180/PI+')" stroke="none"><path d="M0 0 L-.46 -.94 L.46 -.94Z" fill="#ffd696" opacity=".43"/><circle r=".253" fill="#ffd38b" stroke="#1c2330" stroke-width=".084"/></g>'
  }
  h+=labels+'</g>'
@@ -388,7 +388,7 @@ async function start(){
  const images=Promise.all(['surfaces',ramsey?'illumination':key+'-illumination','foliage'].map(s=>new Promise((resolve,reject)=>{
   let i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Unable to load the room textures.'));i.src=new URL(s+'.webp',import.meta.url)
  })))
- house=await loadMesh(key);house.daylight=!ramsey;house.pool=key==='fox';nav=navigation(house)
+ house=await loadMesh(key);house.daylight=!site.evening;house.pool=key==='fox';nav=navigation(house)
  draw=renderer(canvas,house,await images)
  // Geometry and pixels now live on the GPU. Release construction arrays.
  delete house.data

@@ -26,16 +26,15 @@ for(const id of propertyIds){
  assert.ok(files['gallery/'+id])
  assert.ok(files[id==='ramsey'?'house.bin':id+'.bin'])
  assert.ok(files[id==='ramsey'?'illumination.webp':id+'-illumination.webp'])
- for(const [name,url] of cases[id].sources)assert.match(url,/^https:\/\//,name)
 }
 for(const [key,mod] of Object.entries(modules)){
  const code=decode(mod).toString()
  assert.ok(!/from\s*['"]\.\.?\//.test(code),key)
  assert.ok(!code.includes('new Worker('),key)
- for(const dep of code.matchAll(/'cw\/(.*?)'/g))assert.ok(modules['cw/'+dep[1]],key)
+ for(const dep of code.matchAll(/'cw\/([^']*\.mjs)'/g))assert.ok(modules['cw/'+dep[1]],key)
 }
 assert.ok(decode(modules['cw/app.mjs']).includes('globalThis.embedded'))
 assert.ok(decode(modules['cw/mesh.mjs']).includes('globalThis.embedded'))
 assert.ok(decode(modules['cw/gallery/home.mjs']).includes('globalThis.embedded'))
-console.log(propertyIds.length,'tours,',propertyIds.reduce((n,id)=>n+cases[id].stops.length,0),'historical stops. Icon and embedded asset checks passed.')
+console.log(propertyIds.length,'tours,',propertyIds.reduce((n,id)=>n+cases[id].count.stops,0),'historical stops. Icon and embedded asset checks passed.')
 

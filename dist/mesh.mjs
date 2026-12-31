@@ -1,6 +1,6 @@
 export const stride=20
 async function fallback(key){
- const {prepare,builder}=await import('./assemble.mjs')
+ const {prepare,builder}=await import('./models/assemble.mjs')
  return prepare(await builder(key))
 }
 export async function loadMesh(key='ramsey'){

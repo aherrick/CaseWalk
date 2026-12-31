@@ -58,11 +58,11 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 | Landing page and covers | `dist/gallery/`, `dist/start.mjs`, `artwork/` |
 | Floor plans on the landing page | `build/plans.mjs`, `dist/gallery/preview.mjs` |
 | Shared link previews | `dist/index.html`, `build/pages.mjs`, `build/share.mjs` |
-| Property records, references and room notes | `dist/cases.mjs`, `dist/landmarks.mjs`, `dist/notes.mjs` |
+| The list of houses, and each one's rooms, stops, notes and references | `dist/cases.mjs`, `dist/houses/` |
 | Guided stops and floor plan | `dist/guide.mjs`, `dist/app.mjs` |
 | Movement, doors and stairs | `dist/nav.mjs`, `dist/stick.mjs`, `dist/app.mjs` |
-| Rooms, geometry and collision bounds | `dist/layout.mjs`, `dist/world.mjs`, `dist/ramsey.mjs`, `dist/fox.mjs`, `dist/historic.mjs`, `dist/period.mjs` |
-| Mesh loading and rendering | `dist/assemble.mjs`, `dist/mesh.mjs`, `dist/render.mjs` |
+| Rooms, geometry and collision bounds | `dist/models/`, `dist/layout.mjs` |
+| Mesh loading and rendering | `dist/mesh.mjs`, `dist/render.mjs`, `dist/models/assemble.mjs` |
 | Branding | `icons/`, `artwork/`, `build/branding.cjs` |
 
 Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 50 openings in both directions, 759 ordered routes across 57 viewpoints, 624 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.

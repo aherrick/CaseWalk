@@ -1,4 +1,4 @@
-import {hasTour,site,gallery,address,propertyIds} from './cases.mjs'
+import {key,site,gallery,address,propertyIds} from './cases.mjs'
 
 // The gallery and the tours share this script. Load only what the page needs.
 const local=path=>new URL(path,import.meta.url)
@@ -20,19 +20,19 @@ function styles(path){
   })
 }
 async function openPage(){
-  if(hasTour){
+  if(key){
     document.title='CaseWalk · '+site.title
     document.querySelector('meta[name="theme-color"]').content='#16202c'
     for(const image of ['surfaces','foliage'])preload(image+'.webp','image')
-    for(const module of ['app','mesh','nav','guide','render','stick','notes'])preload(module+'.mjs')
+    for(const module of ['app','mesh','nav','layout','guide','render','stick','notes'])preload(module+'.mjs')
   }else{
     for(const module of ['home','preview','plans'])preload('gallery/'+module+'.mjs')
   }
-  await styles(hasTour?'style.css':'gallery/home.css')
-  const page=document.getElementById(hasTour?'tour':'collection')
+  await styles(key?'style.css':'gallery/home.css')
+  const page=document.getElementById(key?'tour':'collection')
   document.body.appendChild(page.content)
   document.querySelectorAll('template').forEach(t=>t.remove())
-  if(hasTour)await import('./app.mjs')
+  if(key)await import('./app.mjs')
   else await import('./gallery/home.mjs')
 }
 // Links once looked like ?house=ramsey. Send those to the tour's page.

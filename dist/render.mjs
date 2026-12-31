@@ -33,7 +33,7 @@ export function hidden({g,d},[x,y,z],pool,outside,facing=0){
  if(g===3)return y<.6||z>1.74
  if(g===2)return y<.05||!d&&(z<-2.5||z<-.23&&facing<-.89)
  if(g===1)return pool?z>-.44:y>.08&&(z>-1.799||z<-8.61||x<-1.32)
- return z>2.23||y<-.58&&(x<-.48||z<-5.7)
+ return outside&&z>2.23||y<-.58&&(x<-.48||z<-5.7)
 }
 export function renderer(canvas,house,textures){
  const options={alpha:false,antialias:false,powerPreference:'low-power',depth:true,stencil:false,preserveDrawingBuffer:false}

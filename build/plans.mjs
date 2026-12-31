@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url'
 const W=1280,H=620,margin=18,approach=3.7
 
 export async function plan(mesh){
- const {navigation,views,viewpoint,waypoints,route,point}=await import('../dist/nav.mjs')
- const {roads,site}=await import('../dist/cases.mjs')
+ const {navigation,views,viewpoint,waypoints,route,point,onFlight}=await import('../dist/nav.mjs')
+ const {rooms:parts,site}=await import('../dist/cases.mjs')
  const main=mesh.walls.filter(w=>w[4]===0)
  const X=main.flatMap(w=>[w[0],w[2]]),back=Math.min(...main.flatMap(w=>[w[1],w[3]])),front=Math.max(...main.flatMap(w=>[w[1],w[3]]))
  const left=Math.min(...X),right=Math.max(...X)
@@ -28,14 +28,14 @@ export async function plan(mesh){
   for(const p of route(nav,from,waypoints(from,to)))walk.push(at(p.x,p.z))
   from=to
  }
- const rooms=roads.slice(1).filter(r=>r[4]===0).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
+ const rooms=parts.filter(r=>r[4]===0).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
  const furniture=mesh.blocks.filter(([a,b,c,d,level])=>level===0&&Math.min(c-a,d-b)>.36&&d<front).map(box)
  const walls=main.map(([a,b,c,d])=>[...at(a,Math.max(b,d)),...at(c,Math.min(b,d))]).sort((p,q)=>p[0]-q[0])
  const {l,r,start,end}=site.stair||{},steps=[]
- if(site.stair)for(let i=0;i<=10;i++){
-  const z=start+(end-start)*i/10
-  steps.push([...at(l,z),...at(r,z)])
- }
+ if(site.stair)for(let i=0;i<=10;i++)steps.push([l,r].flatMap(side=>{
+  const {x,z}=onFlight(side,start+(end-start)*i/10)
+  return at(x,z)
+ }))
  return {rooms,walls,furniture,steps,walk}
 }
 

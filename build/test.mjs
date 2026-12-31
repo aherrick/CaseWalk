@@ -2,15 +2,25 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
-import {prepare,stride,builder} from '../dist/assemble.mjs'
+import {prepare,stride,builder} from '../dist/models/assemble.mjs'
 if(!process.argv[2]){
  globalThis.location=new URL('../dist/',import.meta.url)
- const {cases,propertyIds,hasTour}=await import('../dist/cases.mjs')
- assert.equal(hasTour,false,'the root should open the gallery')
- assert.deepEqual([...propertyIds].sort(),Object.keys(cases).sort())
- for(const [path,opens] of [['ramsey/',true],['fox',true],['james?from=chat',true],['nowhere/',false]]){
+ const {cases,propertyIds,key}=await import('../dist/cases.mjs')
+ assert.equal(key,undefined,'the root should open the gallery')
+ for(const [path,opens] of [['ramsey/','ramsey'],['fox','fox'],['james?from=chat','james'],['nowhere/',undefined]]){
    globalThis.location=new URL('../dist/'+path,import.meta.url)
-   assert.equal((await import('../dist/cases.mjs?'+path)).hasTour,opens,path)
+   assert.equal((await import('../dist/cases.mjs?'+path)).key,opens,path)
+ }
+ // The gallery counts without loading the records, and names its size in words.
+ for(const id of propertyIds){
+   const {floors,stops,sources}=(await import('../dist/houses/'+id+'.mjs')).default
+   assert.deepEqual(cases[id].count,{floors:floors.filter(Boolean).length,stops:stops.length,sources:sources.length},id)
+   for(const [name,url] of sources)assert.match(url,/^https:\/\//,name)
+ }
+ const size=['six','seven','eight','nine'][propertyIds.length-6]
+ for(const file of ['dist/index.html','README.md']){
+   const mentions=readFileSync(file,'utf8').match(/\w+(?= historic homes)/gi)
+   assert.ok(mentions.length&&mentions.every(word=>word.toLowerCase()===size),file+' should say '+size+' historic homes')
  }
  const {page}=await import('./pages.mjs')
  for(const id of propertyIds)assert.equal(readFileSync('dist/'+id+'/index.html','utf8'),page(id),'run npm run offline')
@@ -20,7 +30,7 @@ if(!process.argv[2]){
    assert.deepEqual([image.readUInt16BE(frame+7),image.readUInt16BE(frame+5)],[1200,630],name)
    assert.ok(image.length<200000,name)
  }
- const files=['index.html','mark.svg','start.mjs','layout.mjs','landmarks.mjs','cases.mjs','gallery/home.css','gallery/home.mjs','gallery/preview.mjs','gallery/plans.mjs','gallery/domicile.svg']
+ const files=['index.html','mark.svg','start.mjs','cases.mjs','gallery/home.css','gallery/home.mjs','gallery/preview.mjs','gallery/plans.mjs','gallery/domicile.svg']
  for(const width of [760,1200]){
    const covers=propertyIds.map(id=>'gallery/'+id+'-'+width+'.webp')
    for(const file of covers)assert.equal(readFileSync('dist/'+file).toString('ascii',8,12),'WEBP',file)
@@ -38,9 +48,8 @@ const id=process.argv[2]
 globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {navigation,views,viewpoint,subject,ground,route,waypoints,staircase,upperFlight}=await import('../dist/nav.mjs')
 const {project,clearOf}=await import('../dist/render.mjs')
-const {key,site,hasTour}=await import('../dist/cases.mjs')
-assert.ok(hasTour,'direct link should open '+id)
-assert.equal(key,id)
+const {key,site}=await import('../dist/cases.mjs')
+assert.equal(key,id,'direct link should open '+id)
 const {data,...info}=prepare(await builder(id))
 const prefix=id==='ramsey'?'':id+'-',file=id==='ramsey'?'house.bin':id+'.bin'
 const raw=gunzipSync(readFileSync('dist/'+file)),end=4+raw.readUInt32LE(0)
@@ -108,7 +117,7 @@ if(id==='ramsey'){
   }
  }
 }
-const bytes=readdirSync('dist').filter(v=>statSync('dist/'+v).isFile()).filter(v=>v===file||v===prefix+'illumination.webp'||!v.endsWith('.bin')&&!v.endsWith('illumination.webp')&&!['favicon.ico','apple-touch-icon.png','favicon-32.png','period.mjs','historic.mjs','fox.mjs','world.mjs','assemble.mjs','ramsey.mjs'].includes(v)).reduce((s,v)=>s+statSync('dist/'+v).size,0)
+const bytes=readdirSync('dist').filter(v=>statSync('dist/'+v).isFile()).filter(v=>v===file||v===prefix+'illumination.webp'||!v.endsWith('.bin')&&!v.endsWith('illumination.webp')&&!['favicon.ico','apple-touch-icon.png','favicon-32.png'].includes(v)).concat('houses/'+id+'.mjs').reduce((s,v)=>s+statSync('dist/'+v).size,0)
 console.log(key,mesh.count-1,'quads',bytes,'bytes',views.length**2,'viewpoint walks',failed.length,'failures',failed.slice(0,11))
 assert.ok(bytes<1_000_000)
 assert.equal(failed.length,0)

@@ -2,7 +2,7 @@ import {pack,model} from './world.mjs'
 // A build-time compressor writes native packed vertices, ordered by floor and cell.
 // All layers share a single mesh and two material textures. Older browsers can
 // construct the mesh locally from the same room definitions.
-import {stride} from './mesh.mjs'
+import {stride} from '../mesh.mjs'
 export {stride}
 export function prepare(build){
  const house=model(build)
@@ -63,6 +63,6 @@ export function prepare(build){
 export async function builder(key){
  if(key==='ramsey')return undefined
  if(key==='fox')return (await import('./fox.mjs')).fox
- const {historic}=await import('./historic.mjs')
- return api=>historic(key,api)
+ const [{historic},record]=await Promise.all([import('./historic.mjs'),import('../houses/'+key+'.mjs')])
+ return api=>historic(key,api,record.default)
 }

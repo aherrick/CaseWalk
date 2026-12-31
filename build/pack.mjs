@@ -1,4 +1,4 @@
-import {prepare,stride,builder} from '../dist/assemble.mjs'
+import {prepare,stride,builder} from '../dist/models/assemble.mjs'
 import {gzipSync} from 'node:zlib'
 import {writeFileSync} from 'node:fs'
 const key=process.argv[2]||'ramsey'

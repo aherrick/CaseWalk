@@ -1,10 +1,9 @@
 // Furniture and architectural components shared across the historic houses.
 import {period} from './period.mjs'
-import {cases} from './cases.mjs'
-export function historic(id,api){
+export function historic(id,api,{height:H,stair}){
  const {box,beam,cyl,frame,face,floor,obstacle,lamp,glow,banner,bush,hinged,tex,lit,random,select,wood,gold,white,dark,oak,timber,brick,pavers,roof,plaster,wall,opening,deck,runner,painting,ceiling}=api
- const {sin,cos,PI}=Math, b=id==='borden',H=cases[id].height
- const {l,r,start,end}=cases[id].stair||{},mid=(l+r)/2
+ const {sin,cos,PI}=Math, b=id==='borden'
+ const {l,r,start,end}=stair||{},mid=(l+r)/2
  const trim=b?'734d36':id==='petersen'?'dbceb4':'e8dcc2',walnut=tex(4,'886556',1.36),paper=tex(7,b?'dfd9bb':'e1dfc8',1.61),sage=tex(8,'889681',1.21),ivory=tex(8,'fff5df',1.55)
  const side=b?'a8a889':'e1dfd4',shade=b?'35483b':'54645d',sky=lit('dceffa',1.016)
  let y=0,h=H
@@ -134,7 +133,7 @@ export function historic(id,api){
   for(let k=.003;k<h;k+=.142)box((x+X)/2,t+k,z+.042,X-x,.025,.034,b?'b8b796':'f3f1e4')
   for(let a of [x+.052,X-.052])box(a,t-.003,z+.055,.11,h,.103,trim)
  }
- if(!cases[id].stair)return period(id,api,{layer,H,walnut,ivory,paper,sage,trim,crosswall,partition,sash,table,cupboard,picture,pendant,oilLamp,bed,couch,range,gable,siding})
+ if(!stair)return period(id,api,{layer,H,walnut,ivory,paper,sage,trim,crosswall,partition,sash,table,cupboard,picture,pendant,oilLamp,bed,couch,range,gable,siding})
  const grass=tex(9,'72a056',2.24),yard=b?-.714:-.552
  floor(-44,-40,44,42,yard,grass)
  const center=z=>-.036*Math.max(0,z-2)**2

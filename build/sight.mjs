@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
-import {prepare,builder,stride} from '../dist/assemble.mjs'
+import {prepare,builder,stride} from '../dist/models/assemble.mjs'
 const id=process.argv[2]
 if(!id){
  const {propertyIds}=await import('../dist/cases.mjs')
@@ -13,9 +13,9 @@ if(!id){
  process.exit()
 }
 globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
-const {navigation,ground,loc}=await import('../dist/nav.mjs')
+const {navigation,ground,loc,onFlight}=await import('../dist/nav.mjs')
 const {hidden}=await import('../dist/render.mjs')
-const {roads,stair,site,ramsey}=await import('../dist/cases.mjs')
+const {rooms,stair,site,ramsey}=await import('../dist/cases.mjs')
 const mesh=prepare(await builder(id)),nav=navigation(mesh),pool=id==='fox'
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
@@ -68,12 +68,18 @@ const rays=Array.from({length:240},(_,i)=>{
 const eye=(x,z,f)=>[x,ground(x,z,f)+1.584,z],faults=[]
 const note=(what,room,o,p)=>faults.push(what+' from '+room+' '+o.map(v=>v.toFixed(2))+(p?' at '+p.map(v=>v.toFixed(2)):''))
 const spots=[]
-for(const [a,b,c,d,f] of roads.slice(1))if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f)&&z<0)spots.push([eye(x,z,f),loc(x,z,f)])
-if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++)spots.push([eye((stair.l+stair.r)/2,stair.start+(stair.end-stair.start)*i/8,f),'the stairs'])
+for(const [a,b,c,d,f] of rooms)if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f))spots.push([eye(x,z,f),loc(x,z,f)])
+if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++){
+ const {x,z}=onFlight((stair.l+stair.r)/2,stair.start+(stair.end-stair.start)*i/8)
+ spots.push([eye(x,z,f),'the stairs'])
+}
+// The frame of an outside door belongs to the outside.
+const outer=mesh.doors.filter((d,i)=>mesh.calls.some(c=>c.g===2&&c.d===i+1))
+const frame=p=>outer.some(d=>Math.hypot(p[0]-d.center[0],p[2]-d.center[1])<d.w/2+.25)
 for(const [o,room] of spots)for(const d of rays){
  const hit=look(o,d,c=>!hidden(c,o,pool,false))
  if(!hit)note('sky',room,o)
- else if(hit.call.g===2&&!hit.call.d&&hit.at[2]<-.12)note('exterior',room,o,hit.at)
+ else if(hit.call.g===2&&!hit.call.d&&!frame(hit.at))note('exterior',room,o,hit.at)
 }
 // Through the open front door, then at each step where a layer starts to be drawn.
 let views=0,changes=0
