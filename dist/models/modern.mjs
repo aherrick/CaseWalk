@@ -1,14 +1,16 @@
 // Walls, roofs, windows and furniture for the twentieth-century houses. A piece faces
 // +z at turn 0, +x at 1, -z at 2 and -x at 3. Its back stands at the point it is given.
 const turns=[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0]]
-export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
+// Woodwork is painted in the trim color, unless casing names another finish for the
+// skirting, the door frames and the surrounds of the windows.
+export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
  const {box,cyl,beam,face,panel,floor,wall,opening,obstacle,lamp,glow,tex,lit,random,gold,dark}=api
  const walnut=tex(4,'8d6350',1.3),maple=tex(4,'f0d3ae',1.2),iron='2c2b2d',steel='b9bfc1',china='f7f4ec',linen=tex(8,'fffaf0',1.2)
  const {sin,cos,sqrt,PI}=Math
  let y=0,top=0
  // A hanging light. Some of its glow reaches the ceiling, from either side of the rod.
  const ceiling=(x,z,h,r,energy)=>{api.ceiling(x,z,h,r,energy);for(const s of [-.24,.24])lamp(x+s,h+.25,z,energy*.16,'ffdaac',2.2)}
- const layer=(group,level,at,height)=>{y=at;top=height;api.select(group,level,at,height)}
+ const layer=(group,level,at,height,open)=>{y=at;top=height;api.select(group,level,at,height,open)}
  // Everything below is drawn in a piece's own frame: along it, up, then out from its back.
  function place(x,z,k=0){
   const [rx,rz,fx,fz]=turns[k],odd=k%2,at=(a,d)=>[x+a*rx+d*fx,z+a*rz+d*fz]
@@ -31,10 +33,10 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
   const back=(a,b,t)=>far&&(axis?panel(at-.069,y+t,a,at-.069,y+top,b,far):panel(b,y+t,at-.069,a,y+top,at-.069,far))
   const piece=(a,b)=>{
    if(b-a<.01)return
-   if(axis)wall(at,a,at,b,near,.12,sides);else wall(a,at,b,at,near,.12,sides)
+   if(axis)wall(at,a,at,b,near,.12,sides,casing);else wall(a,at,b,at,near,.12,sides,casing)
    back(a,b,0)
   }
-  for(const [a,b,H=h] of gaps){piece(from,a);opening(a,b,at,axis,H,near);back(a,b,H);from=b}
+  for(const [a,b,H=h] of gaps){piece(from,a);opening(a,b,at,axis,H,near,casing);back(a,b,H);from=b}
   piece(from,to)
  }
  const across=(x,X,z,gaps,finish,sides,h)=>run(0,z,x,X,gaps,finish,sides,h)
@@ -44,9 +46,10 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
   const p=place(x,z,k),d=sill<.2?.1:.066
   p.sheet(0,sill,d+.004,w,h,pane)
   if(blind)p.sheet(0,sill+h*(1-blind),d+.012,w,h*blind,tex(8,'e9dfc6',1))
-  for(const s of [-1,1])p.box(s*(w/2+.045),sill-.03,d+.02,.09,h+.05,.055,trim)
-  p.box(0,sill+h,d+.025,w+.2,.1,.066,trim)
-  p.box(0,sill-.05,d+.05,w+.24,.045,.13,trim)
+  const wood=casing||trim
+  for(const s of [-1,1])p.box(s*(w/2+.045),sill-.03,d+.02,.09,h+.05,.055,wood)
+  p.box(0,sill+h,d+.025,w+.2,.1,.066,wood)
+  p.box(0,sill-.05,d+.05,w+.24,.045,.13,wood)
   for(let i=1;i<cols;i++)p.box(w*(i/cols-.5),sill,d+.018,cols===2?.06:.022,h,.024,trim)
   for(let j=1;j<rows;j++)p.box(0,sill+h*j/rows-.011,d+.018,w,j*2===rows&&sill>.3?.045:.022,.027,trim)
   if(day)p.lamp(0,sill+h*.55,.42,light,day,4.6)
@@ -183,13 +186,26 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
  // Kitchen and bath
  function counter(x,z,k,w,{m='f3eee0',work=tex(8,'c9c2b2',1),d=.6,sink,h=.9,doors=Math.max(1,Math.round(w/.5))}={}){
   const p=place(x,z,k)
-  p.box(0,.09,d/2,w,h-.13,d-.03,m);p.box(0,0,d/2-.04,w,.1,d-.1,dark);p.box(0,h-.04,d/2+.01,w+.02,.04,d+.03,work)
+  const l=sink-.26,r=sink+.26,back=d/2-.19,front=d/2+.23,mid=d/2+.02,deep=.14
+  // A slab, from a to b out from the wall, with the sink cut out of it.
+  function slab(t,h,w,a,b,m){
+   const c=(a+b)/2
+   if(sink===undefined)return p.box(0,t,c,w,h,b-a,m)
+   p.box((l-w/2)/2,t,c,l+w/2,h,b-a,m);p.box((r+w/2)/2,t,c,w/2-r,h,b-a,m)
+   p.box(sink,t,(a+back)/2,r-l,h,back-a,m);p.box(sink,t,(front+b)/2,r-l,h,b-front,m)
+  }
+  slab(.09,h-.13,w,.015,d-.015,m);p.box(0,0,d/2-.04,w,.1,d-.1,dark);slab(h-.04,.04,w+.02,-.005,d+.025,work)
   for(let i=0;i<doors;i++){
    const u=w*((i+.5)/doors-.5)
    p.box(u,.13,d-.008,w/doors-.03,h-.21,.016,m);p.box(u+w/doors*.36,h*.62,d+.008,.018,.09,.016,steel)
   }
   if(sink!==undefined){
-   p.box(sink,h-.002,d/2+.02,.62,.012,.44,china);p.box(sink,h+.004,d/2+.02,.52,.008,.34,'aeb6b6')
+   p.box(sink,h-deep-.01,mid,r-l,.01,front-back,china);p.cyl(sink,h-deep,mid,.032,.003,steel,9)
+   for(const s of [-1,1]){
+    const edge=s<0?back:front
+    p.box(sink+s*.256,h-deep,mid,.008,deep+.008,front-back,china);p.box(sink,h-deep,edge-s*.004,r-l-.016,deep+.008,.008,china)
+    p.box(sink+s*.285,h-.002,mid,.05,.01,front-back+.1,china);p.box(sink,h-.002,edge+s*.025,r-l,.01,.05,china)
+   }
    p.rod([sink,h,.09],[sink,h+.24,.09],.014,steel,6);p.rod([sink,h+.24,.09],[sink,h+.22,.27],.013,steel,6)
   }
   p.block(0,d/2,w,d+.03)

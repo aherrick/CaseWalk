@@ -45,10 +45,10 @@ export default {
  ],
  stops:[
   ['sitting','Staff sitting room','Where the baby’s nurse was until 9','Betty Gow, the baby’s nurse, testified that she left him at about 8 and had supper in this wing. The dog was with her in the sitting room the whole time. At about 9 she went upstairs to look at a new dress.',[12.35,.85,-2.5],3],
-  ['living','Living room','A sound a little after 9','Charles and Anne Lindbergh sat by the fire after supper. At about 9:10 or 9:15 he heard what he likened to “the top slats of an orange box falling off a chair”. He thought it came from the kitchen, asked “What is that?” and gave it no more attention.',[1.75,.7,-4.7],1],
-  ['library','Library','Under the nursery window','From about 9:30, Lindbergh sat reading at a desk beside this window, directly below the southeast window of the nursery. The shutters were open. He testified that he saw nothing come down past it. At about 10, Betty Gow ran in to ask if he had the baby.',[-8.45,1,-8.25],1],
-  ['nursery','Nursery','The empty crib','The crib stood against the wall facing the fireplace. Betty Gow came in without turning on a light, listened for the baby’s breathing and found the crib empty. Charles Lindbergh said the covers, still pinned to the mattress, held the shape where the child had been.',[-5.4,.9,-6.2],1],
-  ['window','Southeast window','The envelope on the sill','The shutters here had warped and would not close. Lindbergh found an envelope on this sill, a grating over the radiator, and left it unopened for the state police. The note inside demanded $50,000. Mud was found on the floor. A broken ladder lay outside.',[-8.8,.8,-7.95],0]
+  ['living','Living room','A sound a little after 9','Charles and Anne Lindbergh sat on a sofa here after supper. At about 9:10 or 9:15 he heard what he likened to “the top slats of an orange box falling off a chair”. He thought it came from the kitchen, asked “What is that?” and gave it no more attention.',[1.75,.7,-4.7],1],
+  ['library','Library','Under the nursery window','From about 9:30, Lindbergh sat reading at a desk beside this window, directly below the southeast window of the nursery. The shutters were open. He testified that he saw nothing come down past it. At about 10, Betty Gow asked him if he had the baby.',[-8.45,1,-8.25],1],
+  ['nursery','Nursery','The empty crib','When Betty Gow asked Charles Lindbergh if he had the baby, he went straight up and looked at this crib. The covers, still pinned to the mattress as he recalled, had not collapsed, and the opening where the child had been was still there. He felt that the boy could not have gotten out on his own.',[-5.4,.9,-6.2],1],
+  ['window','Southeast window','The envelope on the sill','Charles Lindbergh found an envelope on this sill, a grating over the radiator. He left it unopened until a state trooper could check it for fingerprints. The note inside demanded $50,000. He also saw yellow clay on the floor below and, on the ground outside, the marks of a ladder.',[-8.8,.8,-7.95],1]
  ],
  notes:{
   front:[0,'Charles Lindbergh Jr. was taken from the upstairs nursery on March 1, 1932, and found dead that May. Bruno Richard Hauptmann was convicted of murder in 1935 and executed in 1936.'],
@@ -58,8 +58,8 @@ export default {
   service:[1,'Charles Lindbergh came home at about 8:25. He put his car in the garage at the west end of the house and came in this way, through the kitchen, to join his wife for supper.'],
   dining:[2,'The Lindberghs ate supper here after he came home. Anne Lindbergh said they finished at about 9, or a little after, and went to sit by the fire in the living room next door.'],
   upstairs:[3,'Betty Gow spent about an hour in Mrs. Whately’s room upstairs. A few minutes before 10 she said, “I must go to the baby,” and walked along the upper passage to his bathroom.'],
-  passage:[3,'Betty Gow left a door open so that light from the hall would reach the nursery. She closed the French window, plugged in a heater and waited about a minute for the room to warm.'],
-  bathroom:[3,'Betty Gow entered the nursery by way of this bathroom just before 10 o’clock. She had last left the baby’s room at about 8.'],
+  passage:[3,'Betty Gow left a door open so that light from the hall would reach the nursery. She closed the French window, plugged in a heater and waited about a minute for the room to warm. Then she bent over the crib and could not hear the baby breathe.'],
+  bathroom:[3,'Betty Gow entered the nursery by way of this bathroom just before 10 o’clock. She had last left the baby’s room at about 8. Earlier, she and Anne Lindbergh had closed its shutters, but those at the southeast window had evidently warped and would not quite close.'],
   bath:[2,'This bathroom connects the nursery with the parents’ bedroom. After Betty Gow asked if she had the baby, Anne Lindbergh went through here, looked quickly at the crib and found it empty.'],
   bedroom:[2,'The Lindberghs talked here for 15 or 20 minutes before he took a bath and went down to the library. At about 10, Betty Gow came in from the hall to ask Anne if she had the baby.']
  }

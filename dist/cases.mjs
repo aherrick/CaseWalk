@@ -12,6 +12,7 @@
 //  porch  the parts of its floor, as [x min, z min, x max, z max]. The first meets the steps.
 //  steps  [where they begin, how far they run, how far they drop]
 //  inside [x, z, heading] just past the door
+//  fromRight  true where the front walk curves in from the right, not the left
 const house=(title,city,month,floors,stops,sources)=>({title,city,month,count:{floors,stops,sources}})
 export const cases={
  ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,6,12),
@@ -21,7 +22,8 @@ export const cases={
  petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,3),
  james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,3,3),
  lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,5,6),
- sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,5,7)
+ sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,5,7),
+ paine:house('The Paine House','Irving, Texas','November 1963',1,5,5)
 }
 export const propertyIds=Object.keys(cases)
 // Each tour has its own page under the gallery, so a shared link shows that house.

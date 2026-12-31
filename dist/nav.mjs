@@ -5,7 +5,7 @@ import {rooms,stair,site,ramsey,direction,alongStair,winding,spiralAngle,inFligh
 const turn=2*Math.PI, begin=.34, endAngle=turn-begin
 const arc=(x,z)=>clamp((spiralAngle(x,z)-begin)/(endAngle-begin))
 const {l,r,start,end,sideways}=stair,{porch,steps}=site
-const pitch=.1,X=-10.7,Z=-19.6,W=Math.max(171,Math.ceil((Math.max(...rooms.map(q=>q[2]))-X)/pitch)+2),H=351,N=W*H
+const pitch=.1,X=-10.7,Z=Math.min(-19.6,...rooms.map(q=>q[1]-.2)),W=Math.max(171,Math.ceil((Math.max(...rooms.map(q=>q[2]))-X)/pitch)+2),H=Math.round((15.5-Z)/pitch),N=W*H
 const roomAt=(x,z,f,slack=0)=>rooms.find(([a,b,c,d,level])=>level===f&&x>=a-slack&&x<=c+slack&&z>=b-slack&&z<=d+slack)
 // The front door is at z=0, though a room can stand forward of it.
 export const outdoors=(x,z,f)=>f===0&&z>0&&!roomAt(x,z,f)
@@ -23,7 +23,10 @@ export const loc=(x,z,f)=>{
  return (roomAt(x,z,f)||rooms.find(q=>q[4]===f))[5]
 }
 export const point=(x,z,f=0)=>({x,z,f})
-export const home=()=>({x:-3.54,z:11.92,f:0,a:.131,p:.186})
+// The front walk curves in from the left, or from the right where a record says so.
+const side=site.fromRight?1:-1
+export const walk=z=>side*.036*Math.max(0,z-2)**2
+export const home=()=>({x:side*3.54,z:11.92,f:0,a:-side*.131,p:.186})
 export function navigation(house){
  const occ=house.blocks,ok=new Uint8Array(N*(ramsey?4:site.stair?2:1)),prev=new Int32Array(N),queue=new Int32Array(N)
  const R=.16
@@ -45,7 +48,7 @@ export function navigation(house){
   if(outdoors(x,z,f)){
    if(z<.44&&Math.abs(x)>.405||!clear(x,z,f))return false
    if(porch&&z<porch[0][3])return porch.some(([a,b,c,d])=>x>=a&&x<=c&&z>=b&&z<=d)
-   return z<14.88&&(Math.abs(x+.036*Math.max(0,z-2)**2)<.932||Math.hypot(x,z)<2.21&&z>.28)
+   return z<14.88&&(Math.abs(x-walk(z))<.932||Math.hypot(x,z)<2.21&&z>.28)
   }
   const v=sideways?x:z
   if(railed(x,z)&&(f===0&&(start-v)*direction>=0&&(start-v)*direction<.37||f===1&&(v-end)*direction>=0&&(v-end)*direction<.372))return true
@@ -108,7 +111,7 @@ export function navigation(house){
    if(direct)return direct
    if(v.z>2.94&&outdoors(v.x,v.z,v.f)&&Math.abs(dz)>d*.62){
     // The curved outdoor path has no wall to slide along.
-    const x2=-.036*(z-2)**2+clamp(x+.036*(z-2)**2,-.916,.916)
+    const x2=walk(z)+clamp(x-walk(z),-.916,.916)
     if(Math.abs(x2-v.x)<d*1.65)return step(v,x2,z)
    }
    const zFirst=Math.abs(dz)>Math.abs(dx)
@@ -188,7 +191,8 @@ export function navigation(house){
  }
  return {free,step,glide,spiralStep,path,init,straight}
 }
-export const views=[['front','Front walk',-3.54,11.92,0,.131,.186,0,1.3],...site.views]
+const front=home()
+export const views=[['front','Front walk',front.x,front.z,0,front.a,front.p,0,1.3],...site.views]
 export function viewpoint(id){
  const [,,x,z,f,a,p]=views.find(v=>v[0]===id)
  return {x,z,f,a,p}
@@ -203,7 +207,7 @@ export function subject([id,,,,[x,y,z]]){
 
 // The guide passes through the threshold, then uses the center of the stair
 // flight to keep the visitor oriented as the elevation changes.
-export const entrances=()=>[9,6,3.7,2.26,.69,-.29].map(z=>point(-.036*Math.max(0,z-2)**2,z))
+export const entrances=()=>[9,6,3.7,2.26,.69,-.29].map(z=>point(walk(z),z))
 export const inside=site.inside||[-.036,-1.75,.021]
 export const frontInside=()=>point(inside[0],inside[1])
 export function staircase(to,from){

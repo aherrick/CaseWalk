@@ -7,7 +7,7 @@ export const TAU=2*Math.PI
 const {sin,cos,PI}=Math
 export function model(build){
  const portals=[]
- let faces=[], lights=[], glows=[], walls=[], blocks=[], doors=[], rooms=[], group=2,level=0,door=0,seed=352
+ let faces=[], lights=[], glows=[], walls=[], blocks=[], doors=[], rooms=[], group=2,level=0,door=0,open=false,seed=352
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const colors={}
  function rgb(c){
@@ -25,7 +25,7 @@ export function model(build){
   let a=len(sub(p[1],p[0])),d=len(sub(p[3],p[0]))
   if(!uv)uv=s?[[0,d/s],[a/s,d/s],[a/s,0],[0,0]]:[[0,1],[1,1],[1,0],[0,0]]
   const full=e||i>15||door
-  faces.push({p,i,uv,c:mul(rgb(c),shade*(e||1)),full,group,door,w:a,h:d})
+  faces.push({p,i,uv,c:mul(rgb(c),shade*(e||1)),full,group,door,open,w:a,h:d})
  }
  const uvXZ=(p,m,axis=2)=>m?.[2]>0?p.map(v=>[v[0]/m[2],v[axis]/m[2]]):null
  function floor(x,z,X,Z,y,m,top=true){
@@ -124,7 +124,7 @@ export function model(build){
  }
  // Main level. Wall runs double as collision bounds and map strokes.
  let Y=0,ceil=H
- const wall=(x,z,X,Z,m=plaster,d=.12,sides=2)=>{
+ const wall=(x,z,X,Z,m=plaster,d=.12,sides=2,casing)=>{
   let a=Math.abs(X-x),b=Math.abs(Z-z),u=(x+X)/2,v=(z+Z)/2
   box(u,Y,v,a||d,ceil,b||d,m)
   if(sides){
@@ -134,16 +134,16 @@ export function model(build){
     const D=(d+out)*sides/2,k=(d+out-D)/2
     box(a?u:u-k,Y+y,a?v-k:v,a?a+out/8:D,h,b?b+out/8:D,m)
    }
-   run(.003,.154,.054,white);run(.15,.025,.078,trim)
+   run(.003,.154,.054,casing||white);run(.15,.025,.078,casing||trim)
    run(ceil-.132,.13,.07,white);run(ceil-.076,.072,.14,trim)
   }
   walls.push([x,z,X,Z,level]);obstacle(u,v,a||d,b||d)
  }
- function opening(a,b,pos,axis=0,h=2.28,m=plaster){
+ function opening(a,b,pos,axis=0,h=2.28,m=plaster,casing){
   portals.push([a,b,pos,axis,level])
   let mid=(a+b)/2
   box(axis?pos:mid,Y+h,axis?mid:pos,axis?.13:b-a,ceil-h,axis?b-a:.13,m)
-  frame(axis?pos:mid,Y,axis?mid:pos,b-a,h,axis)
+  frame(axis?pos:mid,Y,axis?mid:pos,b-a,h,axis,casing)
  }
  // A floor sits just above the walls below it and a ceiling just under the walls
  // above. Surfaces sharing one plane would flicker.
@@ -174,7 +174,7 @@ export function model(build){
  }
 
  const api={doors,portals,face,box,cyl,beam,floor,panel,tex,lit,obstacle,hinged,frame,banner,bush,glow,lamp,random,walls,faces,
-   select:(g,f,y,h)=>{group=g;level=f;Y=y;ceil=h},wall,opening,deck,runner,table,painting,ceiling,wood,gold,white,dark,oak,timber,brick,parquet,pavers,roof,plaster,garland,sash,tree,block,trim,pine,wine}
+   select:(g,f,y,h,sky=false)=>{group=g;level=f;Y=y;ceil=h;open=sky},wall,opening,deck,runner,table,painting,ceiling,wood,gold,white,dark,oak,timber,brick,parquet,pavers,roof,plaster,garland,sash,tree,block,trim,pine,wine}
  if(build){
   build(api)
   return {faces,lights,glows,walls,blocks,doors,portals,rooms}

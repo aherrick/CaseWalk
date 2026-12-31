@@ -52,7 +52,7 @@ function jump(v){
  doorMove(0,true);onStart()
 }
 function fixFraming(){
- if(camera.z>11.91&&abs(camera.x+3.54)<.02){
+ if(camera.z>11.91&&abs(camera.x-home().x)<.02){
    const [wide,tall]=site.facing||[[.131,.186],[.168,.151]]
    ;[camera.a,camera.p]=innerWidth/innerHeight<.8?tall:wide
  }
@@ -300,7 +300,7 @@ function controls(){
  window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()))
  window.addEventListener('blur',()=>keys.clear())
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;request()}})
- window.addEventListener('resize',()=>{dirty=true;if(camera.z>11.915&&Math.abs(camera.x+3.54)<.01&&!looking())fixFraming();request()})
+ window.addEventListener('resize',()=>{dirty=true;if(!looking())fixFraming();request()})
  $('tap').textContent=touch?'Tap to walk':'Click to walk'
  $('infoButton').onclick=()=>{stop();request();about.showModal()}
  $('mapButton').onclick=showMap
@@ -335,7 +335,7 @@ function drawMap(f){
  const parts=new Map()
  for(const room of rooms)if(room[4]===f)parts.set(room[5],[...parts.get(room[5])||[],room])
  // A wide plan shrinks to fit the screen, so its labels grow to stay readable.
- const grow=Math.max(1,site.bounds[f].split(' ')[2]/18)
+ const [,top,wide]=site.bounds[f].split(' ').map(Number),grow=Math.max(1,wide/18)
  function label(v){
   const [id,title,,,,,,x,z,short]=v,words=(short||title).split(' ')
   const badge=!!guide.stopFor(id),shift=badge?.443:0
@@ -374,6 +374,8 @@ function drawMap(f){
  if(f===whichFloor(camera)){
   let x=camera.x,z=camera.z
   if(outside()){x=0;z=1.02}
+  // A deep yard runs off the top of the plan, where the marker waits at the edge.
+  z=Math.max(z,top+.6)
   h+='<g transform="translate('+x+' '+z+') rotate('+camera.a*180/PI+')" stroke="none"><path d="M0 0 L-.46 -.94 L.46 -.94Z" fill="#ffd696" opacity=".43"/><circle r=".253" fill="#ffd38b" stroke="#1c2330" stroke-width=".084"/></g>'
  }
  h+=labels+'</g>'

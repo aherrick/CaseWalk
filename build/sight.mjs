@@ -67,16 +67,19 @@ const rays=Array.from({length:240},(_,i)=>{
 })
 const eye=(x,z,f)=>[x,ground(x,z,f)+1.584,z],faults=[]
 const note=(what,room,o,p)=>faults.push(what+' from '+room+' '+o.map(v=>v.toFixed(2))+(p?' at '+p.map(v=>v.toFixed(2)):''))
-// Through the screens of an open porch a visitor does see the sky.
-const porch=id==='sheppard'&&rooms.find(r=>r[5]==='Porch')
-function screened(o,d){
- if(!porch)return false
+// A visitor does see the sky through the screens of a porch, from a yard, and through
+// the door and the window that face one. A gap is an axis, a plane and two corners.
+const part=(house,name)=>id===house&&rooms.find(r=>r[5]===name)
+const porch=part('sheppard','Porch'),yard=part('paine','Back yard'),gaps=[]
+if(porch){
  const [x,z,X,Z]=porch
- return [[0,x],[0,X],[2,z]].some(([k,side])=>{
-  const t=(side-o[k])/d[k],p=o.map((v,i)=>v+d[i]*t)
-  return t>0&&p[1]>.5&&p[1]<2.4&&p[0]>x-.1&&p[0]<X+.1&&p[2]>z-.1&&p[2]<Z+.1
- })
+ for(const [k,side] of [[0,x],[0,X],[2,z]])gaps.push([k,side,[x-.1,.5,z-.1],[X+.1,2.4,Z+.1]])
 }
+if(yard)for(const [a,b,t,T] of [[-.76,.12,0,2.16],[-3.55,-1.25,.36,2.1]])gaps.push([2,yard[3],[a,t,-99],[b,T,99]])
+const screened=(o,d)=>yard&&o[2]<yard[3]||gaps.some(([k,side,lo,hi])=>{
+ const t=(side-o[k])/d[k],p=o.map((v,i)=>v+d[i]*t)
+ return t>0&&p.every((v,i)=>v>=lo[i]&&v<=hi[i])
+})
 const spots=[]
 for(const [a,b,c,d,f] of rooms)if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f))spots.push([eye(x,z,f),loc(x,z,f)])
 if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++){
@@ -92,7 +95,8 @@ for(const [o,room] of spots)for(const d of rays){
  if(!hit)note('sky',room,o)
  else if(hit.call.g===2&&!hit.call.d&&!frame(hit.at))note('exterior',room,o,hit.at)
 }
-// Through the open front door, then at each step where a layer starts to be drawn.
+// Through the open front door, then at each step where a layer starts to be drawn,
+// from wherever a visitor can stand.
 let views=0,changes=0
 for(const z of [.6,1,1.4])for(const x of [-.35,0,.35])for(const d of rays){
  const o=eye(x,z,0),t=-z/d[2]
@@ -102,6 +106,7 @@ for(const z of [.6,1,1.4])for(const x of [-.35,0,.35])for(const d of rays){
 }
 for(const z of [2.23,1.74])for(const x of [-.6,-.2,.2,.6])for(const d of rays){
  const o=eye(x,z,0),before=[x,o[1],z+.001],after=[x,o[1],z-.001]
+ if(!nav.free(x,z,0))continue
  views++
  if(look(o,d,c=>!hidden(c,before,pool,true))?.call!==look(o,d,c=>!hidden(c,after,pool,true))?.call)changes++
 }
