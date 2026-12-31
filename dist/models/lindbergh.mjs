@@ -4,7 +4,7 @@
 import {modern} from './modern.mjs'
 export function lindbergh(api,{height:H,stair}){
  const {box,beam,cyl,face,floor,panel,frame,hinged,deck,obstacle,banner,bush,lamp,glow,painting,tex,lit,random,gold,dark}=api
- const {layer,place,ceiling,across,along,sash,shut,hearth,shelves,sofa,table,chair,light,floorLamp,bed,crib,drawers,rug,paper,radiator,counter,cabinet,range,fridge,tub,basin,toilet,flight,balustrade,drive,outside,tree,walnut,maple,iron,steel,china,linen,trim}=modern(api,{pane:lit('3d5078',.9)})
+ const kit=modern(api,{pane:lit('3d5078',.9)}),{layer,place,ceiling,across,along,sash,shut,hearth,shelves,sofa,table,chair,light,floorLamp,bed,crib,drawers,rug,paper,radiator,counter,cabinet,range,fridge,tub,basin,toilet,flight,balustrade,drive,outside,tree,walnut,maple,iron,steel,china,linen,trim}=kit
  const {sin,cos,PI}=Math,yard=-.3,white='f4f0e6',shutter='46564d'
  const wash=tex(8,'fbf8f1',2.6),blue=tex(6,'a9b3bb',1.5),warm=tex(12,'ffe9c8',0,1.3),dim=tex(6,'4b5d80',1.5,.8)
 
@@ -31,20 +31,8 @@ export function lindbergh(api,{height:H,stair}){
    u+=w+.03
   }
  }
- // Slates in bands that narrow toward the ridge. Points run along the eave, then back.
- function slates(a,b,c,d,n=7){
-  const mix=(p,q,t)=>p.map((v,k)=>v+(q[k]-v)*t),rise=i=>1-(1-i/n)**1.35
-  for(let i=0;i<n;i++)face([mix(a,d,rise(i)),mix(b,c,rise(i)),mix(b,c,rise(i+1)),mix(a,d,rise(i+1))],tex(2,['a5a3a6','bab6b4','a8aab2','c0babb','aeb0b8','bdb8b4','b2b3bb'][i%7],3.1-.24*i))
- }
- function gable(mid,half,z,back,eave,ridge,m=wash){
-  const tri=[[mid-half,eave,z],[mid+half,eave,z],[mid,ridge,z],[mid,ridge,z]],slope=(ridge-eave)/half
-  if(m)face(tri,m,tri.map(([x,y])=>[x/m[2],-y/m[2]]))
-  for(const k of [-1,1]){
-   const x=mid+k*(half+.2),y=eave-.2*slope,near=[[x,y,z+.2],[mid,ridge+.06,z+.2]],far=near.map(([u,v])=>[u,v,back])
-   if(k<0)slates(far[0],near[0],near[1],far[1]);else slates(near[0],far[0],far[1],near[1])
-   beam(...near,.075,white,4);beam(near[0],far[0],.06,'6d7a72',5)
-  }
- }
+ const slates=(a,b,c,d,n=7)=>kit.slope(a,b,c,d,n,['a5a3a6','bab6b4','a8aab2','c0babb','aeb0b8','bdb8b4','b2b3bb'])
+ const gable=(mid,half,z,back,eave,ridge,m=wash)=>kit.gable(mid,half,z,back,eave,ridge,slates,{m})
  // The block between the wings, its dormers and the doorway.
  for(const [x,X] of [[-4.4,-1.2],[1.2,4.2]]){box((x+X)/2,yard,-.6,X-x,3.3,.1,wash);rubble(x,X,-.55,yard,2.9)}
  slates([-6.97,2.86,-.14],[6.8,2.86,-.14],[6.8,9,-4.9],[-6.97,9,-4.9],9)

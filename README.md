@@ -2,7 +2,7 @@
 
 <h1 align="center">CaseWalk</h1>
 
-<p align="center">Walk through seven historic homes in 3D. Follow a guided route, jump to a room on the floor plan, or explore at your own pace.</p>
+<p align="center">Walk through eight historic homes in 3D. Follow a guided route, jump to a room on the floor plan, or explore at your own pace.</p>
 
 <p align="center"><a href="https://red-sea-00c750910.3.azurestaticapps.net/"><strong>Explore CaseWalk</strong></a></p>
 
@@ -13,15 +13,15 @@
 | **The Moore House** | **The Petersen House** | **The Jesse James Home** |
 | ![Illustrated porch of the Moore House](dist/gallery/moore-760.webp) | ![Illustrated brick façade of the Petersen House](dist/gallery/petersen-760.webp) | ![Illustrated exterior of the Jesse James Home](dist/gallery/james-760.webp) |
 | Villisca, Iowa · 1912<br>2 levels · 4 stops | Washington, D.C. · 1865<br>Main floor · 4 stops | St. Joseph, Missouri · 1882<br>Main floor · 3 stops |
-| **The Lindbergh House** | | |
-| ![Illustrated front of the Lindbergh House at dusk](dist/gallery/lindbergh-760.webp) | | |
-| Hopewell, New Jersey · 1932<br>2 levels · 5 stops | | |
+| **The Lindbergh House** | **The Sheppard House** | |
+| ![Illustrated front of the Lindbergh House at dusk](dist/gallery/lindbergh-760.webp) | ![Illustrated front of the Sheppard House on a summer evening](dist/gallery/sheppard-760.webp) | |
+| Hopewell, New Jersey · 1932<br>2 levels · 5 stops | Bay Village, Ohio · 1954<br>2 levels · 5 stops | |
 
 ## Take a first walk
 
 Open the [live gallery](https://red-sea-00c750910.3.azurestaticapps.net/) on a phone or desktop. It needs WebGL and JavaScript.
 
-To explore offline, download **CaseWalk.html** and open it in a browser. The single file contains all seven tours. Only the external references require an internet connection. Some phone file previews disable scripts.
+To explore offline, download **CaseWalk.html** and open it in a browser. The single file contains all eight tours. Only the external references require an internet connection. Some phone file previews disable scripts.
 
 Try **The Ramsey House → Walk to → Ransom note**. Follow the camera from the front walk to the rear staircase. Next, select **Wine cellar** to see how the route changes floors. At any point, stop walking and compare your position with the floor plan.
 
@@ -38,7 +38,7 @@ The joystick defaults on for touchscreens. Change **Information → Show joystic
 
 ## Reading the reconstructions
 
-The 30 guided stops draw on floor plans, witness accounts, photographs and historical records. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
+The 35 guided stops draw on floor plans, witness accounts, photographs and historical records. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
 
 The covers are AI illustrations. Room dimensions, connections, furnishings and marker positions are approximate. A guided route demonstrates how the modeled rooms connect. It cannot establish anyone's actual movements. Some properties are private residences. Please respect the people who live there.
 
@@ -50,7 +50,7 @@ From the directory containing this README, use Node.js 24. No install step is ne
 npm start
 ```
 
-Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Each tour has its own address, such as `/ramsey/`, so a shared link shows that house. The IDs are `ramsey`, `fox`, `borden`, `moore`, `petersen`, `james` and `lindbergh`. The portable build uses them with `#house=`.
+Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Each tour has its own address, such as `/ramsey/`, so a shared link shows that house. The IDs are `ramsey`, `fox`, `borden`, `moore`, `petersen`, `james`, `lindbergh` and `sheppard`. The portable build uses them with `#house=`.
 
 ## Development
 
@@ -68,7 +68,7 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 | Mesh loading and rendering | `dist/mesh.mjs`, `dist/render.mjs`, `dist/models/assemble.mjs` |
 | Branding | `icons/`, `artwork/`, `build/branding.cjs` |
 
-Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 70 openings in both directions, 1,015 ordered routes across 73 viewpoints, 804 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
+Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 80 openings in both directions, 1,136 ordered routes across 84 viewpoints, 936 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
 
 After editing the source, run `npm run offline` followed by `npm test`. The first command copies `dist/index.html` to a page for each tour and rebuilds **CaseWalk.html**. Commit both with the source.
 

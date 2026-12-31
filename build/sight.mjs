@@ -67,6 +67,16 @@ const rays=Array.from({length:240},(_,i)=>{
 })
 const eye=(x,z,f)=>[x,ground(x,z,f)+1.584,z],faults=[]
 const note=(what,room,o,p)=>faults.push(what+' from '+room+' '+o.map(v=>v.toFixed(2))+(p?' at '+p.map(v=>v.toFixed(2)):''))
+// Through the screens of an open porch a visitor does see the sky.
+const porch=id==='sheppard'&&rooms.find(r=>r[5]==='Porch')
+function screened(o,d){
+ if(!porch)return false
+ const [x,z,X,Z]=porch
+ return [[0,x],[0,X],[2,z]].some(([k,side])=>{
+  const t=(side-o[k])/d[k],p=o.map((v,i)=>v+d[i]*t)
+  return t>0&&p[1]>.5&&p[1]<2.4&&p[0]>x-.1&&p[0]<X+.1&&p[2]>z-.1&&p[2]<Z+.1
+ })
+}
 const spots=[]
 for(const [a,b,c,d,f] of rooms)if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f))spots.push([eye(x,z,f),loc(x,z,f)])
 if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++){
@@ -78,6 +88,7 @@ const outer=mesh.doors.filter((d,i)=>mesh.calls.some(c=>c.g===2&&c.d===i+1))
 const frame=p=>outer.some(d=>Math.hypot(p[0]-d.center[0],p[2]-d.center[1])<d.w/2+.25)
 for(const [o,room] of spots)for(const d of rays){
  const hit=look(o,d,c=>!hidden(c,o,pool,false))
+ if((!hit||hit.call.g===2)&&screened(o,d))continue
  if(!hit)note('sky',room,o)
  else if(hit.call.g===2&&!hit.call.d&&!frame(hit.at))note('exterior',room,o,hit.at)
 }

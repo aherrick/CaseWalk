@@ -103,7 +103,8 @@ export function renderer(canvas,house,textures){
      rgb*=fg.rgb;
    }else{
      if(lightUV.x>0.)rgb*=texture2D(illum,lightUV).rgb*2.161;
-     vec2 coords=(tile+.003+.994*fract(uv))*.25;
+     // Read inside the margin that art.cjs draws around each tile.
+     vec2 coords=(tile+(1.+32.*fract(uv))/34.)*.25;
      rgb*=${webgl2?'textureGrad(detail,coords,dFdx(uv)*.25,dFdy(uv)*.25)':'texture2D(detail,coords,-.45)'}.rgb;
    }
    ${house.pool?`

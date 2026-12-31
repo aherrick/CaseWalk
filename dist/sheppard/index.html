@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1318">
+<title>CaseWalk · The Sheppard House</title>
+<meta name="description" content="Bay Village, Ohio, July 1954. Walk through a 3D reconstruction with 5 guided stops and links to its sources.">
+<meta name="author" content="Andrew Herrick">
+<link rel="canonical" href="https://red-sea-00c750910.3.azurestaticapps.net/sheppard/">
+<meta property="og:site_name" content="CaseWalk">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Sheppard House in 3D">
+<meta property="og:description" content="Bay Village, Ohio, July 1954. Walk through a 3D reconstruction with 5 guided stops and links to its sources.">
+<meta property="og:url" content="https://red-sea-00c750910.3.azurestaticapps.net/sheppard/">
+<meta property="og:image" content="https://red-sea-00c750910.3.azurestaticapps.net/share/sheppard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Sheppard House, Bay Village, Ohio. AI illustration of the exterior.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@andrew_herrick">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="modulepreload" href="../cases.mjs">
+<link rel="modulepreload" href="../houses/sheppard.mjs">
+<script type="module" src="../start.mjs"></script>
+<style>
+html{margin:0;background:#0e1318;color:#fffaf1;color-scheme:dark}
+body{margin:0}
+[hidden]{display:none!important}
+#symbols{position:absolute;width:0;height:0;pointer-events:none}
+.bootError{font:1rem/1.6 system-ui;max-width:30rem;padding:2rem;margin:auto}
+.bootError a{color:#f5d197}
+</style>
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="plan" viewBox="0 0 24 24"><path d="M3 3h18v18h-8m-4 0H3V3m8 0v9H3m13 0h5m-10 0h1m3 0v4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.1"/><path d="M11 11h1v5m-1 0h2M12 7.5v.3" stroke-width="2.2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5.15" y="1.9" width="13.7" height="20.2" rx="6.85"/><path d="M12 6.3v4"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v5.7-7a1.5 1.5 0 0 1 3 0v7-5.6a1.5 1.5 0 1 1 3 0V11 8.4a1.55 1.55 0 0 1 3.1 0v5.8c0 4.4-2.7 7.2-6.6 7.2-2.8 0-4.7-.9-6.2-3L3.5 13c-.9-1.4 1-3 2.3-1.8L8 13.5Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11.1-7 11.1S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9.8" r="2.55"/></symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M3 21h18M5.5 21V4h12v17m-12-17L14 2.5V21m-3-8v-1"/></symbol>
+<symbol id="stairs" viewBox="0 0 24 24"><path d="M2 19h5v-5h5V9h5V4h5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18l12-12"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><path d="M5 13c-2-4 .2-10 2.3-10C10 3 11 9.1 10 12.6Zm5 2.4v1.2c0 2.4-4 2.4-4 0v-.8Zm4 0c-1.2-3.4.8-9.5 2.8-9.5 2.3 0 4.7 5 2.6 10Zm4.7 3.2v.9c0 2.4-4 2.4-4 0V18Z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+<symbol id="rows" viewBox="0 0 24 24"><path d="M8.5 5h12M8.5 12h12m-12 7h12M3.5 5h.6m-.6 7h.6m-.6 7h.6"/></symbol>
+<symbol id="guideIcon" viewBox="0 0 24 24"><path d="M12 6c-2-1.7-6-2.3-10-1.3V19c4-1 8-.4 10 1.2 2-1.6 6-2.2 10-1.2V4.7c-4-1-8-.4-10 1.3Zm0 0v14"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1a8 8 0 0 1 8 8c0 5-8 13.4-8 13.4S4 14 4 9a8 8 0 0 1 8-8Zm0 4.65A3.3 3.3 0 1 0 12 12.25a3.3 3.3 0 0 0 0-6.6Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5.5 10.5 6.5L8 18.5z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.75 2.5h3.07l-6.71 7.67L22 21.5h-6.18l-4.84-6.33-5.54 6.33H2.37l7.18-8.2L2 2.5h6.34l4.37 5.78zm-1.08 17.15h1.7L7.4 4.24H5.58z"/></symbol>
+</svg>
+<template id="tour">
+<main id="stage">
+ <canvas id="scene" aria-label="Walkable 3D reconstruction of the Ramsey house" tabindex="0"></canvas>
+ <div id="vignette"></div>
+ <header>
+  <a href="../" id="brand" title="All properties" aria-label="CaseWalk · All properties"><img src="../mark.svg" alt="">CaseWalk</a>
+  <nav>
+   <button class="tool" id="guideButton"><svg><use href="#walk"/></svg>Walk to</button>
+   <button class="tool" id="mapButton" title="Floor plan" aria-label="Floor plan"><svg><use href="#plan"/></svg><span>Floor plan</span></button>
+   <button class="tool circle" id="infoButton" title="About this reconstruction" aria-label="About and controls"><svg><use href="#info"/></svg></button>
+   <button class="tool circle" id="fullscreen" title="Full screen" aria-label="Full screen" hidden><svg><use href="#expand"/></svg></button>
+  </nav>
+ </header>
+ <button id="enter" hidden><span><svg><use href="#door"/></svg>Enter house</span><i></i></button>
+ <div id="reticle" hidden></div>
+ <button id="landmark" hidden><span><svg><use href="#flag"/></svg><b></b></span><i></i></button>
+ <aside id="history" aria-live="polite" hidden>
+   <button id="dismiss" aria-label="Close historical note"><svg><use href="#close"/></svg></button>
+   <div class="date"><svg><use href="#flag"/></svg><span></span></div>
+   <h2></h2><p></p>
+   <div class="cite"><a target="_blank" rel="noopener noreferrer">Source</a><button id="continueTour">Next stop</button></div>
+ </aside>
+ <div id="routeMessage" role="status" hidden></div>
+ <footer>
+  <div id="movePad" role="group" aria-label="Movement joystick" hidden>
+   <svg aria-hidden="true" viewBox="0 0 104 104">
+    <circle cx="52" cy="52" r="50.6"/><circle cx="52" cy="52" r="38.5" stroke-dasharray="1 5" opacity=".42"/>
+    <path d="m47 14 5-4 5 4m33 33 4 5-4 5m-43 33 5 4 5-4m-43-43-4 5 4 5"/>
+   </svg><i></i>
+  </div>
+  <div id="caption">
+   <div class="eyebrow"><svg><use href="#pin"/></svg><span id="place">Boulder, Colorado</span><b></b><span id="period">December 1996</span></div>
+   <div class="roomHeading"><h1 id="room">The Ramsey House</h1><button id="readNote" aria-expanded="false" aria-controls="history" aria-label="About this room" title="Read about this room"><svg aria-hidden="true"><use href="#guideIcon"/></svg></button></div>
+   <div class="hints"><span><svg><use href="#mouse"/></svg><span id="tap">Click to walk</span></span><i></i><span><svg><use href="#hand"/></svg>Drag to look</span></div>
+  </div>
+  <div id="actions">
+   <button class="tool" id="nearby" hidden><svg><use href="#flag"/></svg>Wine cellar</button>
+   <button class="tool" id="ascend" hidden><svg><use href="#stairs"/></svg>Walk upstairs</button>
+   <button class="tool" id="next" hidden><svg><use href="#stairs"/></svg><span>Walk downstairs</span></button>
+   <button type="button" id="compass" aria-label="Face north" title="Face north"><svg viewBox="0 0 88 88" id="needle"><circle cx="44" cy="44" r="40.25" opacity=".42"/><circle cx="44" cy="44" r="33.5" pathLength="60" stroke-dasharray=".23 .77" stroke-width="3" opacity=".74" style="stroke-linecap:butt"/><circle cx="44" cy="44" r="32" pathLength="12" stroke-dasharray=".095 .905" stroke-width="6" style="stroke-linecap:butt"/><path d="m44 25 6 20-6-3-6 3Z" fill="#f2c687" stroke="none"/><path d="m44 62-6-18 6 3 6-3Z" fill="#fff" stroke="none"/><circle cx="44" cy="44" r="1.2" fill="#fff"/><g id="north"><circle cx="44" cy="14" r="8.6" fill="#252b33" stroke="none"/><text x="44" y="18.9" fill="#ffdda2" stroke="none" font-family="Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="13.5">N</text></g></svg></button>
+  </div>
+ </footer>
+ <div id="load">Opening the house…</div>
+</main>
+<dialog id="guide" aria-labelledby="tourTitle">
+ <div class="dialogHead"><h2 id="tourTitle">The Ramsey House</h2><button class="circle tool" aria-label="Close" data-close><svg><use href="#close"/></svg></button></div>
+ <div class="levels"><button id="walkTab"><svg><use href="#walk"/></svg>Walk to</button><button id="housesTab">Houses</button></div>
+ <section id="stopList"></section>
+ <section id="caseList"></section>
+</dialog>
+<dialog id="map" aria-labelledby="planTitle">
+ <div class="dialogHead"><h2 id="planTitle">Floor plan</h2><button class="circle tool" aria-label="Close" data-close><svg><use href="#close"/></svg></button></div>
+ <div class="levels"><button id="first">Main floor</button><button id="lower">Basement</button><button id="upper" hidden>Upstairs</button></div>
+ <div id="drawing"></div>
+ <button id="mapStop" hidden><svg><use href="#flag"/></svg><span>Wine cellar · Where JonBenét was found</span></button>
+ <div class="mapKey"><span id="whereKey"><i></i> You are here</span><label><select id="roomList" aria-label="Go to room"></select><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></label></div>
+ <button class="subtle" id="reset"><svg><use href="#door"/></svg>Return to front walk</button>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+ <div class="dialogHead"><h2 id="aboutTitle">The Ramsey House</h2><button class="circle tool" aria-label="Close" data-close><svg><use href="#close"/></svg></button></div>
+ <section>
+  <p id="intro"></p>
+  <h3>Getting around</h3>
+  <label class="stickChoice">Show joystick<input type="checkbox" id="useStick" role="switch"></label>
+  <p>Move the joystick with your left thumb. Drag the view with your other thumb to look around. Push the stick farther to walk faster.</p>
+  <p>Select the book beside the room name to read its history. Open <strong>Walk to</strong> for a guided walk to any historical stop. Choose <strong>Houses</strong> to switch tours or select the <strong>CaseWalk</strong> logo to return to all properties. Tap a gold marker to see the stop, or use <strong>Floor plan</strong> to jump to a room.</p>
+  <p>Tap or click the floor to move. Drag to look around. You can also use the mouse wheel, arrow keys or WASD. Tap the scene to interrupt a walk.</p>
+  <h3>About the reconstruction</h3>
+  <p id="scope"></p>
+  <p>Room dimensions, lighting, finishes and objects are estimates. Markers identify rooms or objects. Guided walks show how the spaces connect and do not recreate anyone’s movements.</p>
+  <h3>References</h3><p>Police, court and news sources open on other sites and may contain graphic descriptions.</p><ul id="references"></ul>
+  <p>CaseWalk is built by <a href="https://andrewherrick.com/" target="_blank" rel="noopener">Andrew Herrick</a> at <a href="https://domicilecloud.solutions/" target="_blank" rel="noopener">Domicile Cloud Solutions</a>.</p>
+ </section>
+</dialog>
+</template>
+<noscript><p class="bootError">Turn on JavaScript to explore the CaseWalk tours.</p></noscript>
+</body>
+</html>

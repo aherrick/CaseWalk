@@ -1,10 +1,10 @@
-// Walls, windows and furniture for the twentieth-century houses. A piece faces +z at
-// turn 0, +x at 1, -z at 2 and -x at 3. Its back stands at the point it is given.
+// Walls, roofs, windows and furniture for the twentieth-century houses. A piece faces
+// +z at turn 0, +x at 1, -z at 2 and -x at 3. Its back stands at the point it is given.
 const turns=[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0]]
 export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
- const {box,cyl,beam,panel,floor,wall,opening,obstacle,lamp,glow,tex,lit,random,gold,dark}=api
+ const {box,cyl,beam,face,panel,floor,wall,opening,obstacle,lamp,glow,tex,lit,random,gold,dark}=api
  const walnut=tex(4,'8d6350',1.3),maple=tex(4,'f0d3ae',1.2),iron='2c2b2d',steel='b9bfc1',china='f7f4ec',linen=tex(8,'fffaf0',1.2)
- const {sin,cos,PI}=Math
+ const {sin,cos,sqrt,PI}=Math
  let y=0,top=0
  // A hanging light. Some of its glow reaches the ceiling, from either side of the rod.
  const ceiling=(x,z,h,r,energy)=>{api.ceiling(x,z,h,r,energy);for(const s of [-.24,.24])lamp(x+s,h+.25,z,energy*.16,'ffdaac',2.2)}
@@ -17,6 +17,7 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
    cyl(a,t,d,r,h,m,n=10,R=r){const [u,v]=at(a,d);cyl(u,y+t,v,r,h,m,n,R)},
    rod([a,t,d],[b,T,D],r,m,n=4){const [u,v]=at(a,d),[U,V]=at(b,D);beam([u,y+t,v],[U,y+T,V],r,m,n,r,false)},
    sheet(a,t,d,w,h,m){const [u,v]=at(a-w/2,d),[U,V]=at(a+w/2,d);panel(u,y+t,v,U,y+t+h,V,m)},
+   slant(a,w,t,d,T,D,m,W=w){const [u,v]=at(a-w/2,d),[U,V]=at(a+w/2,d),[p,q]=at(a-W/2,D),[P,Q]=at(a+W/2,D);face([[u,y+t,v],[U,y+t,V],[P,y+T,Q],[p,y+T,q]],m)},
    flat(a,t,d,w,l,m){const [u,v]=at(a,d),W=(odd?l:w)/2,L=(odd?w:l)/2;floor(u-W,v-L,u+W,v+L,y+t,m)},
    lamp(a,t,d,...light){const [u,v]=at(a,d);lamp(u,y+t,v,...light)},
    glow(a,t,d,...light){const [u,v]=at(a,d);glow(u,y+t,v,...light)},
@@ -276,7 +277,7 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
   const middle=z=>-.036*Math.max(0,z-2)**2
   for(let z=from;z<to;z+=.55){
    const Z=Math.min(to,z+.55),p=[[middle(Z)-half,at,Z],[middle(Z)+half,at,Z],[middle(z)+half,at,z],[middle(z)-half,at,z]]
-   api.face(p,surface,p.map(([x,,v])=>[x*scale,v*scale]))
+   face(p,surface,p.map(([x,,v])=>[x*scale,v*scale]))
   }
  }
  // A sash window from outdoors, lit from inside or dark, with its sill and shutters.
@@ -294,17 +295,47 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day}){
   }
   y=level
  }
- // A bare or leafy tree: a trunk, forking limbs, and sprays of twigs or leaves.
- function tree(x,z,h,at,{twigs,leaves,m=tex(13,'8d7a78',1.6),lean=.3}={}){
+ // A roof slope in bands that narrow toward the ridge. Points run along the eave, then back.
+ function slope(a,b,c,d,n,tints,size=3.1){
+  const mix=(p,q,t)=>p.map((v,k)=>v+(q[k]-v)*t),rise=i=>1-(1-i/n)**1.35
+  for(let i=0;i<n;i++)face([mix(a,d,rise(i)),mix(b,c,rise(i)),mix(b,c,rise(i+1)),mix(a,d,rise(i+1))],tex(2,tints[i%tints.length],size-.24*i))
+ }
+ // The end wall under a roof, if given a finish, with the two slopes behind it.
+ function gable(mid,half,z,back,eave,ridge,roof,{m,edge='f4f0e6',gutter='6d7a72'}={}){
+  const tri=[[mid-half,eave,z],[mid+half,eave,z],[mid,ridge,z],[mid,ridge,z]],pitch=(ridge-eave)/half
+  if(m)face(tri,m,tri.map(([x,t])=>[x/m[2],-t/m[2]]))
+  for(const k of [-1,1]){
+   const x=mid+k*(half+.2),t=eave-.2*pitch,near=[[x,t,z+.2],[mid,ridge+.06,z+.2]],far=near.map(([u,v])=>[u,v,back])
+   if(k<0)roof(far[0],near[0],near[1],far[1]);else roof(near[0],far[0],far[1],near[1])
+   beam(...near,.075,edge,4);beam(near[0],far[0],.06,gutter,5)
+  }
+ }
+ // Lapped boards. Each course leans back to its top, where a shaded bevel meets the next.
+ // Under a roof, w gives the width at each height.
+ function boards(x,z,k,w,t,T,{m=tex(8,'f3f0e6',1.6),shade='a3a49f',course=.15}={}){
+  const p=place(x,z,k),n=Math.max(1,Math.round((T-t)/course)),h=(T-t)/n,at=w.call?w:()=>w
+  for(let i=0;i<n;i++){const u=t+i*h,v=u+h-.022;p.slant(0,at(u),u,.024,v,.004,m,at(v));p.slant(0,at(v),v,.004,u+h,.024,shade,at(u+h))}
+ }
+ // A bare tree: a trunk, forking limbs and sprays of twigs.
+ function tree(x,z,h,at,{twigs,m=tex(13,'8d7a78',1.6),lean=.3}={}){
   const r=h*.022,fork=h*.36
   beam([x,at,z],[x+lean*.4,at+fork,z],r,m,7,r*.7,false)
   for(let i=0;i<7;i++){
    const a=i*2.4+x,s=h*(.2+random()*.12),u=x+lean+cos(a)*s,v=z+sin(a)*s,t=at+h*(.66+random()*.26)
    beam([x+lean*.4,at+fork*(.8+i*.03),z],[u,t,v],r*.5,m,5,r*.09,false)
    if(twigs)api.banner(u,t+h*.02,v,h*.42,h*.44,0,-a,twigs)
-   if(leaves)api.bush(u,t-h*.13,v,h*.15,h*.3,leaves,1.12)
+  }
+ }
+ // A tree in full leaf: a trunk that forks into a crown of leaf clumps.
+ function leafy(x,z,h,at,{wide=.3,clumps=16,light=.9,m=tex(13,'8d7a78',1.6)}={}){
+  const fork=at+h*.33,r=h*.024
+  beam([x,at,z],[x,fork,z],r,m,8,r*.75,false)
+  for(let i=0;i<clumps;i++){
+   const v=1-2*(i+.5)/clumps,a=i*2.4+x,s=sqrt(1-v*v)*h*wide*.74,u=x+cos(a)*s,w=z+sin(a)*s,t=at+h*(.66+v*.24),R=h*(.115+random()*.035)
+   if(i%3===1)beam([x,fork-.1,z],[u,t,w],r*.5,m,5,r*.12,false)
+   api.bush(u,t-R*.9,w,R*.95,R*2,3,light*(.8+.2*v))
   }
  }
  return {layer,place,ceiling,across,along,sash,shut,hearth,shelves,sofa,table,chair,light,floorLamp,bed,crib,drawers,rug,paper,radiator,
-  counter,cabinet,range,fridge,tub,basin,toilet,television,telephone,flight,balustrade,drive,outside,tree,walnut,maple,iron,steel,china,linen,trim,PI,sin,cos,random}
+  counter,cabinet,range,fridge,tub,basin,toilet,television,telephone,flight,balustrade,drive,outside,slope,gable,boards,tree,leafy,walnut,maple,iron,steel,china,linen,trim}
 }
