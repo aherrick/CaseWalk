@@ -14,6 +14,7 @@ const drawing=content=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" widt
  .label{font-size:24px;text-anchor:end}
 </style>
 ${content}${mark}<text class="logo" x="144" y="97">CaseWalk</text></svg>`)
+const size=['six','seven','eight','nine'][propertyIds.length-6]
 const save=(image,name)=>image.jpeg({quality:82,mozjpeg:true}).toFile('dist/share/'+name+'.jpg')
 
 function tour(id){
@@ -46,7 +47,7 @@ function landing(id,room){
 <path stroke="#f3cf96" stroke-width="6.5" stroke-linecap="round" stroke-dasharray=".1 15.5" d="M${trail.map(p=>p.join(' ')).join('L')}"/>
 <g fill="#f3cf96" transform="translate(${trail.at(-1).join(' ')})"><circle r="33" opacity=".3"/><circle r="15"/></g>
 </g>
-<text class="title" x="60" y="404">Step inside</text><text class="title" x="60" y="492">six historic</text><text class="title" x="60" y="580">homes</text>`)),'casewalk')
+<text class="title" x="60" y="404">Step inside</text><text class="title" x="60" y="492">${size} historic</text><text class="title" x="60" y="580">homes</text>`)),'casewalk')
 }
 
 mkdirSync('dist/share',{recursive:true})

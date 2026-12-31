@@ -334,14 +334,15 @@ function drawMap(f){
  let list=views.slice(1).filter(v=>v[4]===f);$('mapStop').hidden=!(ramsey&&f===1)
  const parts=new Map()
  for(const room of rooms)if(room[4]===f)parts.set(room[5],[...parts.get(room[5])||[],room])
+ // A wide plan shrinks to fit the screen, so its labels grow to stay readable.
+ const grow=Math.max(1,site.bounds[f].split(' ')[2]/18)
  function label(v){
-  const [id,title,,,,,,x,z,short]=v,titleLabel=short||title
-  const words=titleLabel.split(' ')
+  const [id,title,,,,,,x,z,short]=v,words=(short||title).split(' ')
   const badge=!!guide.stopFor(id),shift=badge?.443:0
   const avoid=f===whichFloor(camera)&&Math.abs(camera.x-x)<1.4&&Math.abs(camera.z-z-shift)<.72
   const labelZ=avoid&&site.floors.length===1?z+(camera.z>z?-.47:.39):z
-  const lines=words.map((s,i)=>'<tspan x="'+x+'" y="'+(labelZ+shift+.19+(i-(words.length-1)*.5)*.655)+'">'+s+'</tspan>').join('')
-  return (badge?'<use href="#flag" x="'+(x-.481)+'" y="'+(labelZ-(words.length>1?1.119:.956))+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+lines+'</text>'
+  const lines=words.map((s,i)=>'<tspan x="0" y="'+(shift+.19+(i-(words.length-1)*.5)*.655)+'">'+s+'</tspan>').join('')
+  return '<g transform="translate('+x+' '+labelZ+') scale('+grow+')">'+(badge?'<use href="#flag" x="-.481" y="'+(words.length>1?-1.119:-.956)+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+lines+'</text></g>'
  }
  $('roomList').innerHTML='<option value="" selected>Go to room…</option>'+list.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')
  $('roomList').onchange=e=>{if(e.target.value){guide.jumpRoom(e.target.value)}}

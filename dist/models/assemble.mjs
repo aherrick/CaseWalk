@@ -60,9 +60,11 @@ export function prepare(build){
  const {doors,blocks,walls}=house
  return {calls,doors,blocks,walls,data,count}
 }
+// The Ramsey House is world.mjs itself and four homes share historic.mjs. The
+// others have a file each, whose builder is named for the house.
 export async function builder(key){
  if(key==='ramsey')return undefined
- if(key==='fox')return (await import('./fox.mjs')).fox
- const [{historic},record]=await Promise.all([import('./historic.mjs'),import('../houses/'+key+'.mjs')])
- return api=>historic(key,api,record.default)
+ const file=['borden','moore','petersen','james'].includes(key)?'historic':key
+ const [parts,record]=await Promise.all([import('./'+file+'.mjs'),import('../houses/'+key+'.mjs')])
+ return api=>file===key?parts[key](api,record.default):parts.historic(key,api,record.default)
 }

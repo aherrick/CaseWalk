@@ -19,7 +19,8 @@ export const cases={
  borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,4,5),
  moore:house('The Moore House','Villisca, Iowa','June 1912',2,4,4),
  petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,3),
- james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,3,3)
+ james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,3,3),
+ lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,5,6)
 }
 export const propertyIds=Object.keys(cases)
 // Each tour has its own page under the gallery, so a shared link shows that house.

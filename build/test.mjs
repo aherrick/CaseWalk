@@ -36,7 +36,7 @@ if(!process.argv[2]){
    for(const file of covers)assert.equal(readFileSync('dist/'+file).toString('ascii',8,12),'WEBP',file)
    const bytes=files.concat(covers).reduce((n,path)=>n+statSync('dist/'+path).size,0)
    console.log('Gallery with',width,'pixel covers:',bytes,'bytes')
-   assert.ok(bytes<(width===760?365000:640000))
+   assert.ok(bytes<propertyIds.length*(width===760?61000:107000))
  }
  execFileSync(process.execPath,['build/pad-test.mjs'],{stdio:'inherit'})
  execFileSync(process.execPath,['build/clearance.mjs'],{stdio:'inherit'})

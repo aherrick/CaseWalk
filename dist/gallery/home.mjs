@@ -18,7 +18,7 @@ for(const key of propertyIds){
       <source media="(max-width: 500px)" srcset="${cover}-760.webp">
       <img src="${cover}-760.webp" srcset="${cover}-760.webp 760w, ${cover}-1200.webp 1200w"
            sizes="(max-width: 760px) 95vw, (min-width: 1490px) 430px, (min-width: 1190px) 29vw, 45vw"
-           alt="" width="1200" height="596" decoding="async">
+           alt="" width="1200" height="596" loading="lazy" decoding="async">
     </picture>
     <div class="description">
       <span class="date">${month}</span>
