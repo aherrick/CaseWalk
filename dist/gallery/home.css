@@ -13,6 +13,8 @@
 }
 body{display:flex;flex-direction:column;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#20283255,transparent 80%)}
 body:has(dialog[open]){overflow:hidden}
+/* Appear in one step once the collection is filled in. */
+body:has(.properties:empty) :is(main,footer){visibility:hidden}
 a{color:inherit;text-decoration:none}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;background:none;border:0;padding:0;color:inherit}
