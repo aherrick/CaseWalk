@@ -55,7 +55,8 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 
 | Change | Start here |
 | --- | --- |
-| Gallery and covers | `dist/gallery/`, `dist/start.mjs`, `artwork/` |
+| Landing page and covers | `dist/gallery/`, `dist/start.mjs`, `artwork/` |
+| Floor plans on the landing page | `build/plans.mjs`, `dist/gallery/preview.mjs` |
 | Property records, references and room notes | `dist/cases.mjs`, `dist/landmarks.mjs`, `dist/notes.mjs` |
 | Guided stops and floor plan | `dist/guide.mjs`, `dist/app.mjs` |
 | Movement, doors and stairs | `dist/nav.mjs`, `dist/stick.mjs`, `dist/app.mjs` |
@@ -78,8 +79,13 @@ For geometry changes, keep the visible mesh and collision bounds aligned. Regist
 ```sh
 node build/bake.cjs ramsey
 node build/pack.mjs ramsey
+node build/plans.mjs
 npm run offline
 npm test
 ```
 
-The light baker writes temporary files under `build/tmp-*`. Leave those files out of commits.
+The light baker writes temporary files under `build/tmp-*`. Leave those files out of commits. The plans script redraws the landing page's floor plans from the packed models, and the tests fail if they no longer match.
+
+---
+
+Built by [Andrew Herrick](https://andrewherrick.com/) at [Domicile Cloud Solutions](https://domicilecloud.solutions/).

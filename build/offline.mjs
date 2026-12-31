@@ -1,6 +1,7 @@
 // Produce a single local HTML file. Uses native import maps, no CDN or runtime
 // bundler. Only web references in the historical notes require internet access.
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {posix} from 'node:path'
 import {propertyIds} from '../dist/cases.mjs'
 import assert from 'node:assert/strict'
 const bytes=path=>readFileSync('dist/'+path)
@@ -15,7 +16,8 @@ for(let key of propertyIds){
  files['gallery/'+key]=data('image/webp',bytes('gallery/'+key+'-1200.webp'))
  assert.ok(files[key==='ramsey'?'house.bin':key+'.bin'])
 }
-for(let path of readdirSync('dist').filter(f=>f.endsWith('.mjs')).concat('gallery/home.mjs')){
+const scripts=['','gallery/'].flatMap(dir=>readdirSync('dist/'+dir).filter(f=>f.endsWith('.mjs')).map(f=>dir+f))
+for(let path of scripts){
  let code=read(path)
  switch(path){
   case 'cases.mjs':code=code.replace('globalThis.location?.search','location.hash.slice(1)');break
@@ -30,7 +32,7 @@ for(let path of readdirSync('dist').filter(f=>f.endsWith('.mjs')).concat('galler
    break
  }
  code=code.replaceAll('?house=','#house=').replaceAll('href="./"','href="#home"')
-  .replace(/(['"])\.\.?\/((?:gallery\/)?[\w-]+\.mjs)\1/g,"'cw/$2'")
+  .replace(/(['"])(\.\.?\/[\w/-]+\.mjs)\1/g,(match,quote,file)=>"'cw/"+posix.join(posix.dirname(path),file)+"'")
  imports['cw/'+path]=data('text/javascript',Buffer.from(code))
 }
 for(const [key,val] of Object.entries(imports)){
@@ -43,6 +45,7 @@ const script='<script>globalThis.embedded='+JSON.stringify(files)+';globalThis.s
 let html=read('index.html').replace(/<link rel="icon" href="favicon-32.png".*\n/,'')
  .replace(/<link rel="apple-touch-icon".*\n/,'').replace(/<link rel="modulepreload".*\n/g,'')
  .replaceAll('href="./"','href="#home"').replaceAll('src="mark.svg"','src="'+data('image/svg+xml',bytes('mark.svg'))+'"')
+ .replace('src="gallery/domicile.svg"','src="'+data('image/svg+xml',bytes('gallery/domicile.svg'))+'"')
  .replace('href="favicon.svg"','href="'+data('image/svg+xml',bytes('favicon.svg'))+'"')
  .replace('<script type="module" src="start.mjs"></script>',()=>script)
 assert(!html.includes('<script type="module" src='))

@@ -1,4 +1,5 @@
 import {cases,propertyIds} from '../cases.mjs'
+import './preview.mjs'
 
 const properties=document.querySelector('.properties')
 const buttons=document.querySelectorAll('button[data-view]')
@@ -7,6 +8,7 @@ for(const key of propertyIds){
   const property=cases[key]
   const {title,city,month,stops,floors}=property
   const item=document.createElement('li')
+  item.style.setProperty('--order',propertyIds.indexOf(key))
   const cover='gallery/'+key
   const link=document.createElement('a')
   link.className='property '+key
@@ -20,7 +22,7 @@ for(const key of propertyIds){
     </picture>
     <div class="description">
       <span class="date">${month}</span>
-      <h2>${title}</h2>
+      <h3>${title}</h3>
       <span class="city">${icon('pin')}${city}</span>
     </div>
     <div class="details"><span>${icon('layers')}${floors.filter(Boolean).length} floor${floors.filter(Boolean).length===1?'':'s'}</span><span>${icon('walk')}${stops.length} stops</span></div>
@@ -28,6 +30,11 @@ for(const key of propertyIds){
   item.appendChild(link)
   properties.appendChild(item)
 }
+
+const count=list=>propertyIds.reduce((n,id)=>n+cases[id][list].length,0)
+document.querySelector('.facts').innerHTML=[[propertyIds.length,'homes'],[count('stops'),'guided stops'],[count('sources'),'linked sources']]
+  .map(([n,label])=>'<li><b>'+n+'</b> '+label+'</li>').join('')
+document.querySelector('.year').textContent=new Date().getFullYear()
 
 function applyLayout(value){
   const layout=value==='list'?'list':'grid'

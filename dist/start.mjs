@@ -26,7 +26,7 @@ async function openPage(){
     for(const image of ['surfaces','foliage'])preload(image+'.webp','image')
     for(const module of ['app','mesh','nav','guide','render','stick','notes'])preload(module+'.mjs')
   }else{
-    preload('gallery/home.mjs')
+    for(const module of ['home','preview','plans'])preload('gallery/'+module+'.mjs')
   }
   await styles(hasTour?'style.css':'gallery/home.css')
   const page=document.getElementById(hasTour?'tour':'collection')

@@ -12,13 +12,13 @@ if(!process.argv[2]){
    const page=await import('../dist/cases.mjs'+query)
    assert.equal(page.hasTour,false,'unknown property should open the gallery')
  }
- const files=['index.html','mark.svg','start.mjs','layout.mjs','landmarks.mjs','cases.mjs','gallery/home.css','gallery/home.mjs']
+ const files=['index.html','mark.svg','start.mjs','layout.mjs','landmarks.mjs','cases.mjs','gallery/home.css','gallery/home.mjs','gallery/preview.mjs','gallery/plans.mjs','gallery/domicile.svg']
  for(const width of [760,1200]){
    const covers=propertyIds.map(id=>'gallery/'+id+'-'+width+'.webp')
    for(const file of covers)assert.equal(readFileSync('dist/'+file).toString('ascii',8,12),'WEBP',file)
    const bytes=files.concat(covers).reduce((n,path)=>n+statSync('dist/'+path).size,0)
    console.log('Gallery with',width,'pixel covers:',bytes,'bytes')
-   assert.ok(bytes<(width===760?365000:624000))
+   assert.ok(bytes<(width===760?365000:640000))
  }
  execFileSync(process.execPath,['build/pad-test.mjs'],{stdio:'inherit'})
  execFileSync(process.execPath,['build/clearance.mjs'],{stdio:'inherit'})
@@ -45,6 +45,8 @@ for(let i=0,j=end;i<stride;i++){
  for(let k=i;k<decoded.length;k+=stride)decoded[k]=v=(v+raw[j++])&255
 }
 assert.deepEqual(decoded,data)
+const {plan}=await import('./plans.mjs'),{plans}=await import('../dist/gallery/plans.mjs')
+assert.deepEqual(plans[id],await plan(mesh),'run node build/plans.mjs')
 assert.equal(mesh.doors.length,key==='ramsey'?3:key==='moore'?2:1)
 const nav=navigation(mesh),failed=[]
 function verify(p,q,points,tag){
