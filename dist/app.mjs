@@ -16,6 +16,7 @@ const eye=(v=camera)=>[v.x,ground(v.x,v.z,v.f)+1.584,v.z]
 const optics=()=>lens(camera.a,camera.p,stage.clientWidth/stage.clientHeight)
 const current=()=>loc(camera.x,camera.z,camera.f)
 const outside=(p=camera)=>outdoors(p.x,p.z,p.f)
+const away=r=>outside()&&hypot(camera.x,camera.z)>r
 const request=()=>{if(!raf&&ready&&!document.hidden)raf=requestAnimationFrame(refresh)}
 const stop=(keepPad=false)=>{if(!keepPad)stick?.reset();if(camera.f!==5)climb=0;guide.reset();tour=[];guided=false;turn=null;heading=null;scroll=0;keys.clear();$('reticle').hidden=true}
 const onStart=()=>{last=0;request()}
@@ -48,11 +49,11 @@ function doorMove(dt,snap=false){
 function jump(v){
  stop()
  camera={...v}
- if(v.z>8)fixFraming()
+ fixFraming()
  doorMove(0,true);onStart()
 }
 function fixFraming(){
- if(camera.z>11.91&&abs(camera.x-home().x)<.02){
+ if(dist(home())<.02){
    const [wide,tall]=site.facing||[[.131,.186],[.168,.151]]
    ;[camera.a,camera.p]=innerWidth/innerHeight<.8?tall:wide
  }
@@ -89,24 +90,25 @@ function stairsRoute(to=Number(whichFloor(camera)!==1)){
 }
 const onScreen=point=>project(point,eye(),camera,stage.clientWidth,stage.clientHeight)
 function interfaceUpdate(){
- let name=current(),out=name==='Front walk'
+ const name=current(),front=name==='Front walk',out=outside()
  const placeKey=name+camera.f
  if(placeKey!==lastPlace){
    lastPlace=placeKey
-   $('place').textContent=out?site.city:site.title
+   $('place').textContent=front?site.city:site.title
    $('period').textContent=out?site.month:inFlight(camera.f)?'Stairwell':site.floors[camera.f]
-   $('room').textContent=out?site.title:name
+   $('room').textContent=front?site.title:name
  }
  guide.update(name,guided,turn)
  const ang=(site.north-camera.a)*180/PI
  $('needle').style.transform='rotate('+ang+'deg)'
  $('north').setAttribute('transform','rotate('+(-ang)+' 44 14)')
- let [x,y,d]=onScreen([-.034,ground(-.034,2.821,0),2.821])
+ const [u,v]=site.start?.slice(2)||[-.034,2.821]
+ let [x,y,d]=onScreen([u,ground(u,v,0),v])
  const upright=innerWidth<innerHeight
  if(upright)y+=Math.min(61,innerHeight*.068)
  else if(innerHeight<525)y+=9
  else y+=20
- enter.hidden=guided||!out||camera.z<3.12||x<78||x>innerWidth-78||y<165||y>innerHeight-(upright?135:22)||d<.1
+ enter.hidden=guided||!away(3.12)||x<78||x>innerWidth-78||y<165||y>innerHeight-(upright?135:22)||d<.1
  if(!enter.hidden){enter.style.left=x+'px';enter.style.top=y+'px'}
  next.hidden=(out||!site.stair)&&!guided
  $('ascend').hidden=guided||out||!ramsey||camera.f!==0
@@ -126,13 +128,13 @@ function moving(dt){
  }
  if(tour.length){
   let q=tour[0],len=dist(q),dz=q.z-camera.z,dx=q.x-camera.x
-  let a=atan2(dx,-dz),p=camera.z>2.6&&outside()?.034:-.064
+  let a=atan2(dx,-dz),p=away(2.6)?.034:-.064
   const spiral=q.f===5||camera.f===5
   if(inFlight(camera.f)||inFlight(q.f)){
    const elevation=ground(q.x,q.z,q.f)-ground(camera.x,camera.z,camera.f)
    p=elevation<-.001?-.493:elevation>.001?.218:-.147
   }
-  let speed=guided?(camera.z>2.4&&outside()?3.24:spiral?.884:inFlight(camera.f)?1.62:2.08):2.49
+  let speed=guided?(away(2.4)?3.24:spiral?.884:inFlight(camera.f)?1.62:2.08):2.49
   if(guided){
    if(len<.62&&tour.length>1){
     let r=tour[1],b=atan2(r.x-q.x,q.z-r.z)
@@ -334,15 +336,15 @@ function drawMap(f){
  let list=views.slice(1).filter(v=>v[4]===f);$('mapStop').hidden=!(ramsey&&f===1)
  const parts=new Map()
  for(const room of rooms)if(room[4]===f)parts.set(room[5],[...parts.get(room[5])||[],room])
- // A wide plan shrinks to fit the screen, so its labels grow to stay readable.
- const [,top,wide]=site.bounds[f].split(' ').map(Number),grow=Math.max(1,wide/18)
+ // A large plan shrinks to fit the screen, so its labels grow to stay readable.
+ const [left,top,wide,tall]=site.bounds[f].split(' ').map(Number),grow=Math.max(1,wide/18,tall/17.4)
  function label(v){
   const [id,title,,,,,,x,z,short]=v,words=(short||title).split(' ')
   const badge=!!guide.stopFor(id),shift=badge?.443:0
   const avoid=f===whichFloor(camera)&&Math.abs(camera.x-x)<1.4&&Math.abs(camera.z-z-shift)<.72
   const labelZ=avoid&&site.floors.length===1?z+(camera.z>z?-.47:.39):z
   const lines=words.map((s,i)=>'<tspan x="0" y="'+(shift+.19+(i-(words.length-1)*.5)*.655)+'">'+s+'</tspan>').join('')
-  return '<g transform="translate('+x+' '+labelZ+') scale('+grow+')">'+(badge?'<use href="#flag" x="-.481" y="'+(words.length>1?-1.119:-.956)+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+lines+'</text></g>'
+  return '<g transform="translate('+x+' '+labelZ+') scale('+grow+')">'+(badge?'<use href="#flag" x="-.481" y="'+[-.956,-1.119,-1.45][words.length-1]+'" width=".962" height=".962" color="#ffcf89" pointer-events="none"/>':'')+'<text>'+lines+'</text></g>'
  }
  $('roomList').innerHTML='<option value="" selected>Go to room…</option>'+list.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')
  $('roomList').onchange=e=>{if(e.target.value){guide.jumpRoom(e.target.value)}}
@@ -375,10 +377,10 @@ function drawMap(f){
  if(!f)h+='<path d="M-.74 .08Q0 1.35 .74 .08M-1.04 .19Q0 1.83 1.04 .19" stroke-width=".055"/>'
  if(f===whichFloor(camera)){
   let x=camera.x,z=camera.z
-  if(outside()){x=0;z=1.02}
-  // A deep yard runs off the top of the plan, where the marker waits at the edge.
-  z=Math.max(z,top+.6)
-  h+='<g transform="translate('+x+' '+z+') rotate('+camera.a*180/PI+')" stroke="none"><path d="M0 0 L-.46 -.94 L.46 -.94Z" fill="#ffd696" opacity=".43"/><circle r=".253" fill="#ffd38b" stroke="#1c2330" stroke-width=".084"/></g>'
+  if(outside()&&!site.start){x=0;z=1.02}
+  // Deep grounds run off the plan, where the marker waits at the edge.
+  z=Math.max(z,top+.6);x=Math.min(x,left+wide-.6)
+  h+='<g transform="translate('+x+' '+z+') rotate('+camera.a*180/PI+') scale('+grow+')" stroke="none"><path d="M0 0 L-.46 -.94 L.46 -.94Z" fill="#ffd696" opacity=".43"/><circle r=".253" fill="#ffd38b" stroke="#1c2330" stroke-width=".084"/></g>'
  }
  h+=labels+'</g>'
  $('drawing').innerHTML='<svg role="group" aria-label="Room positions" xmlns="http://www.w3.org/2000/svg" viewBox="'+site.bounds[f]+'">'+h+'</svg>'
@@ -393,7 +395,7 @@ async function start(){
  const images=Promise.all(['surfaces',ramsey?'illumination':key+'-illumination','foliage'].map(s=>new Promise((resolve,reject)=>{
   let i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Unable to load the room textures.'));i.src=new URL(s+'.webp',import.meta.url)
  })))
- house=await loadMesh(key);house.daylight=!site.evening;house.pool=key==='fox';nav=navigation(house)
+ house=await loadMesh(key);house.daylight=!site.evening;house.pool=key==='fox';house.clear=site.clear;nav=navigation(house)
  draw=renderer(canvas,house,await images)
  // Geometry and pixels now live on the GPU. Release construction arrays.
  delete house.data

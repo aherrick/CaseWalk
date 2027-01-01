@@ -56,7 +56,7 @@ bool blocked(V p,V d,float dist,bool outdoors){
 struct Face{int g,door,x,y,w,h;V a,b,c,d;int mat;};
 struct Light{V p,c;float r;};
 int main(int argc, char**argv){
- int n,N,L;cin>>n>>N>>L;
+ int n,N,L;V sun;cin>>n>>N>>L>>sun;sun=sun.unit();
  vector<Light> ls(L);for(auto &l:ls)cin>>l.p>>l.c>>l.r;
  vector<Face> fs(N);
  for(auto &f:fs){
@@ -94,8 +94,7 @@ int main(int argc, char**argv){
     V col;
     if(f.g==2){
      col=V{.46,.545,.73}*(.92f+norm.y*.20f);
-     V dir=V{-.56,.39,.63}.unit();
-     if(norm.dot(dir)>0&&!blocked(p,dir,14,true))col=col+V{.29,.198,.125}*(norm.dot(dir));
+     if(norm.dot(sun)>0&&!blocked(p,sun,14,true))col=col+V{.29,.198,.125}*(norm.dot(sun));
     }else col=(f.g?V{.403,.431,.472}:V{.553,.475,.435})*(.938f+norm.y*.087f);
     V add={};
     for(auto& l:ls){

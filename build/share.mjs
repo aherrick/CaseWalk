@@ -14,7 +14,7 @@ const drawing=content=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" widt
  .label{font-size:24px;text-anchor:end}
 </style>
 ${content}${mark}<text class="logo" x="144" y="97">CaseWalk</text></svg>`)
-const size=['six','seven','eight','nine'][propertyIds.length-6]
+const size=['nine','ten','eleven','twelve'][propertyIds.length-9]
 const save=(image,name)=>image.jpeg({quality:82,mozjpeg:true}).toFile('dist/share/'+name+'.jpg')
 
 function tour(id){
@@ -40,7 +40,7 @@ function landing(id,room){
  const passed=trail.slice(1).flatMap(([X,Y],i)=>Array.from({length:20},(_,k)=>trail[i].map((v,j)=>v+([X,Y][j]-v)*k/20)))
  return save(sharp(drawing(`
 <rect width="1200" height="630" fill="#0e1318"/>
-<g transform="translate(256 63)scale(.84)" fill="none" stroke-linecap="square">
+<g transform="translate(300 75)scale(.8)" fill="none" stroke-linecap="square">
 <g fill="#f3cf96">${rooms.map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill-opacity="${r[0]===room?.34:passed.some(p=>rooms.some(part=>part[0]===r[0]&&inside(p,part)))?.16:0}"/>`).join('')}</g>
 <path stroke="#86b1de" stroke-width="3" opacity=".42" d="${furniture.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}z`).concat(steps.map(line)).join('')}"/>
 <path stroke="#86b1de" stroke-width="6.5" d="${walls.map(line).join('')}"/>

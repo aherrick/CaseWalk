@@ -1,6 +1,7 @@
 // Every house, from the oldest case to the newest, as the gallery and the in-tour
 // picker show them. A tour also loads its own record from houses/, which holds:
 //  rooms  [x min, z min, x max, z max, level, name]. Parts of one room share a name.
+//         Open ground in front of the house, such as a driveway, ends with true.
 //  views  [id, room, x, z, level, heading, tilt, plan label x, z, shorter label]
 //  stops  [view id, title, subtitle, text, [x, y, z] of the subject, source or list of
 //         them, day, time, how it is known], in time order. A day or time is as loose
@@ -12,9 +13,14 @@
 // The way in, where it differs from five round steps and a plain front door:
 //  facing [heading, tilt] at the start on a wide screen, then on a tall one
 //  porch  the parts of its floor, as [x min, z min, x max, z max]. The first meets the steps.
-//  steps  [where they begin, how far they run, how far they drop]
+//  steps  [where they begin, how far they run, how far they drop, half the width of a
+//         landing that drops at its sides too]
 //  inside [x, z, heading] just past the door
 //  fromRight  true where the front walk curves in from the right, not the left
+//  start  [x, z] where there is no front walk, then [x, z] of the sign to the door
+//  front  [x, z] of that start's label on the plan
+//  clear  true where a window gives onto the street, so the house is always drawn whole
+//  sun    the direction of the sunlight on the outside
 const house=(title,city,month,floors,stops,sources)=>({title,city,month,count:{floors,stops,sources}})
 export const cases={
  petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,4),
@@ -22,8 +28,11 @@ export const cases={
  borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,5,7),
  moore:house('The Moore House','Villisca, Iowa','June 1912',2,5,4),
  lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,6,7),
+ joplin:house('Bonnie and Clyde’s Hideout','Joplin, Missouri','April 1933',2,9,3),
  sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,6,7),
+ evers:house('The Evers House','Jackson, Mississippi','June 1963',1,7,6),
  paine:house('The Paine House','Irving, Texas','November 1963',1,6,5),
+ simpson:house('The O.J. Simpson House','Los Angeles, California','June 1994',2,9,17),
  fox:house('Fox Hollow Farm','Westfield, Indiana','June 1996',2,4,6),
  ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,7,15)
 }

@@ -2,10 +2,11 @@
 // +z at turn 0, +x at 1, -z at 2 and -x at 3. Its back stands at the point it is given.
 const turns=[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0]]
 // Woodwork is painted in the trim color, unless casing names another finish for the
-// skirting, the door frames and the surrounds of the windows.
-export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
+// skirting, the door frames and the surrounds of the windows. Some houses have no crown
+// molding, so their walls run plain to the ceiling.
+export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing,crown}){
  const {box,cyl,beam,face,panel,floor,wall,opening,obstacle,lamp,glow,tex,lit,random,gold,dark}=api
- const walnut=tex(4,'8d6350',1.3),maple=tex(4,'f0d3ae',1.2),iron='2c2b2d',steel='b9bfc1',china='f7f4ec',linen=tex(8,'fffaf0',1.2)
+ const walnut=tex(4,'8d6350',1.3),maple=tex(4,'f0d3ae',1.2),iron='2c2b2d',steel='b9bfc1',white='f7f4ec',china=white,linen=tex(8,'fffaf0',1.2)
  const {sin,cos,sqrt,PI}=Math
  let y=0,top=0
  // A hanging light. Some of its glow reaches the ceiling, from either side of the rod.
@@ -34,7 +35,7 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   const back=(a,b,t)=>far&&(axis?panel(at-.069,y+t,a,at-.069,y+top,b,far):panel(b,y+t,at-.069,a,y+top,at-.069,far))
   const piece=(a,b)=>{
    if(b-a<.01)return
-   if(axis)wall(at,a,at,b,near,.12,sides,casing);else wall(a,at,b,at,near,.12,sides,casing)
+   if(axis)wall(at,a,at,b,near,.12,sides,casing,crown);else wall(a,at,b,at,near,.12,sides,casing,crown)
    back(a,b,0)
   }
   for(const [a,b,H=h] of gaps){piece(from,a);opening(a,b,at,axis,H,near,casing);back(a,b,H);from=b}
@@ -69,6 +70,20 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   p.box(0,.012,d+.006,w,h-.012,.018,m)
   for(const [t,T] of [[.16,.62],[.92,.98]])for(const s of [-1,1])p.sheet(s*w*.225,t,d+.0165,w*.34,T,tex(8,'d9cfbb',1))
   p.cyl(knob*(w/2-.07),.98,d+.055,.027,.05,gold,7)
+ }
+ // A shut slab door, and one that stands open. Its hinge is at the point, and it reaches
+ // the way it faces.
+ const slab=tex(8,'9c5c33',1.6)
+ function flush(x,z,k,w=.78,h=2.02,knob=1,m=slab){
+  const p=place(x,z,k),d=.09,wood=casing||trim
+  for(const s of [-1,1])p.box(s*(w/2+.04),0,d+.012,.08,h+.02,.045,wood)
+  p.box(0,h,d+.012,w+.16,.08,.045,wood);p.box(0,.01,d+.004,w,h-.01,.016,m)
+  p.cyl(knob*(w/2-.07),.96,d+.05,.027,.05,gold,7)
+ }
+ function ajar(x,z,k,w=.78,h=2.02,m=slab){
+  const p=place(x,z,k)
+  p.box(0,.01,w/2,.035,h,w,m);for(const s of [-1,1])p.cyl(s*.045,.95,w-.07,.025,.05,gold,7)
+  p.block(0,w/2,.05,w)
  }
  function hearth(x,z,k,{w=1.6,face=trim,slip=tex(6,'e4ddcf',1.2),fire=true,breast=0,wide=w+.5,rise=top}={}){
   const p=place(x,z,k),d=.06+breast,span=w-.62
@@ -239,20 +254,20 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   p.box(0,.07,.35,w,h-.07,.64,m);p.box(0,.1,.68,w-.03,h-.14,.035,m);p.box(w*.34,h*.52,.71,.03,.24,.03,steel);p.box(0,0,.33,w-.08,.08,.56,dark)
   p.block(0,.35,w,.7)
  }
- function tub(x,z,k,l=1.6,w=.72){
+ function tub(x,z,k,l=1.6,w=.72,china=white){
   const p=place(x,z,k)
   p.box(0,0,w/2,l,.5,w,china);p.box(0,.5,.05,l,.05,.09,china);p.box(0,.5,w-.05,l,.05,.09,china)
   for(const s of [-1,1])p.box(s*(l/2-.05),.5,w/2,.09,.05,w,china)
   p.box(0,.502,w/2,l-.2,.006,w-.19,'dfe5e2');p.rod([l/2-.05,.7,w/2],[l/2-.2,.7,w/2],.018,steel,6)
   p.block(0,w/2,l,w)
  }
- function basin(x,z,k){
+ function basin(x,z,k,china=white){
   const p=place(x,z,k)
   p.cyl(0,0,.24,.09,.74,china,10,.07);p.box(0,.74,.24,.56,.13,.42,china);p.box(0,.872,.26,.42,.006,.28,'dfe5e2')
   p.rod([0,.87,.08],[0,.98,.08],.014,steel,6);p.rod([0,.98,.08],[0,.95,.2],.013,steel,6)
   p.box(0,1.28,.075,.5,.62,.03,trim);p.sheet(0,1.32,.093,.42,.54,lit('aebcc0',.8));p.block(0,.24,.56,.44)
  }
- function toilet(x,z,k){
+ function toilet(x,z,k,china=white){
   const p=place(x,z,k)
   p.box(0,.36,.12,.46,.36,.18,china);p.box(0,.72,.12,.49,.035,.2,china)
   p.cyl(0,0,.4,.12,.36,china,10,.19);p.cyl(0,.36,.4,.2,.04,china,12)
@@ -355,6 +370,23 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   const p=place(x,z,k),n=Math.max(1,Math.round((T-t)/course)),h=(T-t)/n,at=w.call?w:()=>w
   for(let i=0;i<n;i++){const u=t+i*h,v=u+h-.022;p.slant(0,at(u),u,.024,v,.004,m,at(v));p.slant(0,at(v),v,.004,u+h,.024,shade,at(u+h))}
  }
+ // A finish whose grain stands upright, such as boards or plywood. The first point is on
+ // the left, seen from the room.
+ function upright(x,z,X,Z,m,t=0,T=top){
+  const s=m[2],d=Math.hypot(X-x,Z-z),q=random()
+  face([[x,t,z],[X,t,Z],[X,T,Z],[x,T,z]],m,[[t/s+q,0],[t/s+q,d/s],[T/s+q,d/s],[T/s+q,0]])
+ }
+ // Distant trees stand in front of a low dark bank, so no sky shows under them.
+ function bank(x,z,r,at,from,to){
+  const n=16,p=i=>{const a=from+(to-from)*i/n;return [x+sin(a)*r,z+cos(a)*r]}
+  for(let i=0;i<n;i++){const [u,v]=p(i),[U,V]=p(i+1);panel(u,at,v,U,at+1.5,V,lit('6a6f55',.8))}
+ }
+ // A chain-link fence
+ function fence(x,z,X,Z,at){
+  const n=Math.round(Math.hypot(X-x,Z-z)/2.9)
+  for(let i=0;i<=n;i++){const u=x+(X-x)*i/n,v=z+(Z-z)*i/n;beam([u,at,v],[u,at+1.56,v],.028,'aeb3b1',4,.028,false)}
+  for(const [t,r] of [[1.52,.022],[1.02,.007],[.52,.007],[.06,.007]])beam([x,at+t,z],[X,at+t,Z],r,'a9aeac',t>1.5?4:3,r,false)
+ }
  // A bare tree: a trunk, forking limbs and sprays of twigs.
  function tree(x,z,h,at,{twigs,m=tex(13,'8d7a78',1.6),lean=.3}={}){
   const r=h*.022,fork=h*.36
@@ -375,6 +407,100 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
    api.bush(u,t-R*.9,w,R*.95,R*2,3,light*(.8+.2*v))
   }
  }
- return {layer,place,ceiling,across,along,sash,shut,hearth,shelves,sofa,table,chair,light,floorLamp,bed,crib,drawers,rug,paper,radiator,
-  counter,cabinet,range,fridge,tub,basin,toilet,television,telephone,flight,balustrade,drive,outside,slope,gable,boards,tree,leafy,walnut,maple,iron,steel,china,linen,trim}
+ // A neighbor's house under a low gable. Its front stands at the point, at ground level.
+ function neighbor(x,z,k,w,d,m,{at=0,h=2.5,rise=1,roof=tex(2,'cdc6bd',2.9),glass=lit('5b6b70',.8),eave=.45,door='f3efe4'}={}){
+  const level=y;y=0
+  const p=place(x,z,k),[rx,rz]=turns[k],a=w/2,A=a+.3,e=at+h,top=e+rise,low=e-.06,half=d/2
+  p.quad([[-a,at,0],[a,at,0],[a,e,0],[-a,e,0]],m);p.quad([[a,at,0],[a,at,-d],[a,e,-d],[a,e,0]],m);p.quad([[-a,at,-d],[-a,at,0],[-a,e,0],[-a,e,-d]],m)
+  p.quad([[a,e,0],[a,e,-d],[a,top-.07,-half],[a,top-.07,-half]],m);p.quad([[-a,e,-d],[-a,e,0],[-a,top-.07,-half],[-a,top-.07,-half]],m)
+  p.quad([[-A,low,eave],[A,low,eave],[A,top,-half],[-A,top,-half]],roof);p.quad([[A,low,-d-eave],[-A,low,-d-eave],[-A,top,-half],[A,top,-half]],roof)
+  p.box(0,low-.07,eave,w+.6,.12,.05,door);for(const u of [-.33,.02,.36])outside(x+rx*w*u,at+.95,z+rz*w*u,1.4,1.15,{k,cols:3,rows:2,glass,sill:false})
+  p.box(w*.19,at,.03,.95,2.1,.05,door);y=level
+ }
+ // A car, its nose toward the way it faces. Each row of the body is a distance along it
+ // from the middle, half its width there, then the heights of its sill, waist and
+ // shoulder. The cabin is the foot and head of the rear glass, the same of the windshield,
+ // then its two heights and two half widths.
+ function car(x,z,k,at,{body,cabin,wheels,r=.33,m,top=m,pane=lit('4d5b60',.9),chrome='dfe3e2',tail='9c2f28',pillars=[.5]}){
+  const level=y;y=at
+  const p=place(x,z,k),[foot,head,brow,cowl,lo,hi,wide,slim]=cabin,tyre='1d1c1d'
+  // Turns each panel to face away from the middle of the car.
+  function skin(q,m){
+   const [u,v]=[1,3].map(i=>q[i].map((n,j)=>n-q[0][j])),c=[0,1,2].map(i=>(q[0][i]+q[2][i])/2-[0,lo*.7,0][i])
+   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+   p.quad(n[0]*c[0]+n[1]*c[1]+n[2]*c[2]*.3<0?[q[1],q[0],q[3],q[2]]:q,m)
+  }
+  const rib=([d,w,...t],s)=>[[s*w*.93,t[0],d],[s*w,t[1],d],[s*w*.9,t[2],d],[0,t[2]+.05,d]]
+  for(const s of [-1,1]){
+   for(let i=1;i<body.length;i++){
+    const a=rib(body[i-1],s),b=rib(body[i],s);for(let j=0;j<3;j++)skin([a[j],b[j],b[j+1],a[j+1]],m)
+    p.rod([a[1][0]+s*.006,a[1][1],a[1][2]],[b[1][0]+s*.006,b[1][1],b[1][2]],.012,chrome,3)
+   }
+   for(const row of [body[0],body.at(-1)]){const a=rib(row,s),b=rib(row,0);for(let j=0;j<2;j++)skin([a[j],b[j],b[j+1],a[j+1]],m)}
+   const w=(t)=>s*(wide+(slim-wide)*(t-lo)/(hi-lo)),post=(a,b)=>p.rod([w(lo),lo,a],[w(hi),hi,b],.03,top)
+   skin([[w(lo),lo,foot],[w(lo),lo,cowl],[w(hi),hi,brow],[w(hi),hi,head]],pane);post(foot,head);post(cowl,brow)
+   for(const u of pillars)post(foot+(cowl-foot)*u,head+(brow-head)*u)
+   p.rod([w(hi),hi,head],[w(hi),hi,brow],.035,top)
+   for(const d of wheels){const side=body.find(q=>q[0]>=d)[1];p.rod([s*(side-.2),r,d],[s*(side+.005),r,d],r,tyre,12,true);p.rod([s*side,r,d],[s*(side+.015),r,d],r*.58,chrome,12,true)}
+  }
+  for(const [a,b] of [[foot,head],[cowl,brow]])skin([[-wide,lo,a],[wide,lo,a],[slim,hi,b],[-slim,hi,b]],pane)
+  for(const s of [-1,1])skin([[0,hi+.06,head],[0,hi+.06,brow],[s*slim,hi,brow],[s*slim,hi,head]],top)
+  for(const [row,o] of [[body[0],-1],[body.at(-1),1]]){
+   const [d,w,t,,T]=row;p.box(0,t,d+o*.05,w*1.9,.13,.1,chrome)
+   for(const s of [-1,1])p.box(s*w*.76,T-.17,d+o*.012,w*.24,.12,.03,o>0?'f4f1e4':tail)
+  }
+  const from=body[0][0]-.1,to=body.at(-1)[0]+.1
+  p.block(0,(from+to)/2,2*Math.max(...body.map(row=>row[1])),to-from);y=level
+ }
+ // Stones for a wall, cut around its openings and set proud of the mortar. Points run along
+ // the wall, then up. An opening is its two sides, its foot and its head.
+ const on=(x,z,k)=>{const c=[1,0,-1,0][k],s=[0,1,0,-1][k];return (a,t,o=0)=>[x+a*c+o*s,t,z-a*s+o*c]}
+ const blend=(a,b,t)=>a+(b-a)*t
+ function cut(q,a,b,c){
+  const out=[]
+  q.forEach((p,i)=>{
+   const r=q[(i+1)%q.length],u=a*p[0]+b*p[1]-c,v=a*r[0]+b*r[1]-c
+   if(u<=0)out.push(p)
+   if(u*v<0){const t=u/(u-v);out.push([blend(p[0],r[0],t),blend(p[1],r[1],t)])}
+  })
+  return out
+ }
+ function masonry(at,[a,b,t,T],holes,cells,tints,mortar){
+  const sheet=(l,r,lo,hi)=>r-l>.01&&hi-lo>.01&&face([[l,lo],[r,lo],[r,hi],[l,hi]].map(q=>at(...q)),mortar)
+  let from=a;for(const [l,r,lo,hi] of [...holes,[b,b,T,T]]){sheet(from,l,t,T);sheet(l,r,t,lo);sheet(l,r,hi,T);from=r}
+  for(const cell of cells){
+   let parts=[cell];const m=tints[Math.floor(random()*tints.length)],u=random()*9,v=random()*9
+   for(const [l,r,lo,hi] of holes)parts=parts.flatMap(q=>{
+    if(q.every(p=>p[0]<=l)||q.every(p=>p[0]>=r)||q.every(p=>p[1]<=lo)||q.every(p=>p[1]>=hi))return [q]
+    const over=cut(cut(q,-1,0,-l),1,0,r);return [cut(q,1,0,l),cut(q,-1,0,-r),cut(over,0,1,lo),cut(over,0,-1,-hi)].filter(q=>q.length>2)
+   })
+   for(const q of parts)for(let i=1;i<q.length-1;i+=2){const c=[q[0],q[i],q[i+1],q[Math.min(i+2,q.length-1)]];face(c.map(([a,t])=>at(a,t,.014)),m,c.map(([a,t])=>[a/m[2]+u,v-t/m[2]]))}
+  }
+ }
+ // Angular slabs. Each is the part of the wall that lies nearest to its own point.
+ function slabs([a,b,t,T],s=.58){
+  const n=Math.round((b-a)/s),rows=Math.round((T-t)/s/.8),w=(b-a)/n,h=(T-t)/rows,seeds=[],cells=[]
+  for(let j=-1;j<=rows;j++)for(let i=-1;i<=n;i++)seeds.push([a+w*(i+.5+(j&1)*.5+(random()-.5)*.85),t+h*(j+.5+(random()-.5)*.85)])
+  for(const [x,y] of seeds){
+   let q=[[a,t],[b,t],[b,T],[a,T]]
+   for(const [X,Y] of seeds){const u=X-x,v=Y-y,d=Math.hypot(u,v);if(d>.001&&d<s*3)q=cut(q,u/d,v/d,(u*(x+X)+v*(y+Y))/2/d-.012)}
+   if(q.length>2)cells.push(q)
+  }
+  return cells
+ }
+ // Squared blocks of several sizes, fitted together
+ function blocks([a,b,t,T]){
+  const n=Math.round((b-a)/.21),rows=Math.round((T-t)/.17),w=(b-a)/n,h=(T-t)/rows,full=new Set(),cells=[]
+  const free=(i,j,p,q)=>{for(let c=i;c<i+p;c++)for(let r=j;r<j+q;r++)if(c>=n||r>=rows||full.has(c+r*n))return false;return true}
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
+   if(full.has(i+j*n))continue
+   const [p,q]=[[3,2],[2,1],[3,1],[1,2],[2,2],[4,1],[2,1],[1,1]].slice(Math.floor(random()*7)).find(([p,q])=>free(i,j,p,q)),x=a+i*w,y=t+j*h,g=.008
+   for(let c=i;c<i+p;c++)for(let r=j;r<j+q;r++)full.add(c+r*n)
+   cells.push([[x+g,y+g],[x+w*p-g,y+g],[x+w*p-g,y+h*q-g],[x+g,y+h*q-g]])
+  }
+  return cells
+ }
+ return {layer,place,ceiling,across,along,sash,shut,flush,ajar,hearth,shelves,sofa,table,chair,light,floorLamp,bed,crib,drawers,rug,paper,radiator,
+  counter,cabinet,range,fridge,tub,basin,toilet,television,telephone,flight,balustrade,drive,outside,slope,gable,boards,upright,tree,leafy,bank,fence,
+  neighbor,car,on,masonry,slabs,blocks,walnut,maple,iron,steel,china,linen,trim}
 }

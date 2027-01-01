@@ -12,8 +12,11 @@ const houses={
  borden:'M3 36h58M8 36V14L30 2l22 12v22M4 15 30 1l26 14M8 15h44M14 20v4m11-4v4m11-4v4m9-4v4M14 29v4m11-4v4M36 36V27h10v9M28 8h4v3h-4zM14 9V3h4v4',
  moore:'M2 36h60M6 36V18L19 4l14 14v18M3 20 19 2l17 18M33 20h21l6 5H33M58 25v11m-12-11v11M11 28v5m12-5v5m16-5v8m13-8v4M14 21v-4q4-6 8 0v4zM43 20v-8h5v8',
  lindbergh:'M2 36h60M5 36V18L14 6l9 12v18M41 36V18l9-12 9 12v18M2 21 14 4l11 16M39 20 50 4l12 17M20 11h24M25 20h14M29 36V25h6v11M11 25v5m6-5v5m30-5v5m6-5v5M14 14v4m36-4v4M27 17v-3l2-2 2 2v3m2 0v-3l2-2 2 2v3',
+ joplin:'M4 36h56M9 36V14m46 0v22M4 14l9-7h38l9 7zM9 22h46M14 19.5v-3h4v3zm5 0v-3h4v3zm5 0v-3h4v3zM38 19.5v-3h4v3zm5 0v-3h4v3zM12 36V26h6v10M22 36V26h13v10M28.5 26v10M39 36V26h13v10M45.5 26v10M44 7V3h4v4',
  sheppard:'M2 36h60M5 36V22h38v14M4 22V12l1-5h22l1 5v10M4 12h24M28 14h14l1 8M7 19v-6h9v6zM10 13v6m3-6v6M19 19v-6h7v6zM22 13v6M33 19v-4h4v4M8 33v-7h9v7zM11 26v7m3-7v7M29 36V26h5v10M26 26l5.5-3 5.5 3M37 33v-6h4v6M48 36V27h12v9M47 27l2-6h10l2 6M50 36v-6h3v6m2 0v-6h3v6',
- paine:'M2 36h60M5 36V21m14 0v15m39-15v15M2 21l8-7h9l8 7zM17 14l2-2h38l5 9H27M8 36V26h8v10M8 31h8M22 36V25h5v11M33 31v-7h11v7zM38.5 24v7M50 31v-7h4v7z'
+ evers:'M2 36h60M2 20l13-6h34l13 6zM5 20v16m4-16v16m11-16v16m17-16v16m22-16v16M11 36V25h6v11M24 31v-7h10v7zM27.5 24v7m3-7v7M41 30v-7h4v7zM51 30v-7h4v7z',
+ paine:'M2 36h60M5 36V21m14 0v15m39-15v15M2 21l8-7h9l8 7zM17 14l2-2h38l5 9H27M8 36V26h8v10M8 31h8M22 36V25h5v11M33 31v-7h11v7zM38.5 24v7M50 31v-7h4v7z',
+ simpson:'M2 36h60M6 36V21m16 15V21m20 0v15m16 0V24M3 21h3L24 3l18 18h3M18 9H9L4 21M30 9h22l8 15H42M14 21h20M19 20v-6h10v6zM22.3 14v6m3.4-6v6M28 36V26h6v10M10 32v-5h7v5zM13.5 27v5M46 36v-8h8v8M46 32h8'
 }
 export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}){
  let goal=null,shown=null,marker=null,notice=0,manualRoom=''
@@ -131,7 +134,7 @@ export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}
  $('intro').textContent=site.intro
  $('scope').textContent=site.scope
  $('references').innerHTML=site.sources.map(([label,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a></li>').join('')
- $('lower').textContent=site.floors[1]||''
+ $('first').textContent=site.floors[0];$('lower').textContent=site.floors[1]||''
  $('lower').hidden=!site.stair
  $('first').parentElement.hidden=!site.stair
  $('upper').hidden=!ramsey

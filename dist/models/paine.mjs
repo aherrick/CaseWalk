@@ -4,18 +4,14 @@
 import {modern} from './modern.mjs'
 export function paine(api,{height:H}){
  const {box,beam,cyl,face,floor,panel,frame,hinged,deck,obstacle,banner,bush,lamp,glow,painting,tex,lit,random,gold,dark}=api
- const stain=tex(8,'ad6a3a',1.6),kit=modern(api,{pane:lit('d5e2e6',1),trim:'f1ede1',day:'eef3f4',casing:stain}),{layer,place,ceiling,across,along,sash,sofa,table,chair,light,bed,crib,drawers,rug,paper,counter,cabinet,range,fridge,television,telephone,tub,basin,toilet,outside,boards,tree,walnut,maple,iron,steel,china,linen}=kit
- const {sin,cos,PI,hypot,round,max}=Math
+ const stain=tex(8,'ad6a3a',1.6),kit=modern(api,{pane:lit('d5e2e6',1),trim:'f1ede1',day:'eef3f4',casing:stain}),{layer,place,ceiling,across,along,sash,flush,sofa,table,chair,light,bed,crib,drawers,rug,paper,counter,cabinet,range,fridge,television,telephone,tub,basin,toilet,outside,boards,upright,tree,bank,fence,walnut,maple,iron,steel,china,linen}=kit
+ const {sin,cos,PI,round,max}=Math
  // Walls, from west to east and from the back of the house to the garage door
  const W=-3.97,M=-.65,K=4,L=4.55,B=5.69,E=9.49,N=-7.96,S=-4.08,G=2.7
  const lawn=-.14,white='f3f1e6',pale=tex(8,'efeddd',1.6),concrete=tex(6,'dad5c9',2.4),glass=lit('62727a',.9),card=['c79f6c','b98f5d','d0ab7b','bd9868']
  const shingles=(a,b,c,d,n=6)=>kit.slope(a,b,c,d,n,['cbc6bf','d8d3ca','c0bbb4','dfdad1'],2.9)
  const carton=(x,y,z,w,h,d,mark)=>{box(x,y,z,w,h,d,tex(8,card[round(random()*3)],.7));floor(x-w/2,z-.03,x+w/2,z+.03,y+h+.004,'dcc79c');if(mark)box(x,y+h*.3,z,w*.6,h*.3,d+.006,mark)}
- // Knotty pine boards stand upright. The first point is on the left, seen from the room.
- function pine(x,z,X,Z,t=0,T=H,m='ffe0ae'){
-  const s=2.5,d=hypot(X-x,Z-z),q=random()
-  face([[x,t,z],[X,t,Z],[X,T,Z],[x,T,z]],tex(3,m,s),[[t/s+q,0],[t/s+q,d/s],[T/s+q,d/s],[T/s+q,0]])
- }
+ const pine=(x,z,X,Z,t,T)=>upright(x,z,X,Z,tex(3,'ffe0ae',2.5),t,T)
  const oak=(x,z,h,at)=>tree(x,z,h,at,{twigs:'c4ab96',lean:.5,m:tex(13,'b7a08e',1.6)})
  // A neighbor's house, seen from the side that k faces: 1 is the street, -1 the yard
  function ranch(x,z,w,d,m,k=1,at=lawn){
@@ -25,13 +21,6 @@ export function paine(api,{height:H}){
   for(const x of [a,b])face([[x,e,z],[x,e,back],[x,e+.93,top],[x,e+.93,top]],m)
   for(const u of [-.3,.08])outside(x+k*w*u,at+.95,z+k*.03,1.5,1.15,{k:k>0?0:2,cols:3,rows:2,glass})
   box(x+k*w*.32,at,z+k*.03,2.3,2.1,.06,white)
- }
- // Distant trees stand in front of a low dark bank, so no sky shows under them.
- const bank=(x,z,r,at,from,to)=>{const n=16,p=i=>{const a=from+(to-from)*i/n;return [x+sin(a)*r,z+cos(a)*r]};for(let i=0;i<n;i++){const [u,v]=p(i),[U,V]=p(i+1);panel(u,at,v,U,at+1.5,V,lit('6a6f55',.8))}}
- function fence(x,z,X,Z,at){
-  const n=round(hypot(X-x,Z-z)/2.9)
-  for(let i=0;i<=n;i++){const u=x+(X-x)*i/n,v=z+(Z-z)*i/n;beam([u,at,v],[u,at+1.56,v],.028,'aeb3b1',4,.028,false)}
-  for(const [t,r] of [[1.52,.022],[1.02,.007],[.52,.007],[.06,.007]])beam([x,at+t,z],[X,at+t,Z],r,'a9aeac',t>1.5?4:3,r,false)
  }
 
  // Grounds, with the street, the drive and the concrete ditch beside it
@@ -99,8 +88,7 @@ export function paine(api,{height:H}){
  // Main floor. No record names the colors of the rooms, apart from the garage.
  const cream=tex(8,'f1e9d8',1.7),rose=tex(8,'ecdccf',1.7),blue=tex(8,'dce3df',1.7),mint=tex(8,'dfe4cf',1.7),plain=tex(8,'f4f2ea',1.7),carpet=tex(8,'b5a789',.8),lino=tex(15,'b8a78c',1.1)
  const charcoal=tex(8,'5a534e',.8),drape=tex(8,'d9cba8',.6),mustard=tex(8,'c49a45',.9),rust=tex(8,'a9603f',.9),teal=tex(8,'50797c',.9),slab=tex(8,'9c5c33',1.6)
- // Shut slab doors. The trim and doors indoors kept their stain, the nomination says.
- const flush=(x,z,k,w=.78,h=2.02,knob=1)=>{const p=place(x,z,k),d=.09;for(const s of [-1,1])p.box(s*(w/2+.04),0,d+.012,.08,h+.02,.045,stain);p.box(0,h,d+.012,w+.16,.08,.045,stain);p.box(0,.01,d+.004,w,h-.01,.016,slab);p.cyl(knob*(w/2-.07),.96,d+.05,.027,.05,gold,7)}
+ // The trim and doors indoors kept their stain, the nomination says.
  layer(0,0,0,H)
 
  // Living room. The television stood between the front door and the window, and the

@@ -36,7 +36,7 @@ if(!process.argv[2]){
    assert.deepEqual(cases[id].count,{floors:floors.filter(Boolean).length,stops:stops.length,sources:sources.length},id)
    for(const [name,url] of sources)assert.match(url,/^https:\/\//,name)
  }
- const size=['six','seven','eight','nine'][propertyIds.length-6]
+ const size=['nine','ten','eleven','twelve'][propertyIds.length-9]
  for(const file of ['dist/index.html','README.md']){
    const mentions=readFileSync(file,'utf8').match(/\w+(?= historic homes)/gi)
    assert.ok(mentions.length&&mentions.every(word=>word.toLowerCase()===size),file+' should say '+size+' historic homes')

@@ -92,10 +92,12 @@ export function model(build){
    if(bulbs){let k=j*2.4;glow(p[0]+cos(k)*r,p[1]+sin(k)*r,p[2]+r*.72,r*1.86,'ffb84d',1.03)}
   }
  }
- function hinged(x,y,z,w,h,name,sign=1,turn=1,front=false){
+ function hinged(x,y,z,w,h,name,sign=1,turn=1,front=false,leaf){
    // sign controls the leaf orientation, turn the swing about the hinge.
    doors.push({x:x-w/2*sign,y,z,w,name,turn,group,level,angle:0,center:[x,z]})
    door=doors.length
+   // A door of another design draws itself.
+   if(leaf){leaf();door=0;return}
    const base=front?tex(4,'85636b',1.3,.9):lit('c6b19a',.93), edge=front?'482523':'8d7966'
    box(x,y,z,w,h,.078,base)
    for(let d of [-1,1]){
@@ -124,7 +126,7 @@ export function model(build){
  }
  // Main level. Wall runs double as collision bounds and map strokes.
  let Y=0,ceil=H
- const wall=(x,z,X,Z,m=plaster,d=.12,sides=2,casing)=>{
+ const wall=(x,z,X,Z,m=plaster,d=.12,sides=2,casing,crown=true)=>{
   let a=Math.abs(X-x),b=Math.abs(Z-z),u=(x+X)/2,v=(z+Z)/2
   box(u,Y,v,a||d,ceil,b||d,m)
   if(sides){
@@ -135,7 +137,7 @@ export function model(build){
     box(a?u:u-k,Y+y,a?v-k:v,a?a+out/8:D,h,b?b+out/8:D,m)
    }
    run(.003,.154,.054,casing||white);run(.15,.025,.078,casing||trim)
-   run(ceil-.132,.13,.07,white);run(ceil-.076,.072,.14,trim)
+   if(crown){run(ceil-.132,.13,.07,white);run(ceil-.076,.072,.14,trim)}
   }
   walls.push([x,z,X,Z,level]);obstacle(u,v,a||d,b||d)
  }

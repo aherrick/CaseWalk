@@ -16,7 +16,7 @@ globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {navigation,ground,loc,onFlight}=await import('../dist/nav.mjs')
 const {hidden}=await import('../dist/render.mjs')
 const {rooms,stair,site,ramsey}=await import('../dist/cases.mjs')
-const mesh=prepare(await builder(id)),nav=navigation(mesh),pool=id==='fox'
+const mesh=prepare(await builder(id)),nav=navigation(mesh),pool=id==='fox',house={pool,clear:site.clear}
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const bounds=(list,of)=>[0,1,2].map(k=>[Math.min(...list.map(v=>of(v,k,0))),Math.max(...list.map(v=>of(v,k,1)))])
@@ -67,10 +67,14 @@ const rays=Array.from({length:240},(_,i)=>{
 })
 const eye=(x,z,f)=>[x,ground(x,z,f)+1.584,z],faults=[]
 const note=(what,room,o,p)=>faults.push(what+' from '+room+' '+o.map(v=>v.toFixed(2))+(p?' at '+p.map(v=>v.toFixed(2)):''))
-// A visitor does see the sky through the screens of a porch, from a yard, and through
-// the door and the window that face one. A gap is an axis, a plane and two corners.
+// A visitor does see the sky through the screens of a porch, from a yard, through the
+// door and the window that face one, and through a clear window on the street. A gap is
+// an axis, a plane and two corners.
 const part=(house,name)=>id===house&&rooms.find(r=>r[5]===name)
 const porch=part('sheppard','Porch'),yard=part('paine','Back yard'),gaps=[]
+if(id==='evers')gaps.push([0,3.43,[-99,.88,-3.56],[99,2.12,-1.22]])
+if(id==='joplin')for(const [a,b,t,T] of [[1,6.01,-.1,2.2],[.33,5.73,3.18,4.65]])gaps.push([2,0,[a,t,-99],[b,T,99]])
+if(id==='simpson')gaps.push([2,-17.2,[4.5,0,-99],[8.5,2.5,99]])
 if(porch){
  const [x,z,X,Z]=porch
  for(const [k,side] of [[0,x],[0,X],[2,z]])gaps.push([k,side,[x-.1,.5,z-.1],[X+.1,2.4,Z+.1]])
@@ -81,7 +85,7 @@ const screened=(o,d)=>yard&&o[2]<yard[3]||gaps.some(([k,side,lo,hi])=>{
  return t>0&&p.every((v,i)=>v>=lo[i]&&v<=hi[i])
 })
 const spots=[]
-for(const [a,b,c,d,f] of rooms)if(!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f))spots.push([eye(x,z,f),loc(x,z,f)])
+for(const [a,b,c,d,f,,open] of rooms)if(!open&&!(pool&&f===1))for(let x=a+.2;x<c;x+=.85)for(let z=b+.2;z<d;z+=.85)if(nav.free(x,z,f))spots.push([eye(x,z,f),loc(x,z,f)])
 if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++){
  const {x,z}=onFlight((stair.l+stair.r)/2,stair.start+(stair.end-stair.start)*i/8)
  spots.push([eye(x,z,f),'the stairs'])
@@ -90,7 +94,7 @@ if(site.stair)for(const f of ramsey?[2,4]:pool?[]:[2])for(let i=1;i<8;i++){
 const outer=mesh.doors.filter((d,i)=>mesh.calls.some(c=>c.g===2&&c.d===i+1))
 const frame=p=>outer.some(d=>Math.hypot(p[0]-d.center[0],p[2]-d.center[1])<d.w/2+.25)
 for(const [o,room] of spots)for(const d of rays){
- const hit=look(o,d,c=>!hidden(c,o,pool,false))
+ const hit=look(o,d,c=>!hidden(c,o,house,false))
  if((!hit||hit.call.g===2)&&screened(o,d))continue
  if(!hit)note('sky',room,o)
  else if(hit.call.g===2&&!hit.call.d&&!frame(hit.at))note('exterior',room,o,hit.at)
@@ -101,14 +105,14 @@ let views=0,changes=0
 for(const z of [.6,1,1.4])for(const x of [-.35,0,.35])for(const d of rays){
  const o=eye(x,z,0),t=-z/d[2]
  if(t<0||Math.abs(x+d[0]*t)>.55||o[1]+d[1]*t>2.15||o[1]+d[1]*t<.05)continue
- const hit=look(o,d,c=>!c.d&&!hidden(c,o,pool,true))
- if(!hit||hit.call.g===4&&hit.at[2]<-.7)note('exterior','the porch',o,hit?.at)
+ const hit=look(o,d,c=>!c.d&&!hidden(c,o,house,true))
+ if(!hit&&!screened(o,d)||hit&&hit.call.g===4&&hit.at[2]<-.7)note('exterior','the porch',o,hit?.at)
 }
 for(const z of [2.23,1.74])for(const x of [-.6,-.2,.2,.6])for(const d of rays){
  const o=eye(x,z,0),before=[x,o[1],z+.001],after=[x,o[1],z-.001]
  if(!nav.free(x,z,0))continue
  views++
- if(look(o,d,c=>!hidden(c,before,pool,true))?.call!==look(o,d,c=>!hidden(c,after,pool,true))?.call)changes++
+ if(look(o,d,c=>!hidden(c,before,house,true))?.call!==look(o,d,c=>!hidden(c,after,house,true))?.call)changes++
 }
 console.log(id,spots.length*rays.length,'sight lines',faults.length,'faults',faults.slice(0,6),changes,'of',views,'porch views change')
 assert.equal(faults.length,0)

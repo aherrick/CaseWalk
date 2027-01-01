@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 const W=1280,H=620,margin=18,approach=3.7
 
 export async function plan(mesh){
- const {navigation,views,viewpoint,waypoints,route,point,walk:curve,onFlight}=await import('../dist/nav.mjs')
+ const {navigation,views,viewpoint,waypoints,route,point,walk:curve,onFlight,outdoors}=await import('../dist/nav.mjs')
  const {rooms:parts,site}=await import('../dist/cases.mjs')
  const main=mesh.walls.filter(w=>w[4]===0)
  const X=main.flatMap(w=>[w[0],w[2]]),back=Math.min(...main.flatMap(w=>[w[1],w[3]])),front=Math.max(...main.flatMap(w=>[w[1],w[3]]))
@@ -22,15 +22,15 @@ export async function plan(mesh){
  const nav=navigation(mesh),walk=[]
  let from=point(curve(approach),approach)
  walk.push(at(from.x,from.z))
- for(const [name,,,z,level] of views.slice(2)){
-  if(level!==0||z<back)continue
+ for(const [name,,x,z,level] of views.slice(2)){
+  if(level!==0||z<back||outdoors(x,z,0))continue
   const to=viewpoint(name)
   for(const p of route(nav,from,waypoints(from,to)))walk.push(at(p.x,p.z))
   from=to
  }
- // A yard behind the walls stays off the plan, as does a spot named within a room.
+ // A yard outside the walls stays off the plan, as does a spot named within a room.
  const within=r=>parts.some(q=>q!==r&&q[4]===0&&q[0]<=r[0]&&q[1]<=r[1]&&q[2]>=r[2]&&q[3]>=r[3])
- const rooms=parts.filter(r=>r[4]===0&&r[3]>back&&!within(r)).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
+ const rooms=parts.filter(r=>r[4]===0&&!r[6]&&r[3]>back&&!within(r)).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
  const furniture=mesh.blocks.filter(([a,b,c,d,level])=>level===0&&Math.min(c-a,d-b)>.36&&d<front).map(box)
  const walls=main.map(([a,b,c,d])=>[...at(a,Math.max(b,d)),...at(c,Math.min(b,d))]).sort((p,q)=>p[0]-q[0])
  const {l,r,start,end}=site.stair||{},steps=[]

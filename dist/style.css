@@ -293,4 +293,5 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  #history{left:max(14px,env(safe-area-inset-left));top:58px;width:46vw;max-height:calc(100dvh - 10.1875rem)}
  .joystick #history{max-height:calc(100dvh - 11rem)}
  #history h2{margin-top:0}
+ #history .cite{font-size:clamp(.8rem,1.9vw,.91rem)}
 }
