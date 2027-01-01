@@ -33,7 +33,7 @@ export default {
   ['sun','Sunroom',-7.39,-3.126,0,-2.792,-.14,-7.29,-2.251,'Sun room'],
   ['dining','Dining room',-7.158,-4.23,0,-.373,-.147,-8.14,-6.64],
   ['breakfast','Breakfast room',-2.995,-9.198,0,-1.503,-.568,-4.36,-9.125],
-  ['kitchen','Kitchen',-.208,-7.134,0,-.161,-.117,-.43,-9.123],
+  ['kitchen','Kitchen',.5,-9.5,0,-.24,-.15,-.43,-9.123],
   ['pantry','Butler’s pantry',2.349,-6.66,0,.01,-.081,2.544,-9.165,'Pantry'],
   ['back','Back hall',.507,-13.008,0,1.61,-.084,.645,-13.01],
   ['spiral','Spiral staircase',2.774,-13.046,0,1.57,-.68,4.951,-13.08,'Spiral'],
@@ -63,12 +63,15 @@ export default {
   ['CBS News, the basement window and suitcase','https://www.cbsnews.com/news/jonbenet-ramsey-case-colorado-ransom-note-evidence-48-hours/'],
   ['Christmas items in the breakfast room, p. 211','https://juror13lw.com/wp-content/uploads/2018/08/1998-june-patsy-interview-with-haney-and-demuth-transcript.pdf#page=211'],
   ['Officer Rick French’s field report, December 26, 1996','https://crimetimelines.com/wp-content/uploads/1996-12-26-Police-Suplemental-Report-French.pdf#page=1'],
-  ['John Ramsey on waiting for a call, June 1998, p. 103','https://shakedowntitle.com/wp-content/uploads/2016/05/1998-june-john-interview-with-smit-and-kane-transcript.pdf#page=103']
+  ['John Ramsey on waiting for a call, June 1998, p. 103','https://shakedowntitle.com/wp-content/uploads/2016/05/1998-june-john-interview-with-smit-and-kane-transcript.pdf#page=103'],
+  ['Patsy Ramsey on the 911 call, June 1998, pp. 30–33','https://juror13lw.com/wp-content/uploads/2018/08/1998-june-patsy-interview-with-haney-and-demuth-transcript.pdf#page=30'],
+  ['Denver Post, April 10, 1997, with the time of the 911 call','https://web.archive.org/web/20180503024132/http://extras.denverpost.com/news/jon59.htm']
  ],
  stops:[
   ['bedroom','JonBenét’s bedroom','In bed on Christmas night','JonBenét’s parents told the first officer that the family came home at 10 on Christmas night and that both children were in bed by 10:30. Patsy Ramsey said that she found this room empty at about 5:45 the next morning. The objects here illustrate photographs that she later described.',[-1.35,1.07,-14.88],[11,7],'December 25, 1996','By 10:30 p.m.','Reported'],
   ['spiral','Ransom note','Back spiral staircase','Patsy Ramsey told police that she found the bedroom empty, then a note as she came down the stairs. John Ramsey said that it had been on the bottom step here. At about 5:55 the first officer saw three handwritten pages on the floor near the kitchen. The pages here illustrate the reported discovery.',[4.16,.15,-13.05],11,'December 26, 1996','About 5:45 a.m.','Reported'],
-  ['train','Broken window','Basement train room','John Ramsey said that he came down alone and latched the center window. It was open about an inch, with a suitcase below. He thought that he had broken the pane himself one summer. The glass alone cannot establish whether anyone used this opening that night.',[-4.284,-.453,-12.61],8,'December 26, 1996','Between 7 and 9 a.m.','Reported'],
+  ['kitchen','911 call','Kitchen phone','Patsy Ramsey said that she called 911 from the kitchen phone while John Ramsey was on his knees nearby, reading the note. Police said that the call came in at 5:52. She gave the address, then paced between here and the front door until an officer came. The phone’s exact place here is an estimate.',[-.118,1.43,-11.82],[13,14],'December 26, 1996','5:52 a.m.','Reported'],
+  ['train','Broken window','Basement train room','John Ramsey said that he came down alone and latched the center window. It was open about an inch, with a suitcase below. He thought that he had broken the pane himself one summer. The glass alone cannot establish whether anyone used this opening that night.',[-4.284,-.453,-12.61],[8,2],'December 26, 1996','Between 7 and 10 a.m.','Reported'],
   ['study','John’s study','Waiting for a call','The ransom note said that a call would come between 8 and 10 a.m. John Ramsey recalled waiting near a phone, in this study or elsewhere on this floor, while police stood ready to record it. He said that every call was a false alarm. The desk and papers illustrate the room’s use.',[-1.56,.91,-17.21],12,'December 26, 1996','8 to 10 a.m.','Reported'],
   ['cellar','Wine cellar','Where JonBenét was found','John Ramsey opened the door to this basement storage room and found his six-year-old daughter, JonBenét. The first officer on the scene heard of it over the radio just after 1 p.m. The marker identifies the room where she was found. It does not establish where she died.',[-7.05,B+1.38,-2.52],[11,2],'December 26, 1996','About 1 p.m.','Found here'],
   ['breakfast','Pineapple bowl','In police photographs','Patsy Ramsey said that this table was clear after breakfast on December 25. Police photographs, perhaps taken on December 29, show a bowl of pineapple and a spoon on it. They cannot establish when the bowl was put there, or who prepared or ate the fruit.',[-3.91,.965,-9.26],1,'December 25 to 29, 1996','Time unknown','Found here']
@@ -79,9 +82,8 @@ export default {
   living:[0,'This room connects the front hall to both the sunroom and dining room. You can reach the breakfast table by going through the dining room, without taking the direct route through the kitchen.'],
   sun:[0,'The sunroom is the narrow space beside the living room. Its rear opening leads into the formal dining room, giving this part of the house two paths between the same rooms.'],
   dining:[0,'This is the formal dining room. The table in the police photographs of the pineapple bowl was in the smaller breakfast room through the side opening toward the kitchen.'],
-  kitchen:[11,'Officer Rick French reported seeing the three handwritten pages on a wooden floor near the kitchen. He wrote that he was uncertain who had moved them. The back stair marker shows where the note was reportedly found.'],
   pantry:[0,'This passage runs alongside the kitchen and opens onto the back hall. Follow it toward the rear to see how the spiral stairs connect the service rooms to the bedrooms above.'],
-  back:[0,'John’s study and the spiral stairs open off the same hall. From here, the kitchen leads toward the front hall and the separate flight down to the basement.'],
+  back:[11,'Officer Rick French reported seeing the three handwritten pages on a wooden floor just west of the kitchen, which is where this hall lies. He wrote that he was uncertain who had moved them. The marker on the spiral stairs shows where the note was reportedly found.'],
   landing:[0,'From the foot of the stairs the boiler room lies between you and the wine cellar. The other opening leads toward the train room, where John later described a broken window.'],
   laundry:[0,'The basement laundry area is beside the train room. Another laundry area upstairs adjoins JonBenét’s bedroom. The two are on different levels and serve different parts of the house.'],
   boiler:[0,'The cellar is behind the small door at the far end of this utility space. This last turn explains why the interior of the room cannot be seen from the foot of the stairs.'],

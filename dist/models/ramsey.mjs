@@ -83,11 +83,42 @@ export function periodRooms(api){
   box(.661-j*.004,y,z,.008,.211,.158,card)
   box(.639-j*.004,y+.172,z,.014,.045,.054,color())
  }
+ // Five along the back wall and two across the way, clear of the hall door.
  for(let j=0;j<7;j++){
-  let x=-1.075+j*.238
-  if(j%2)cyl(x,.932,-11.412,.07,.156+random()*.104,color(),9)
-  else box(x,.93,-11.474,.185,.29+random()*.092,.129,color())
+  const across=j>4,x=across?1.196:-1.331+j*.19,z=across?-11.872+j*.197:-11.452
+  if(j%2)cyl(x,.932,z,.07,.156+random()*.104,color(),9)
+  else box(x,.93,z,across?.129:.185,.29+random()*.092,across?.185:.129,color())
  }
+ // Patsy Ramsey described a small desk by the kitchen door with papers, jars of
+ // pens and a fixed phone. Its exact place and the style of the phone are estimates.
+ box(-.187,.705,-11.594,.487,.036,.532,'f4ead4')
+ box(.038,.003,-11.604,.034,.702,.488,'e3d6bf')
+ box(-.205,.603,-11.35,.436,.099,.028,trim);box(-.205,.641,-11.332,.072,.016,.018,dark)
+ obstacle(-.2,-11.525,.562,.709)
+ paper(-.271,.743,-11.512,.216,.279,.21);paper(-.164,.745,-11.566,.216,.279,-.37,white)
+ paper(-.262,.747,-11.604,.14,.216,-.08,'e9dcc0')
+ box(-.039,.741,-11.507,.128,.021,.19,'f0dc8a')
+ for(const [x,z,c,pens] of [[-.366,-11.748,'7f97a3',['27232b','2f4d86','9c2f2b','d9b24a']],[-.276,-11.768,'b5664a',['2f4d86','27232b','406755']]]){
+  cyl(x,.741,z,.034,.098,c,10)
+  pens.forEach((m,i)=>{const a=i*2.3+x*20;beam([x-.014*cos(a),.76,z-.014*sin(a)],[x+.043*cos(a),.894+i*.011,z+.043*sin(a)],.0045,m,5)})
+ }
+ // The handset hangs on the left, over its coiled cord, beside the keypad.
+ const px=-.118,py=1.325,pz=-11.86
+ box(px,py,pz+.02,.136,.226,.04,'302e34')
+ box(px+.026,py+.036,pz+.043,.062,.094,.006,'d8d0c1')
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(px+.008+j*.018,py+.046+i*.02,pz+.048,.012,.012,.006,'4b4850')
+ box(px+.026,py+.158,pz+.043,.062,.034,.006,'e9e2d2')
+ box(px-.039,py+.03,pz+.067,.031,.17,.022,'242228')
+ for(const h of [.012,.172])box(px-.039,py+h,pz+.056,.045,.046,.044,'242228')
+ // The cord hangs straight down, turns and comes back up to the base.
+ const coil=i=>{
+  const s=i*.0055,drop=.26,r=.033,turn=PI*r,q=Math.max(0,Math.min(PI,(s-drop)/r)),k=i*1.26
+  const out=r+.0085*cos(k),rise=s<drop?-s:s<drop+turn?-drop:s-2*drop-turn
+  return [px-.006-out*cos(q),py+.014+rise-out*sin(q),pz+.03+.0085*sin(k)]
+ }
+ for(let i=0;i<112;i++)beam(coil(i),coil(i+1),.0028,'242228',3,.0028,false)
+ // Sticky notes and a message beside it.
+ for(const [x,y,w,h,c] of [[.03,1.489,.074,.074,'f2df7e'],[.022,1.388,.074,.074,'f4b9a8'],[-.262,1.38,.1,.139,card]])box(x,y,pz+.002,w,h,.004,c)
  bags(2.824,.011,-13.876,.327,pine);bags(3.212,.011,-13.769,.323,wine);bags(2.462,.011,-13.912,.223,white)
  post(-1.873,.822,-17.432,8);volumes(-.84,.824,-17.373,3);post(-1.216,.819,-16.948,4)
  // Three four-light sashes. A dark irregular opening in one pane with exposed

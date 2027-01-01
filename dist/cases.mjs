@@ -17,7 +17,7 @@
 //  fromRight  true where the front walk curves in from the right, not the left
 const house=(title,city,month,floors,stops,sources)=>({title,city,month,count:{floors,stops,sources}})
 export const cases={
- ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,6,13),
+ ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,7,15),
  fox:house('Fox Hollow Farm','Westfield, Indiana','June 1996',2,4,6),
  borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,4,6),
  moore:house('The Moore House','Villisca, Iowa','June 1912',2,4,4),

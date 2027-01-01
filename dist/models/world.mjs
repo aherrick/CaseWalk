@@ -601,8 +601,9 @@ export function model(build){
  }
  // Keep the kitchen worktop clear of both doorways. The stools tuck
  // under the short return, leaving a continuous east-west walking lane.
- cupboard(-.724,-11.525,1.542,.621);cupboard(-.724,-11.525,1.542,.621,0,true)
- box(-.672,.938,-11.778,1.384,1.456,.06,plaster)
+ // The cabinets stop short of the hall door, where the phone desk stands.
+ cupboard(-.981,-11.525,1.028,.621);cupboard(-.981,-11.525,1.028,.621,0,true)
+ box(-.916,.938,-11.778,.896,1.456,.06,plaster)
  cupboard(-1.621,-11.037,.59,1.535,1);sash(-1.927,1.151,-10.625,1.082,1.105,5,4,1,true)
  cupboard(-.743,-10.702,1.355,.68)
  for(let j=0;j<2;j++){
@@ -625,7 +626,7 @@ export function model(build){
    beam([x,2.021,z],[x,2.021,z+.082],.123,'e88b4a',12,.148)
    beam([x,2.023,z+.084],[x,2.023,z+.092],.117,'ae5a30',12)
  }
- garland([-1.783,2.427,-11.263],[.098,2.427,-11.263],.083)
+ garland([-1.783,2.427,-11.263],[-.451,2.427,-11.263],.083)
  cyl(-1.325,.942,-10.526,.152,.635,pine,8,.014)
  for(let j=0;j<4;j++)banner(-1.325,1.236,-10.526,.491,.719,2,j*PI/4,'fff0b1',1.5)
  for(let j=0;j<18;j++){let r=.226-j*.011;glow(-1.325+r*sin(j*1.952),1+j*.03,-10.526+r*cos(j*1.952),.108,'ffc04d',1.17)}

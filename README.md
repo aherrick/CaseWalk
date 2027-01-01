@@ -9,7 +9,7 @@
 | The Ramsey House | Fox Hollow Farm | The Borden House |
 | :--- | :--- | :--- |
 | ![Illustrated front of the Ramsey House in winter](dist/gallery/ramsey-760.webp) | ![Illustrated exterior of Fox Hollow Farm](dist/gallery/fox-760.webp) | ![Illustrated front of the Borden House](dist/gallery/borden-760.webp) |
-| Boulder, Colorado · 1996<br>3 levels · 6 stops | Westfield, Indiana · 1996<br>2 levels · 4 stops | Fall River, Massachusetts · 1892<br>2 levels · 4 stops |
+| Boulder, Colorado · 1996<br>3 levels · 7 stops | Westfield, Indiana · 1996<br>2 levels · 4 stops | Fall River, Massachusetts · 1892<br>2 levels · 4 stops |
 | **The Moore House** | **The Petersen House** | **The Jesse James Home** |
 | ![Illustrated porch of the Moore House](dist/gallery/moore-760.webp) | ![Illustrated brick façade of the Petersen House](dist/gallery/petersen-760.webp) | ![Illustrated exterior of the Jesse James Home](dist/gallery/james-760.webp) |
 | Villisca, Iowa · 1912<br>2 levels · 4 stops | Washington, D.C. · 1865<br>Main floor · 4 stops | St. Joseph, Missouri · 1882<br>Main floor · 3 stops |
@@ -38,7 +38,7 @@ The joystick defaults on for touchscreens. Change **Information → Show joystic
 
 ## Reading the reconstructions
 
-The 40 guided stops draw on floor plans, witness accounts, photographs and historical records. In each house they run in time order. Every stop has a date and time as exact as its sources allow, and a label for how it is known: **Found here**, **Testified**, **Reported** or **On record**. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
+The 41 guided stops draw on floor plans, witness accounts, photographs and historical records. In each house they run in time order. Every stop has a date and time as exact as its sources allow, and a label for how it is known: **Found here**, **Testified**, **Reported** or **On record**. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
 
 The covers are AI illustrations. Room dimensions, connections, furnishings and marker positions are approximate. A guided route demonstrates how the modeled rooms connect. It cannot establish anyone's actual movements. Some properties are private residences. Please respect the people who live there.
 
