@@ -1,56 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t">
-<title id="t">Domicile Cloud</title>
-<defs>
-<linearGradient id="rimOuter" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="656"><stop offset="0" stop-color="#00BBFA"/><stop offset=".3" stop-color="#009FFA"/><stop offset=".55" stop-color="#016DE3"/><stop offset=".8" stop-color="#0158D6"/><stop offset="1" stop-color="#0163DC"/></linearGradient>
-<linearGradient id="rimInner" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="640"><stop offset="0" stop-color="#D2F8FE"/><stop offset=".22" stop-color="#8BEBFD"/><stop offset=".5" stop-color="#3EC6FC"/><stop offset=".72" stop-color="#26BDFC"/><stop offset="1" stop-color="#05B4FC"/></linearGradient>
-<radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="640" cy="120" r="560"><stop offset="0" stop-color="#0A7EE0"/><stop offset=".2" stop-color="#006CCD"/><stop offset=".3" stop-color="#0058B0"/><stop offset=".4" stop-color="#00489E"/><stop offset=".5" stop-color="#013A84"/><stop offset=".6" stop-color="#012F72"/><stop offset=".75" stop-color="#012660"/><stop offset="1" stop-color="#022158"/></radialGradient>
-<radialGradient id="skyRim" gradientUnits="userSpaceOnUse" cx="905" cy="395" r="250"><stop offset="0" stop-color="#0D7CEB" stop-opacity=".75"/><stop offset=".45" stop-color="#0D7CEB" stop-opacity=".34"/><stop offset="1" stop-color="#0D7CEB" stop-opacity="0"/></radialGradient>
-<mask id="keyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g transform="translate(512 -10) scale(1.005 1) translate(-512 0)"><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="#fff"/><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="none" stroke="#000" stroke-width="87"/></g></mask>
-<mask id="skyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g transform="translate(512 -10) scale(1.005 1) translate(-512 0)"><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="#fff"/><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="none" stroke="#000" stroke-width="91"/></g></mask>
-<linearGradient id="trace" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="920"><stop offset="0" stop-color="#0182EA"/><stop offset="1" stop-color="#0172E3"/></linearGradient>
-<clipPath id="cloudClip"><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z"/></clipPath>
-<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="512" cy="410" r="60.9"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFAD45"/></radialGradient>
-<clipPath id="winClip"><path d="M470 458V416A42 42 0 0 1 554 416V458Z"/></clipPath>
-</defs>
-<g fill="none" stroke="url(#trace)">
-<path d="M271 640V718" stroke-width="24"/>
-<circle cx="271" cy="744" r="26" stroke-width="20"/>
-<path d="M343.5 640V784.5" stroke-width="24"/>
-<circle cx="343.5" cy="812" r="27.5" stroke-width="21"/>
-<path d="M418.5 640V735.5" stroke-width="24"/>
-<circle cx="418.5" cy="760" r="24.5" stroke-width="19"/>
-<path d="M512 640V835" stroke-width="30"/>
-<circle cx="512" cy="867" r="32" stroke-width="24"/>
-<path d="M605.5 640V735.5" stroke-width="24"/>
-<circle cx="605.5" cy="760" r="24.5" stroke-width="19"/>
-<path d="M680.5 640V784.5" stroke-width="24"/>
-<circle cx="680.5" cy="812" r="27.5" stroke-width="21"/>
-<path d="M753 640V718" stroke-width="24"/>
-<circle cx="753" cy="744" r="26" stroke-width="20"/>
-</g>
-<g clip-path="url(#cloudClip)">
-<path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="#FFFFFF"/>
-<path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="#03184F" mask="url(#keyMask)"/>
-<g mask="url(#skyMask)"><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="url(#sky)"/><path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="url(#skyRim)"/></g>
-<path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="none" stroke="url(#rimInner)" stroke-width="87"/>
-<path d="M147.97 656 A110 110 0 0 1 52.7 601 A162 162 0 0 1 126.02 372.49 A192 192 0 0 1 284.47 251.1 A254 254 0 0 1 752.45 282.15 A136 136 0 0 1 870.31 362.84 A162 162 0 0 1 971.3 601 A110 110 0 0 1 876.03 656 Z" fill="none" stroke="url(#rimOuter)" stroke-width="48"/>
-</g>
-<path d="M512 185C512 199.1 527.9 215 542 215C527.9 215 512 230.9 512 245C512 230.9 496.1 215 482 215C496.1 215 512 199.1 512 185ZM643 252.5C643 260.73 652.27 270 660.5 270C652.27 270 643 279.27 643 287.5C643 279.27 633.73 270 625.5 270C633.73 270 643 260.73 643 252.5ZM379 265C379 275.34 390.66 287 401 287C390.66 287 379 298.66 379 309C379 298.66 367.34 287 357 287C367.34 287 379 275.34 379 265ZM284 343C284 352.87 295.13 364 305 364C295.13 364 284 375.13 284 385C284 375.13 272.87 364 263 364C272.87 364 284 352.87 284 343ZM737 359C737 368.4 747.6 379 757 379C747.6 379 737 389.6 737 399C737 389.6 726.4 379 717 379C726.4 379 737 368.4 737 359ZM249 428C249 447.27 270.73 469 290 469C270.73 469 249 490.73 249 510C249 490.73 227.27 469 208 469C227.27 469 249 447.27 249 428ZM805 432.5C805 449.65 824.35 469 841.5 469C824.35 469 805 488.35 805 505.5C805 488.35 785.65 469 768.5 469C785.65 469 805 449.65 805 432.5ZM702 503C702 514.28 714.72 527 726 527C714.72 527 702 539.72 702 551C702 539.72 689.28 527 678 527C689.28 527 702 514.28 702 503ZM159 518C159 525.52 167.48 534 175 534C167.48 534 159 542.48 159 550C159 542.48 150.52 534 143 534C150.52 534 159 525.52 159 518ZM335 519.5C335 527.73 344.27 537 352.5 537C344.27 537 335 546.27 335 554.5C335 546.27 325.73 537 317.5 537C325.73 537 335 527.73 335 519.5ZM866 530.5C866 537.32 873.68 545 880.5 545C873.68 545 866 552.68 866 559.5C866 552.68 858.32 545 851.5 545C858.32 545 866 537.32 866 530.5Z" fill="#FFFFFF"/>
-<g fill="#FCFDFD">
-<path d="M572 299H612V377.97L572 343.98Z"/>
-<path d="M359 423L512 293L665 423" fill="none" stroke="#FCFDFD" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M399 584V440L512 342L625 440V584H562V474H462V584Z"/>
-<circle cx="536" cy="521" r="10.5"/>
-</g>
-<path d="M470 458V416A42 42 0 0 1 554 416V458Z" fill="url(#glow)"/>
-<g clip-path="url(#winClip)">
-<path d="M470 458V416A42 42 0 0 1 554 416V458Z" fill="none" stroke="#E98A2C" stroke-width="7" opacity=".55"/>
-<g fill="#0A1F4E">
-<path d="M508 419.6C515.68 419.6 521.12 423.76 523.68 430.16C526.56 437.52 528.61 447.76 527.52 453.52C526.88 457.04 524.32 458 521.12 458L508 458L494.88 458C491.68 458 489.12 457.04 488.48 453.52C487.39 447.76 489.44 437.52 492.32 430.16C494.88 423.76 500.32 419.6 508 419.6Z"/>
-<path d="M518.88 455.76C535.52 458.32 545.44 450.64 539.36 438.8" fill="none" stroke="#0A1F4E" stroke-width="5.63" stroke-linecap="round"/>
-<g transform="rotate(-9 508 423.44)"><path d="M508 403.92C510.88 403.92 513.44 404.24 514.72 404.88L522.85 393.68C524.51 397.84 526.05 402.96 527.07 407.76C529.63 412.88 529.12 419.6 524.64 422.93C520.8 425.68 513.76 426.32 508 426.32C502.24 426.32 495.2 425.68 491.36 422.93C486.88 419.6 486.37 412.88 488.93 407.76C489.95 402.96 491.49 397.84 493.15 393.68L501.28 404.88C502.56 404.24 505.12 403.92 508 403.92Z"/>
-<path d="M492.64 419.6L476 417.68M492.64 421.2L476 422.48M523.36 419.6L540 417.68M523.36 421.2L540 422.48" fill="none" stroke="#0A1F4E" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M496.35 414.74C498.66 411.98 501.73 411.98 504.03 413.97C501.73 416.72 498.66 416.72 496.35 414.74ZM511.97 413.97C514.27 411.98 517.34 411.98 519.65 414.74C517.34 416.72 514.27 416.72 511.97 413.97Z" fill="#FFF6D6"/></g>
-</g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32">
+<title>Domicile Cloud Solutions</title>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08baff"/><stop offset="1" stop-color="#0758e9"/></linearGradient>
+<path fill="url(#sky)" d="M3.5 14a3.5 3.5 0 0 1-.46-6.97 5 5 0 0 1 9.92 0A3.5 3.5 0 0 1 12.5 14Z"/>
+<path fill="white" d="M3.65 8.5 8 4.5l4.35 4H11V12H9V9H7v3H5V8.5Z"/>
 </svg>
