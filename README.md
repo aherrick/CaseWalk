@@ -6,16 +6,16 @@
 
 <p align="center"><a href="https://red-sea-00c750910.3.azurestaticapps.net/"><strong>Explore CaseWalk</strong></a></p>
 
-| The Ramsey House | Fox Hollow Farm | The Borden House |
+| The Petersen House | The Jesse James Home | The Borden House |
 | :--- | :--- | :--- |
-| ![Illustrated front of the Ramsey House in winter](dist/gallery/ramsey-760.webp) | ![Illustrated exterior of Fox Hollow Farm](dist/gallery/fox-760.webp) | ![Illustrated front of the Borden House](dist/gallery/borden-760.webp) |
-| Boulder, Colorado · 1996<br>3 levels · 7 stops | Westfield, Indiana · 1996<br>2 levels · 4 stops | Fall River, Massachusetts · 1892<br>2 levels · 4 stops |
-| **The Moore House** | **The Petersen House** | **The Jesse James Home** |
-| ![Illustrated porch of the Moore House](dist/gallery/moore-760.webp) | ![Illustrated brick façade of the Petersen House](dist/gallery/petersen-760.webp) | ![Illustrated exterior of the Jesse James Home](dist/gallery/james-760.webp) |
-| Villisca, Iowa · 1912<br>2 levels · 4 stops | Washington, D.C. · 1865<br>Main floor · 4 stops | St. Joseph, Missouri · 1882<br>Main floor · 3 stops |
-| **The Lindbergh House** | **The Sheppard House** | **The Paine House** |
-| ![Illustrated front of the Lindbergh House at dusk](dist/gallery/lindbergh-760.webp) | ![Illustrated front of the Sheppard House on a summer evening](dist/gallery/sheppard-760.webp) | ![Illustrated front of the Paine House at sunset](dist/gallery/paine-760.webp) |
-| Hopewell, New Jersey · 1932<br>2 levels · 5 stops | Bay Village, Ohio · 1954<br>2 levels · 5 stops | Irving, Texas · 1963<br>Main floor · 5 stops |
+| ![Illustrated brick façade of the Petersen House](dist/gallery/petersen-760.webp) | ![Illustrated exterior of the Jesse James Home](dist/gallery/james-760.webp) | ![Illustrated front of the Borden House](dist/gallery/borden-760.webp) |
+| Washington, D.C. · 1865<br>Main floor · 4 stops | St. Joseph, Missouri · 1882<br>Main floor · 4 stops | Fall River, Massachusetts · 1892<br>2 levels · 5 stops |
+| **The Moore House** | **The Lindbergh House** | **The Sheppard House** |
+| ![Illustrated porch of the Moore House](dist/gallery/moore-760.webp) | ![Illustrated front of the Lindbergh House at dusk](dist/gallery/lindbergh-760.webp) | ![Illustrated front of the Sheppard House on a summer evening](dist/gallery/sheppard-760.webp) |
+| Villisca, Iowa · 1912<br>2 levels · 5 stops | Hopewell, New Jersey · 1932<br>2 levels · 6 stops | Bay Village, Ohio · 1954<br>2 levels · 6 stops |
+| **The Paine House** | **Fox Hollow Farm** | **The Ramsey House** |
+| ![Illustrated front of the Paine House at sunset](dist/gallery/paine-760.webp) | ![Illustrated exterior of Fox Hollow Farm](dist/gallery/fox-760.webp) | ![Illustrated front of the Ramsey House in winter](dist/gallery/ramsey-760.webp) |
+| Irving, Texas · 1963<br>Main floor · 6 stops | Westfield, Indiana · 1996<br>2 levels · 4 stops | Boulder, Colorado · 1996<br>3 levels · 7 stops |
 
 ## Take a first walk
 
@@ -38,7 +38,7 @@ The joystick defaults on for touchscreens. Change **Information → Show joystic
 
 ## Reading the reconstructions
 
-The 41 guided stops draw on floor plans, witness accounts, photographs and historical records. In each house they run in time order. Every stop has a date and time as exact as its sources allow, and a label for how it is known: **Found here**, **Testified**, **Reported** or **On record**. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
+The 47 guided stops draw on floor plans, witness accounts, photographs and historical records. In each house they run in time order. Every stop has a date and time as exact as its sources allow, and a label for how it is known: **Found here**, **Testified**, **Reported** or **On record**. **Source** opens the reference for a note. Each property's information panel explains how much of the building is included and where the reconstruction relies on estimates.
 
 The covers are AI illustrations. Room dimensions, connections, furnishings and marker positions are approximate. A guided route demonstrates how the modeled rooms connect. It cannot establish anyone's actual movements. Some properties are private residences. Please respect the people who live there.
 
@@ -50,7 +50,7 @@ From the directory containing this README, use Node.js 24. No install step is ne
 npm start
 ```
 
-Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Each tour has its own address, such as `/ramsey/`, so a shared link shows that house. The IDs are `ramsey`, `fox`, `borden`, `moore`, `petersen`, `james`, `lindbergh`, `sheppard` and `paine`. The portable build uses them with `#house=`.
+Open [the local gallery](http://127.0.0.1:8080/). No build or API key is required. The web version loads each property's 3D assets on demand. Each tour has its own address, such as `/ramsey/`, so a shared link shows that house. The IDs are `petersen`, `james`, `borden`, `moore`, `lindbergh`, `sheppard`, `paine`, `fox` and `ramsey`. The portable build uses them with `#house=`.
 
 ## Development
 
@@ -61,14 +61,14 @@ The viewer uses JavaScript modules, WebGL, baked lighting and packed meshes. It 
 | Landing page and covers | `dist/gallery/`, `dist/start.mjs`, `artwork/` |
 | Floor plans on the landing page | `build/plans.mjs`, `dist/gallery/preview.mjs` |
 | Shared link previews | `dist/index.html`, `build/pages.mjs`, `build/share.mjs` |
-| The list of houses, and each one's rooms, stops, notes and references | `dist/cases.mjs`, `dist/houses/` |
+| The list of houses and their eras, and each one's rooms, stops, notes and references | `dist/cases.mjs`, `dist/houses/` |
 | Guided stops and floor plan | `dist/guide.mjs`, `dist/app.mjs` |
 | Movement, doors and stairs | `dist/nav.mjs`, `dist/stick.mjs`, `dist/app.mjs` |
 | Rooms, geometry and collision bounds | `dist/models/`, `dist/layout.mjs` |
 | Mesh loading and rendering | `dist/mesh.mjs`, `dist/render.mjs`, `dist/models/assemble.mjs` |
 | Branding | `icons/`, `artwork/`, `build/branding.cjs` |
 
-Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 89 openings in both directions, 1,236 ordered routes across 94 viewpoints, 1,044 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
+Use Node.js 24 to run `npm test`. The included assets are ready for use. The checks exercise 89 openings in both directions, 1,281 ordered routes across 97 viewpoints, 1,080 additional starting positions, sight lines from every room, joystick and look input, note placement and the packaged assets. They complement hands-on testing on real phones.
 
 After editing the source, run `npm run offline` followed by `npm test`. The first command copies `dist/index.html` to a page for each tour and rebuilds **CaseWalk.html**. Commit both with the source.
 

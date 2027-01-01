@@ -224,7 +224,7 @@ export function sheppard(api,{height:H,stair}){
  for(const [x,blind] of [[-8.15,1],[-7.05,1],[-5.95,.86]])sash(x,-7.6,0,.92,.72,1.2,{cols:2,rows:2,blind,light:.4});sash(W,-5.3,1,.8,.8,1.2,{cols:2,rows:2,blind:1,light:.3})
  for(const x of [-8.28,-6.78]){
   bed(x,-4.61,2,.98,'e4dcc6',{m:walnut,foot:.66});for(const s of [-1,1])for(const z of [-4.66,-6.67]){cyl(x+s*.47,H,z,.036,1.5,walnut,8);cyl(x+s*.47,H+1.5,z,.045,.08,walnut,8,.012)}}
- table(-7.53,-4.86,0,.42,.42,.6);light(-7.6,-4.84,.6,{m:'8fa3a6',r:.13,tall:.24,power:1,range:3.6});telephone(-7.44,-4.98,.6)
+ table(-7.53,-4.86,0,.42,.42,.6);light(-7.42,-4.76,.6,{m:'8fa3a6',r:.13,tall:.24,power:1,range:3.6});telephone(-7.61,-4.94,.6,2)
  drawers(-9.57,-6.55,1,1.2,.92,{rows:4,cols:2,m:maple});{const p=place(-9.57,-6.55,1);p.box(0,1.02,.05,.8,.72,.035,maple);p.sheet(0,1.06,.07,.72,.64,lit('aebcc0',.8))}
  {const p=place(-9.57,-5.27,1);p.box(0,0,.3,1.16,.42,.58,maple);p.box(0,.42,.3,1.2,.09,.62,tex(8,'8fa3a6',.6));p.block(0,.3,1.2,.62)}
  shut(-4.39,-5.35,3,.72,1.96);rug(-7.5,-7.05,3,.8,tex(8,'b7c4c2',.8),'8fa09f')

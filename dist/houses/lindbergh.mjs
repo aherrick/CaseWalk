@@ -24,11 +24,11 @@ export default {
   ['dining','Dining room',4.35,-7.3,0,1.75,-.14,6.4,-6.6],
   ['living','Living room',-.9,-7.9,0,2.18,-.12,-.2,-6.6],
   ['library','Library',-5.2,-6.3,0,-.975,-.14,-6.66,-6.5],
-  ['upstairs','Upstairs hall',1.2,-3.35,1,-1.45,-.1,.2,-3.4,'Hall'],
+  ['upstairs','Upstairs hall',-5.68,-1.47,1,1.57,-.72,-3.6,-3,'Hall'],
   ['passage','Nursery passage',-6.65,-1.2,1,0,-.1,-6.65,.2,'Passage'],
   ['bathroom','Baby’s bathroom',-7.5,-3.45,1,-2.25,-.3,-8.1,-2.6,'Baby’s bath'],
-  ['nursery','Nursery',-6.6,-4.75,1,.5,-.2,-6.7,-5.6],
-  ['window','Southeast window',-7.1,-7.8,1,-1.65,-.26,-7.7,-7.95,'Window'],
+  ['nursery','Nursery',-6.6,-4.75,1,.5,-.2,-6.7,-5.4],
+  ['window','Southeast window',-7.1,-7.8,1,-1.65,-.26,-7.7,-7.7,'Window'],
   ['bath','Connecting bath',-2.35,-8.3,1,-2.75,-.25,-3,-7.3,'Bath'],
   ['bedroom','The Lindberghs’ bedroom',2.6,-4.9,1,-.75,-.16,.8,-6.4,'Parents’ bedroom']
  ],
@@ -40,14 +40,16 @@ export default {
   ['Trial testimony of Anne Morrow Lindbergh, 1935','https://famous-trials.com/hauptmann/1404-amlinderberghtestimony'],
   ['Trial testimony of Betty Gow, 1935','https://famous-trials.com/hauptmann/1407-gowtestimony'],
   ['Trial testimony of Trooper Frank Kelly, 1935','https://famous-trials.com/hauptmann/1410'],
-  ['National Register nomination and floor plans, pp. 18–19','https://npgallery.nps.gov/GetAsset/4a4ee5bb-29c0-405f-aa78-5d7ab45f6a3a#page=18']
+  ['National Register nomination and floor plans, pp. 18–19','https://npgallery.nps.gov/GetAsset/4a4ee5bb-29c0-405f-aa78-5d7ab45f6a3a#page=18'],
+  ['Thomas Doherty on the first hours, CrimeReads','https://crimereads.com/inside-the-early-days-of-the-crime-of-the-century/']
  ],
  stops:[
   ['sitting','Staff sitting room','Where the baby’s nurse was until 9','Betty Gow, the baby’s nurse, testified that she left him at about 8 and had supper in this wing. The dog was with her in the sitting room the whole time. At about 9 she went upstairs to look at a new dress.',[12.35,.85,-2.5],3,'March 1, 1932','8 to 9 p.m.','Testified'],
   ['living','Living room','A sound a little after 9','Charles and Anne Lindbergh sat on a sofa here after supper. At about 9:10 or 9:15 he heard what he likened to “the top slats of an orange box falling off a chair”. He thought it came from the kitchen, asked “What is that?” and gave it no more attention.',[1.75,.7,-4.7],1,'March 1, 1932','About 9:10 p.m.','Testified'],
   ['library','Library','Under the nursery window','From about 9:30, Lindbergh sat reading at a desk beside this window, directly below the southeast window of the nursery. The shutters were open. He testified that he saw nothing come down past it. At about 10, Betty Gow asked him if he had the baby.',[-8.45,1,-8.25],1,'March 1, 1932','9:30 to 10 p.m.','Testified'],
   ['nursery','Nursery','The empty crib','When Betty Gow asked Charles Lindbergh if he had the baby, he went straight up and looked at this crib. The covers, still pinned to the mattress as he recalled, had not collapsed, and the opening where the child had been was still there. He felt that the boy could not have gotten out on his own.',[-5.4,.9,-6.2],1,'March 1, 1932','About 10 p.m.','Testified'],
-  ['window','Southeast window','The envelope on the sill','Charles Lindbergh found an envelope on this sill, a grating over the radiator. He left it unopened until a state trooper could check it for fingerprints. The note inside demanded $50,000. He also saw yellow clay on the floor below and, on the ground outside, the marks of a ladder.',[-8.8,.8,-7.95],1,'March 1, 1932','Soon after 10 p.m.','Found here']
+  ['window','Southeast window','The envelope on the sill','Charles Lindbergh found an envelope on this sill, a grating over the radiator. He left it unopened until a state trooper could check it for fingerprints. The note inside demanded $50,000. He also saw yellow clay on the floor below and, on the ground outside, the marks of a ladder.',[-8.8,.8,-7.95],1,'March 1, 1932','Soon after 10 p.m.','Found here'],
+  ['upstairs','Top of the stairs','The first call to the police','Charles Lindbergh took a rifle from his closet, stood at the top of these stairs and called down to the butler to telephone the sheriff at Hopewell. He had expected the wires to be cut. When that call went through, he went down and called the State Police himself, at 10:25. The records used here don’t show where the telephone stood.',[-3.6,-1,-1.47],[1,6],'March 1, 1932','By 10:25 p.m.','Testified']
  ],
  notes:{
   front:[0,'Charles Lindbergh Jr. was taken from the upstairs nursery on March 1, 1932, and found dead that May. Bruno Richard Hauptmann was convicted of murder in 1935 and executed in 1936.'],
@@ -56,7 +58,6 @@ export default {
   kitchen:[3,'Betty Gow said the baby ran in here at about 5:45 that evening and circled the table several times before she took him upstairs for supper.'],
   service:[1,'Charles Lindbergh came home at about 8:25. He put his car in the garage at the west end of the house and came in this way, through the kitchen, to join his wife for supper.'],
   dining:[2,'The Lindberghs ate supper here after he came home. Anne Lindbergh said they finished at about 9, or a little after, and went to sit by the fire in the living room next door.'],
-  upstairs:[3,'Betty Gow spent about an hour in Mrs. Whately’s room upstairs. A few minutes before 10 she said, “I must go to the baby,” and walked along the upper passage to his bathroom.'],
   passage:[3,'Betty Gow left a door open so that light from the hall would reach the nursery. She closed the French window, plugged in a heater and waited about a minute for the room to warm. Then she bent over the crib and could not hear the baby breathe.'],
   bathroom:[3,'Betty Gow entered the nursery by way of this bathroom just before 10 o’clock. She had last left the baby’s room at about 8. Earlier, she and Anne Lindbergh had closed its shutters, but those at the southeast window had evidently warped and would not quite close.'],
   bath:[2,'This bathroom connects the nursery with the parents’ bedroom. After Betty Gow asked if she had the baby, Anne Lindbergh went through here, looked quickly at the crib and found it empty.'],

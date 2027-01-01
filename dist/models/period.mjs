@@ -117,6 +117,17 @@ export function period(id,api,parts){
   for(let i=-2;i<=2;i++)cyl(x+i*.065,.44,z+k*.189,.014,.468,walnut,6)
   box(x,.883,z+k*.189,.47,.144,.066,timber)
  }
+ // A shape laid flat at height t, with its corners in turn from the near left.
+ function laid(x,z,turn){
+  const C=cos(turn),S=sin(turn),at=([a,d],t)=>[x+a*C-d*S,t,z+a*S+d*C]
+  return {
+   at:(a,t,d)=>at([a,d],t),
+   slab(points,t,h,m){
+    const low=points.map(p=>at(p,t)),top=points.map(p=>at(p,t+h))
+    face(top,m);points.forEach((p,i)=>{const j=(i+1)%points.length;face([low[i],low[j],top[j],top[i]],m)})
+   }
+  }
+ }
  if(city){
   deck(-5.45,-10.36,1.69,0);deck(-2.87,-14.1,1.69,-10.36)
   crosswall(-5.45,1.69,0,[[-.581,.581]])
@@ -168,6 +179,54 @@ export function period(id,api,parts){
   couch(-2.654,-1.752,1.892,true)
   cupboard(2.1,-3.903,1.317,.606,3);oilLamp(2.255,1.139,-3.936)
   picture(3.076,-2.09,1.348,.957,-2)
+  // The 1882 account puts a bed in this room. Where it stood is an estimate.
+  bed(2.42,-1.65,1.2,'a9a08a')
+  {
+   const on=.737,wool=c=>tex(8,c,.34),both=(piece,points,...rest)=>{piece.slab(points,...rest);piece.slab([1,0,3,2].map(i=>[-points[i][0],points[i][1]]),...rest)}
+   // The coat lies on its back with its collar away from the near side, one sleeve across it.
+   const coat=laid(2.87,-1.03,PI/2+.05),dark=wool('3d414b'),light=wool('4e535f')
+   coat.slab([[-.29,.7],[.27,.72],[.21,.4],[-.21,.4]],on,.011,dark);coat.slab([[-.21,.4],[.21,.4],[.23,.16],[-.23,.16]],on,.014,dark);coat.slab([[-.23,.16],[.23,.16],[.17,0],[-.17,0]],on,.018,dark)
+   // A sleeve is a low arch that narrows from one end to the other.
+   const sleeve=(path,h)=>path.slice(1).forEach(([A,D,R],i)=>{
+    const [a,d,r]=path[i],u=A-a,v=D-d,l=Math.hypot(u,v),rim=(a,d,r)=>[0,1,2,3,4].map(j=>{const q=j*PI/4,o=r*cos(q)/l;return coat.at(a+o*v,on+h+r*.62*sin(q),d-o*u)})
+    const low=rim(a,d,r),high=rim(A,D,R)
+    for(let j=0;j<4;j++)face([low[j],low[j+1],high[j+1],high[j]],light)
+    for(const e of [low.reverse(),high]){face([e[0],e[1],e[3],e[4]],dark);face([e[1],e[2],e[2],e[3]],dark)}
+   })
+   sleeve([[-.17,.07,.062],[-.25,.3,.06],[-.285,.55,.05]],.002);sleeve([[.17,.07,.062],[.27,.29,.06]],.002);sleeve([[.26,.3,.06],[-.02,.43,.048]],.014)
+   both(coat,[[-.1,.16],[-.008,.32],[-.045,-.01],[-.125,.005]],on+.018,.006,light);coat.slab([[-.115,.03],[.115,.03],[.085,-.045],[-.085,-.045]],on,.034,light)
+   coat.slab([[-.004,.71],[.004,.71],[.004,.32],[-.004,.32]],on+.012,.002,'191b20');for(const d of [.36,.5,.6])cyl(...coat.at(.02,on+.011,d),.0085,.006,'191b20',8)
+   // The vest shows its lining at the neck.
+   const vest=laid(2.76,-1.67,.1),tweed=wool('8a7556')
+   vest.slab([[-.15,.2],[.15,.2],[.13,-.24],[-.13,-.24]],on,.007,wool('5c4f40'))
+   both(vest,[[-.17,.23],[-.004,.28],[-.004,.0],[-.18,.02]],on+.006,.008,tweed);both(vest,[[-.18,.02],[-.004,.0],[-.075,-.25],[-.135,-.24]],on+.006,.008,tweed)
+   for(let i=0;i<5;i++)cyl(...vest.at(-.018,on+.014,.03+i*.05),.0075,.004,'241f1a',7)
+   // The belt is laid down double, buckle toward the pillow, with a holster on each run.
+   const hide=tex(4,'7b4f33',.5),seam='3d2617',steel='a3a9ad',belt=laid(2.11,-1.63,PI/2+.06)
+   const path=[[-.33,.07],[-.1,.045],[.12,.05],[.25,.035],[.305,-.015],[.285,-.075],[.2,-.105],[0,-.1],[-.3,-.125]]
+   const side=(i,k)=>{const [a,d]=path[Math.max(0,i-1)],[A,D]=path[Math.min(path.length-1,i+1)],l=Math.hypot(A-a,D-d);return [path[i][0]-(D-d)/l*k,path[i][1]+(A-a)/l*k]}
+   for(let i=0;i<path.length-1;i++){
+    belt.slab([side(i,.026),side(i+1,.026),side(i+1,-.026),side(i,-.026)],on,.007,hide)
+    for(const k of [.021,-.018])belt.slab([side(i,k),side(i+1,k),side(i+1,k-.003),side(i,k-.003)],on+.007,.001,seam)
+   }
+   // Cartridges in their loops, across the belt.
+   for(const [i,n] of [[0,6],[1,5],[6,5],[7,8]])for(let j=0;j<n;j++){
+    const t=(j+.5)/n,mix=k=>{const p=side(i,k),q=side(i+1,k);return belt.at(p[0]+(q[0]-p[0])*t,on+.0125,p[1]+(q[1]-p[1])*t)}
+    beam(mix(-.022),mix(.018),.0052,'c79a4e',7);beam(mix(-.008),mix(.006),.0066,seam,6)
+   }
+   for(const [a,d,w,l] of [[-.355,.075,.05,.007],[-.355,.035,.05,.007],[-.377,.055,.007,.047],[-.334,.055,.007,.047]])belt.slab([[a-w/2,d+l/2],[a+w/2,d+l/2],[a+w/2,d-l/2],[a-w/2,d-l/2]],on+.004,.009,steel)
+   for(const [a,d,turn] of [[-.1,.06,-.28],[.1,-.105,PI+.3]]){
+    // A revolver in its holster. Down the barrel is +d, and the grip curves back toward +a.
+    const [x,,z]=belt.at(a,0,d),gun=laid(x,z,PI/2+.06+turn),h=on+.026
+    const put=([a,d],[A,D],r,m,R=r,n=8)=>beam(gun.at(a,h,d),gun.at(A,h,D),r,m,n,R)
+    gun.slab([[-.02,.25],[.014,.255],[.03,.06],[-.03,.055]],on+.004,.038,hide);gun.slab([[-.03,.055],[.03,.06],[.036,.012],[-.034,.004]],on+.004,.04,hide)
+    gun.slab([[-.0315,.045],[.033,.05],[.0335,.036],[-.0325,.031]],on+.043,.003,seam)
+    put([-.002,.03],[-.002,-.012],.0205,steel,.0205,10);gun.slab([[-.017,-.01],[.019,-.01],[.017,-.06],[-.013,-.058]],on+.014,.024,steel)
+    put([.004,-.05],[.018,-.086],.0135,'5d3a24',.0145);put([.018,-.086],[.042,-.118],.0145,'5d3a24',.0175);put([.042,-.118],[.05,-.128],.0175,'5d3a24',.013)
+    gun.slab([[-.019,-.048],[-.007,-.054],[-.024,-.08],[-.034,-.072]],on+.021,.01,steel)
+    const guard=j=>[.018+.024*sin(j*PI/6),-.006-.042*j/6];for(let i=0;i<6;i++)put(guard(i),guard(i+1),.0026,steel,.0026,5)
+   }
+  }
   runner(-1.13,-6.116,2.89,2.813);pendant(-.917,-6.215)
   table(-1.144,-6.196,1.235,1.935)
   for(let k of [-1,1]){

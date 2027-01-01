@@ -98,6 +98,20 @@ export function historic(id,api,{height:H,stair}){
   cyl(x+.25,y+1.192,z+.115,.12,.046,gold,8,.033)
   obstacle(x,z,1.11,.77)
  }
+ // An axe stands on its head against the wall behind it, which is at z.
+ function axe(x,z){
+  const foot=[x,.064,z-.3],top=[x,.886,z-.019],run=Math.hypot(top[1]-foot[1],top[2]-foot[2]),c=(top[1]-foot[1])/run,s=(top[2]-foot[2])/run
+  // Across the wall, up the handle, then out from both.
+  const at=(a,u,o)=>[x+a,foot[1]+u*c-o*s,foot[2]+u*s+o*c]
+  const helve='a9794c',bends=[[0,-.045,.0165],[.004,.16,.0155],[.01,.44,.0145],[.002,.7,.0155],[-.012,.83,.019],[-.02,.868,.0165]]
+  bends.slice(1).forEach(([a,u,R],i)=>{const [A,U,r]=bends[i];beam(at(A,U,0),at(a,u,0),r,helve,8,R,i===4)})
+  // The head runs from its blunt end to a flared edge. Each part is a distance out,
+  // half its height and half its thickness.
+  const parts=[[.052,.036,.0175],[-.026,.033,.0185],[-.118,.052,.0075],[-.15,.064,.001]]
+  const corner=([a,h,t],i)=>at(a,[-h,h,h,-h][i],[t,t,-t,-t][i])
+  parts.slice(1).forEach((q,j)=>{for(let i=0;i<4;i++){const k=(i+1)%4;face([corner(q,i),corner(parts[j],i),corner(parts[j],k),corner(q,k)],j===2?'b9bdbf':'62666a')}})
+  face([3,2,1,0].map(i=>corner(parts[0],i)),'62666a')
+ }
  function stairs(){
   const depth=(start-end)/14
   for(let i=0;i<14;i++){
@@ -328,6 +342,8 @@ export function historic(id,api,{height:H,stair}){
   table(-3.231,-5.767,.642,.665,.768);oilLamp(-3.23,.773,-5.76)
   runner(-3.806,-4.228,2.913,2.531)
   sash(-5.58,.684,-4.729,1.01,1.515,2);pendant(-3.947,-4.072)
+  // The axe was against this south wall. Where along the wall is an estimate.
+  axe(-4.43,-2.61)
   layer(1)
   deck(-5.68,-6.5,l,-2.55);deck(l,-6.5,r,end)
   deck(l,end,r,start,null)

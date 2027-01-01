@@ -348,11 +348,13 @@ function drawMap(f){
  $('roomList').onchange=e=>{if(e.target.value){guide.jumpRoom(e.target.value)}}
  let stroke=house.walls.filter(a=>a[4]===f).map(a=>'M'+a[0]+','+a[1]+' L'+a[2]+','+a[3]).join(' ')
  const labelled=new Set()
- for(const [name,rects] of parts){
+ // A spot named within a room is listed before it. Paint from the end to leave it on top.
+ const spot=([a,b,c,d])=>rooms.filter(r=>r[4]===f&&r[0]<=a&&r[1]<=b&&r[2]>=c&&r[3]>=d).length>1
+ for(const [name,rects] of [...parts].reverse()){
   const v=roomView(name),marked=guide.stopFor(v[0])?'marked':''
-  h+='<g role="button" class="room '+(current()===name?'where ':'')+marked+'" data-room="'+v[0]+'" aria-label="'+(name==='Foyer'?name:v[1])+'" tabindex="0">'+
+  h+='<g role="button" class="room '+(current()===name?'where ':'')+(rects.some(spot)?'spot ':'')+marked+'" data-room="'+v[0]+'" aria-label="'+(name==='Foyer'?name:v[1])+'" tabindex="0">'+
    rects.map(([a,b,c,d])=>'<rect x="'+a+'" y="'+b+'" width="'+(c-a)+'" height="'+(d-b)+'"/>').join('')+'</g>'
-  if(!labelled.has(v))labels+='<g class="room '+marked+'" data-label="'+v[0]+'">'+label(v)+'</g>'
+  if(v[4]===f&&!labelled.has(v))labels+='<g class="room '+marked+'" data-label="'+v[0]+'">'+label(v)+'</g>'
   labelled.add(v)
  }
  h+='<g pointer-events="none"><path stroke="#d4cbc0" d="'+stroke+'"/>'

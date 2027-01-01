@@ -17,7 +17,8 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   return {
    box(a,t,d,w,h,l,m){const [u,v]=at(a,d);box(u,y+t,v,odd?l:w,h,odd?w:l,m)},
    cyl(a,t,d,r,h,m,n=10,R=r){const [u,v]=at(a,d);cyl(u,y+t,v,r,h,m,n,R)},
-   rod([a,t,d],[b,T,D],r,m,n=4){const [u,v]=at(a,d),[U,V]=at(b,D);beam([u,y+t,v],[U,y+T,V],r,m,n,r,false)},
+   rod([a,t,d],[b,T,D],r,m,n=4,caps=false){const [u,v]=at(a,d),[U,V]=at(b,D);beam([u,y+t,v],[U,y+T,V],r,m,n,r,caps)},
+   quad(points,m){face(points.map(([a,t,d])=>{const [u,v]=at(a,d);return [u,y+t,v]}),m)},
    sheet(a,t,d,w,h,m){const [u,v]=at(a-w/2,d),[U,V]=at(a+w/2,d);panel(u,y+t,v,U,y+t+h,V,m)},
    slant(a,w,t,d,T,D,m,W=w){const [u,v]=at(a-w/2,d),[U,V]=at(a+w/2,d),[p,q]=at(a-W/2,D),[P,Q]=at(a+W/2,D);face([[u,y+t,v],[U,y+t,V],[P,y+T,Q],[p,y+T,q]],m)},
    flat(a,t,d,w,l,m){const [u,v]=at(a,d),W=(odd?l:w)/2,L=(odd?w:l)/2;floor(u-W,v-L,u+W,v+L,y+t,m)},
@@ -263,9 +264,31 @@ export function modern(api,{pane,trim='f0e9da',door='ece4d3',day,casing}){
   p.sheet(0,.09,.524,w-.12,.34,tex(8,'8c7653',.4));for(const s of [-1,1])p.cyl(s*w*.28,.44,.53,.018,.025,gold,7)
   p.lamp(0,.8,.9,.5,on,2.4);p.block(0,.27,w,.52)
  }
- function telephone(x,z,t){
-  const p=place(x,z)
-  p.box(0,t,0,.15,.05,.19,iron);p.box(0,t+.05,-.01,.09,.05,.1,iron);p.rod([-.1,t+.12,-.02],[.1,t+.12,-.02],.02,iron,6)
+ // A desk phone with a dial. The handset lies across the top, over its coiled cord.
+ function telephone(x,z,t,k=0){
+  const p=place(x,z,k),shell='2f2e31'
+  const ring=(h,w,back,front)=>[[-w,t+h,back],[w,t+h,back],[w,t+h,front],[-w,t+h,front]]
+  const low=ring(.002,.102,-.112,.114),lip=ring(.026,.1,-.11,.112),crown=ring(.108,.064,-.084,-.008)
+  for(const [a,b] of [[low,lip],[lip,crown]])for(const [i,j] of [[3,2],[2,1],[1,0],[0,3]])p.quad([a[i],a[j],b[j],b[i]],shell)
+  p.quad([3,2,1,0].map(i=>crown[i]),shell)
+  // On the slope: across it, up it, then out from it.
+  const on=(a,v,o)=>[a,t+.026+v*.564+o*.826,.112-v*.826+o*.564]
+  const disc=(r,o,O,m,n)=>p.rod(on(0,.073,o),on(0,.073,O),r,m,n,true)
+  disc(.054,0,.003,'ddd6c5',18);disc(.0455,.003,.008,'1a191b',18);disc(.0155,.008,.0095,'efe9da',10)
+  for(let i=0;i<10;i++){
+   const a=.5+i*.56,u=.0315*sin(a),v=.073+.0315*cos(a),h=.0058
+   p.quad([[u-h,v-h],[u+h,v-h],[u+h,v+h],[u-h,v+h]].map(([a,b])=>on(a,b,.0086)),'ddd6c5')
+  }
+  for(const s of [-1,1]){
+   p.box(s*.042,t+.108,-.046,.02,.032,.062,shell);p.cyl(s*.096,t+.1,-.046,.027,.034,shell,10,.022)
+   p.rod([s*.1,t+.136,-.046],[s*.058,t+.151,-.046],.0135,shell,8,true)
+  }
+  p.rod([-.06,t+.151,-.046],[.06,t+.151,-.046],.0125,shell,8)
+  const coil=i=>{
+   const q=i/108,r=1-q,a=i*1.26,bend=(...c)=>c[0]*r**3+3*c[1]*r*r*q+3*c[2]*r*q*q+c[3]*q**3
+   return [bend(-.098,-.18,-.24,-.1)+.0062*cos(a),t+Math.max(.009,bend(.1,.05,-.03,.018))+.0062*sin(a),bend(-.046,-.1,.07,.05)]
+  }
+  for(let i=0;i<108;i++)p.rod(coil(i),coil(i+1),.0021,shell,3)
  }
  // The straight stairs, on the line the walker climbs, with a handrail at each place given.
  function flight({l,r,start,end,sideways},rise,{steps=14,tread=maple,carpet,rails=[]}={}){

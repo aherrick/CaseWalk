@@ -18,8 +18,13 @@ function inOrder(id,stops){
 }
 if(!process.argv[2]){
  globalThis.location=new URL('../dist/',import.meta.url)
- const {cases,propertyIds,key}=await import('../dist/cases.mjs')
+ const {cases,propertyIds,eras,key}=await import('../dist/cases.mjs')
  assert.equal(key,undefined,'the root should open the gallery')
+ // The houses run from the oldest case to the newest, and each era heading has some.
+ const dates=propertyIds.map(id=>Date.parse('1 '+cases[id].month))
+ assert.deepEqual(dates,dates.toSorted((a,b)=>a-b),'houses should run in date order')
+ assert.deepEqual(eras.flatMap(era=>era.ids),propertyIds)
+ for(const {name,ids} of eras)assert.ok(ids.length,name+' has no houses')
  for(const [path,opens] of [['ramsey/','ramsey'],['fox','fox'],['james?from=chat','james'],['nowhere/',undefined]]){
    globalThis.location=new URL('../dist/'+path,import.meta.url)
    assert.equal((await import('../dist/cases.mjs?'+path)).key,opens,path)
@@ -63,6 +68,7 @@ globalThis.location=new URL('../dist/'+id+'/',import.meta.url)
 const {navigation,views,viewpoint,subject,ground,route,waypoints,staircase,upperFlight}=await import('../dist/nav.mjs')
 const {project,clearOf}=await import('../dist/render.mjs')
 const {key,site}=await import('../dist/cases.mjs')
+const {roomView}=await import('../dist/notes.mjs')
 assert.equal(key,id,'direct link should open '+id)
 const {data,...info}=prepare(await builder(id))
 const prefix=id==='ramsey'?'':id+'-',file=id==='ramsey'?'house.bin':id+'.bin'
@@ -102,13 +108,18 @@ for(let [a] of views){
   verify(p,q,b==='front'?[q]:waypoints(p,q),a+' to '+b)
  }
 }
+// On the plan, a label should sit in the room that it opens, or outside them all.
+for(const [id,name,,,f,,,x,z] of site.views){
+ const room=site.rooms.find(r=>r[4]===f&&x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])
+ assert.ok(!room||roomView(room[5])[0]===id,name+' is labelled in '+room?.[5])
+}
 for(let stop of site.stops){
  const [name,,,,,references]=stop
  for(const n of [references].flat())assert.ok(site.sources[n],name)
  let v=viewpoint(name)
  // The tallest note covers this much of a phone, upright or held sideways.
  const eye=[v.x,ground(v.x,v.z,v.f)+1.584,v.z],point=subject(stop)
- for(const [w,h,card] of [[390,664,{width:356,right:369,bottom:376}],[375,553,{width:349,right:362,bottom:301}],[844,340,{width:388,right:402,bottom:222}]]){
+ for(const [w,h,card] of [[390,664,{width:356,right:369,bottom:395}],[375,553,{width:349,right:362,bottom:301}],[844,340,{width:388,right:402,bottom:222}]]){
   const [x,y,d]=project(point,eye,clearOf(card,point,eye,v,w,h),w,h)
   assert.ok(d<.24||x>card.right+9||y>card.bottom+9,name+' is hidden behind its note at '+w+'x'+h)
  }

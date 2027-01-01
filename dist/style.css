@@ -151,6 +151,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 #mapStop{display:flex;gap:8px;justify-content:center;align-items:center;color:#ffda9c;font-size:.925rem;width:100%;padding:7px 0 11px}
 #mapStop svg{width:17px}
 #drawing .marked rect{fill:#44413a;stroke:#d7b273;stroke-width:.072}
+#drawing .spot rect{stroke:none}
 #drawing .room.where rect{fill:#71532f}
 #drawing .room.marked text{fill:#ffebc8}
 #drawing .room:focus-visible{outline:1px solid #f5d197}

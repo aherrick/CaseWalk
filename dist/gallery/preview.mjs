@@ -8,7 +8,7 @@ const link=preview.querySelector('a'),plan=preview.querySelector('.plan'),toggle
 const title=preview.querySelector('.house'),place=preview.querySelector('.place')
 const still=matchMedia('(prefers-reduced-motion:reduce)')
 const drawing=900,resting=1900,fading=450
-let turn=0,time=0,last=0,frame=0,visible=true,paused=false,rooms,walk,total,trail,marker
+let turn=propertyIds.indexOf('ramsey'),time=0,last=0,frame=0,visible=true,paused=false,rooms,walk,total,trail,marker
 
 function open(id){
   const {title:name,city}=cases[id],{walls,furniture,steps}=plans[id]

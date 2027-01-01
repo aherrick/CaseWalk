@@ -1,5 +1,5 @@
-// Every house, in the order the gallery and the in-tour picker show them. A tour
-// also loads its own record from houses/, which holds these lists:
+// Every house, from the oldest case to the newest, as the gallery and the in-tour
+// picker show them. A tour also loads its own record from houses/, which holds:
 //  rooms  [x min, z min, x max, z max, level, name]. Parts of one room share a name.
 //  views  [id, room, x, z, level, heading, tilt, plan label x, z, shorter label]
 //  stops  [view id, title, subtitle, text, [x, y, z] of the subject, source or list of
@@ -17,17 +17,23 @@
 //  fromRight  true where the front walk curves in from the right, not the left
 const house=(title,city,month,floors,stops,sources)=>({title,city,month,count:{floors,stops,sources}})
 export const cases={
- ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,7,15),
- fox:house('Fox Hollow Farm','Westfield, Indiana','June 1996',2,4,6),
- borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,4,6),
- moore:house('The Moore House','Villisca, Iowa','June 1912',2,4,4),
  petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,4),
- james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,3,3),
- lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,5,6),
- sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,5,7),
- paine:house('The Paine House','Irving, Texas','November 1963',1,5,5)
+ james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,4,3),
+ borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,5,7),
+ moore:house('The Moore House','Villisca, Iowa','June 1912',2,5,4),
+ lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,6,7),
+ sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,6,7),
+ paine:house('The Paine House','Irving, Texas','November 1963',1,6,5),
+ fox:house('Fox Hollow Farm','Westfield, Indiana','June 1996',2,4,6),
+ ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,7,15)
 }
 export const propertyIds=Object.keys(cases)
+// The gallery's headings, each with the year it starts and the houses before the next.
+const year=id=>+cases[id].month.slice(-4)
+export const eras=[['The 1800s',1800],['Early 1900s',1900],['Mid-century',1950],['The 1990s',1990]].map(([name,from],i,all)=>{
+ const ids=propertyIds.filter(id=>year(id)>=from&&!(year(id)>=all[i+1]?.[1]))
+ return {name,ids,years:[...new Set([ids[0],ids.at(-1)].map(year))].join(' to ')}
+})
 // Each tour has its own page under the gallery, so a shared link shows that house.
 export const gallery=new URL('./',import.meta.url).href
 export const address=id=>gallery+id+'/'

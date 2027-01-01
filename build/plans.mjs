@@ -28,8 +28,9 @@ export async function plan(mesh){
   for(const p of route(nav,from,waypoints(from,to)))walk.push(at(p.x,p.z))
   from=to
  }
- // A yard behind the walls stays off the plan.
- const rooms=parts.filter(r=>r[4]===0&&r[3]>back).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
+ // A yard behind the walls stays off the plan, as does a spot named within a room.
+ const within=r=>parts.some(q=>q!==r&&q[4]===0&&q[0]<=r[0]&&q[1]<=r[1]&&q[2]>=r[2]&&q[3]>=r[3])
+ const rooms=parts.filter(r=>r[4]===0&&r[3]>back&&!within(r)).map(([a,b,c,d,,name])=>[name,...box([a,b,c,Math.min(d,front)])])
  const furniture=mesh.blocks.filter(([a,b,c,d,level])=>level===0&&Math.min(c-a,d-b)>.36&&d<front).map(box)
  const walls=main.map(([a,b,c,d])=>[...at(a,Math.max(b,d)),...at(c,Math.min(b,d))]).sort((p,q)=>p[0]-q[0])
  const {l,r,start,end}=site.stair||{},steps=[]
