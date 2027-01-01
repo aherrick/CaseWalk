@@ -1,5 +1,4 @@
 export default {
- date:'March 1, 1932',
  intro:'Explore the New Jersey home where Charles and Anne Lindbergh’s 20-month-old son was taken from his nursery on the night of March 1, 1932.',
  floors:['Main floor','Upstairs'],height:3.05,north:Math.PI,evening:true,
  facing:[[.2,.235],[.24,.21]],porch:[[-2.33,0,2.16,1.24]],steps:[1.24,.5,.3],inside:[-.1,-2.8,-1.25],
@@ -44,11 +43,11 @@ export default {
   ['National Register nomination and floor plans, pp. 18–19','https://npgallery.nps.gov/GetAsset/4a4ee5bb-29c0-405f-aa78-5d7ab45f6a3a#page=18']
  ],
  stops:[
-  ['sitting','Staff sitting room','Where the baby’s nurse was until 9','Betty Gow, the baby’s nurse, testified that she left him at about 8 and had supper in this wing. The dog was with her in the sitting room the whole time. At about 9 she went upstairs to look at a new dress.',[12.35,.85,-2.5],3],
-  ['living','Living room','A sound a little after 9','Charles and Anne Lindbergh sat on a sofa here after supper. At about 9:10 or 9:15 he heard what he likened to “the top slats of an orange box falling off a chair”. He thought it came from the kitchen, asked “What is that?” and gave it no more attention.',[1.75,.7,-4.7],1],
-  ['library','Library','Under the nursery window','From about 9:30, Lindbergh sat reading at a desk beside this window, directly below the southeast window of the nursery. The shutters were open. He testified that he saw nothing come down past it. At about 10, Betty Gow asked him if he had the baby.',[-8.45,1,-8.25],1],
-  ['nursery','Nursery','The empty crib','When Betty Gow asked Charles Lindbergh if he had the baby, he went straight up and looked at this crib. The covers, still pinned to the mattress as he recalled, had not collapsed, and the opening where the child had been was still there. He felt that the boy could not have gotten out on his own.',[-5.4,.9,-6.2],1],
-  ['window','Southeast window','The envelope on the sill','Charles Lindbergh found an envelope on this sill, a grating over the radiator. He left it unopened until a state trooper could check it for fingerprints. The note inside demanded $50,000. He also saw yellow clay on the floor below and, on the ground outside, the marks of a ladder.',[-8.8,.8,-7.95],1]
+  ['sitting','Staff sitting room','Where the baby’s nurse was until 9','Betty Gow, the baby’s nurse, testified that she left him at about 8 and had supper in this wing. The dog was with her in the sitting room the whole time. At about 9 she went upstairs to look at a new dress.',[12.35,.85,-2.5],3,'March 1, 1932','8 to 9 p.m.','Testified'],
+  ['living','Living room','A sound a little after 9','Charles and Anne Lindbergh sat on a sofa here after supper. At about 9:10 or 9:15 he heard what he likened to “the top slats of an orange box falling off a chair”. He thought it came from the kitchen, asked “What is that?” and gave it no more attention.',[1.75,.7,-4.7],1,'March 1, 1932','About 9:10 p.m.','Testified'],
+  ['library','Library','Under the nursery window','From about 9:30, Lindbergh sat reading at a desk beside this window, directly below the southeast window of the nursery. The shutters were open. He testified that he saw nothing come down past it. At about 10, Betty Gow asked him if he had the baby.',[-8.45,1,-8.25],1,'March 1, 1932','9:30 to 10 p.m.','Testified'],
+  ['nursery','Nursery','The empty crib','When Betty Gow asked Charles Lindbergh if he had the baby, he went straight up and looked at this crib. The covers, still pinned to the mattress as he recalled, had not collapsed, and the opening where the child had been was still there. He felt that the boy could not have gotten out on his own.',[-5.4,.9,-6.2],1,'March 1, 1932','About 10 p.m.','Testified'],
+  ['window','Southeast window','The envelope on the sill','Charles Lindbergh found an envelope on this sill, a grating over the radiator. He left it unopened until a state trooper could check it for fingerprints. The note inside demanded $50,000. He also saw yellow clay on the floor below and, on the ground outside, the marks of a ladder.',[-8.8,.8,-7.95],1,'March 1, 1932','Soon after 10 p.m.','Found here']
  ],
  notes:{
   front:[0,'Charles Lindbergh Jr. was taken from the upstairs nursery on March 1, 1932, and found dead that May. Bruno Richard Hauptmann was convicted of murder in 1935 and executed in 1936.'],

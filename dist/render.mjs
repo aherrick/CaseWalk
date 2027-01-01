@@ -22,7 +22,7 @@ export function clearOf(card,point,eye,view,w,h){
   const [u,v,d]=project(point,eye,{a,p},w,h)
   if(d<.24)break
   if(card.width>w*.6)p+=Math.max(0,card.bottom+h*.1-v)/h*2*V
-  else if(v<card.bottom)a-=Math.max(0,card.right+w*.15-u)/w*2*X
+  else if(v<card.bottom+12)a-=Math.max(0,card.right+w*.15-u)/w*2*X
  }
  return {...view,a,p}
 }

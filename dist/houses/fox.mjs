@@ -1,5 +1,4 @@
 export default {
- date:'June 24, 1996',
  intro:'Explore the Westfield estate connected to the investigation of the disappearances of men from the Indianapolis area.',
  floors:['Main floor','Lower level'],height:-3.33,north:0,
  stair:{l:1.18,r:2.66,start:-6.95,end:-2.64,turn:[-.86,-1.72]},
@@ -32,10 +31,10 @@ export default {
   ['America’s Crime Lab, descriptions of the house and patio','https://www.iheart.com/podcast/1119-americas-crime-lab-63028149/episode/the-disappeared-part-1-290926001/']
  ],
  stops:[
-  ['library','Wood-paneled library','Herb Baumeister’s home','Herb Baumeister lived here with his family. Accounts describe two libraries, stained glass and a large kitchen. This paneled room represents one library and shows the difference in scale between the family rooms and the pool level.',[-6.814,1.79,-4.37],1],
-  ['pool','Indoor pool','Below the main floor','Descriptions of the house place an indoor pool and a bar in the basement, with doors leading out to a back patio. This view shows how a visitor could move between those spaces without going upstairs.',[-2.33,.062,-11.295],5],
-  ['bar','Poolside bar','A visitor’s account','Mark Goodyear remembered mannequins near the pool and behind the bar. This stop shows his reported vantage point from the deck. The number and arrangement of the figures are illustrative.',[4.562,1.26,-12.07],2],
-  ['patio','View of the woods','The search of the grounds','On June 24, 1996, Baumeister’s wife showed investigators the wooded area behind the house. They recovered human remains on the grounds. The view points toward the search area in general, without marking a particular recovery site.',[-3.164,1.3,-25.19],3]
+  ['library','Wood-paneled library','Herb Baumeister’s home','Herb Baumeister and his family bought this estate in November 1991. Accounts describe two libraries, stained glass and a large kitchen. This paneled room represents one library and shows the difference in scale between the family rooms and the pool level.',[-6.814,1.79,-4.37],1,'November 1991','','Reported'],
+  ['pool','Indoor pool','While the family was away','Investigators believe that Baumeister brought men home from bars while his family was at a lake house. Six of the first eight victims identified were last seen between late May and early August. The sources do not say what happened in which room.',[-2.33,.062,-11.295],[3,0],'Summers of 1993 and 1994','Several times','Reported'],
+  ['bar','Poolside bar','A visitor’s account','Mark Goodyear told investigators that a man who called himself Brian brought him here from a bar in August 1994. He remembered mannequins near the pool and behind the bar. This stop shows his reported vantage point from the deck. The number and arrangement of the figures are illustrative.',[4.562,1.26,-12.07],[3,2],'August 1994','One night','Reported'],
+  ['patio','View of the woods','The search of the grounds','While Baumeister was out of town, his wife led investigators into the woods behind the house, where their son had found a skull in 1994. They recovered human remains on the grounds. The view points toward the search area in general, without marking a particular recovery site.',[-3.164,1.3,-25.19],3,'June 24, 1996','','Found here']
  ],
  notes:{
   front:[0,'Investigators looking into the disappearances of men in the Indianapolis area eventually searched this Westfield property. The tour connects descriptions of the house with the wooded grounds behind it.'],

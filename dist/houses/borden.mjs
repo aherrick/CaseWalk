@@ -1,5 +1,4 @@
 export default {
- date:'August 4, 1892',
  intro:'Explore the Fall River home where Andrew and Abby Borden were found on August 4, 1892.',
  floors:['Main floor','Upstairs'],height:3.05,north:-Math.PI/2,
  stair:{l:.7,r:1.94,start:-.86,end:-3.55,turn:[-.86,-1.72]},
@@ -30,13 +29,14 @@ export default {
   ['Dr. Seabury Bowen’s trial testimony','https://famous-trials.com/lizzieborden/1449-bowentestimony'],
   ['Bridget Sullivan’s trial testimony','https://famous-trials.com/lizzieborden/1460-sullivantestimony'],
   ['Borden case chronology, Famous Trials','https://famous-trials.com/lizzieborden/1441-chronology'],
-  ['John Morse’s trial testimony','https://famous-trials.com/lizzieborden/1457-morsetestimony']
+  ['John Morse’s trial testimony','https://famous-trials.com/lizzieborden/1457-morsetestimony'],
+  ['The morning hour by hour, The Borden Case, pp. 4–6','https://www.stephenhicks.org/wp-content/uploads/2024/07/WigmoreJH_The-Borden-Case.pdf#page=4']
  ],
  stops:[
-  ['sofa','Sitting room sofa','Where Andrew Borden was found','Andrew Borden was found on the sitting room sofa on August 4, 1892. The dining room shares the wall behind it. The room where Abby was found was up the front stairs, beyond the hall.',[-1.97,.91,-6.97],3],
-  ['guest','Upstairs guest room','Where Abby Borden was found','Abby Borden was found on the floor beside the bed in the upstairs guest room. Dr. Seabury Bowen testified that he saw her in the space between the bureau and the bed. The marker shows the area beside the bed.',[-5.196,.778,-3.508],1],
-  ['dining','Dining table','Bridget Sullivan’s account','Bridget Sullivan testified that Lizzie brought an ironing board from the kitchen and set it on this table. Her account helps place the two women in the rooms beside the sitting room that morning.',[-4.43,.84,-7.97],2],
-  ['landing','Front staircase','View from the upper landing','The front stair rises from the entry to the guest room where Abby was found. The house also had a separate rear stair near the kitchen. Those two routes served different parts of the second floor.',[-1.26,1.36,-3.98],0]
+  ['guest','Upstairs guest room','Where Abby Borden was found','Abby Borden said that she was going up to put pillowcases on the bed here. No witness saw her alive again. She was found on the floor between the bed and the bureau. Medical testimony put her death at about 9:30, probably an hour and a half before her husband’s. The marker is approximate.',[-5.196,.778,-3.508],[5,1],'August 4, 1892','About 9:30 a.m.','Found here'],
+  ['landing','Front staircase','A laugh from upstairs','Andrew Borden came home and could not open the front door. Bridget Sullivan testified that as she undid its locks for him, she heard Lizzie laugh upstairs. She could not tell whether Lizzie was in the entry or at the top of these stairs. The guest room opens off the same landing.',[-1.26,1.36,-3.98],[2,5],'August 4, 1892','About 10:45 a.m.','Testified'],
+  ['dining','Dining table','Bridget Sullivan’s account','Bridget Sullivan testified that while she washed the windows here, Lizzie set an ironing board on this table and began to iron. Lizzie told her that Mrs. Borden had gone out on a sick call. Sullivan then went up to her room to lie down. A few minutes later she heard the clock strike eleven.',[-4.43,.84,-7.97],2,'August 4, 1892','Just before 11 a.m.','Testified'],
+  ['sofa','Sitting room sofa','Where Andrew Borden was found','Andrew Borden was found on the sitting room sofa. Bridget Sullivan testified that ten or fifteen minutes after the clock struck eleven, Lizzie called her down and said that someone had come in and killed him. The police had word by 11:15. The dining room shares the wall behind the sofa.',[-1.97,.91,-6.97],[2,5],'August 4, 1892','About 11:10 a.m.','Found here']
  ],
  notes:{
   front:[0,'From the street, two floors look connected by a single main entrance. The plans show separate front and rear stairways. This tour follows the front route up to the guest room.'],

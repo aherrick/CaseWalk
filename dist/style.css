@@ -99,14 +99,23 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 #guideButton:hover{background:#ffeaca}
 #guideButton svg{width:19px}
 #nearby{color:#ffdda8;background:#171d25df}
-#nearby svg,#mapStop svg,.date svg,#landmark svg{color:var(--gold)}
+#nearby svg,#mapStop svg,#landmark svg{color:var(--gold)}
 #guide{width:min(482px,calc(100vw - 28px))}
 #guide .levels button{display:flex;align-items:center;justify-content:center;gap:8px}
 #guide .levels svg{width:17px;height:17px;color:var(--gold)}
 #guide .guideHint{font-size:.916rem;line-height:1.4;margin:16px 0 8px;color:#c6cdd4}
-#stopList button[data-stop],#caseList a{display:flex;align-items:center;gap:14px;text-align:left;border-bottom:1px solid #fff2;width:100%;padding:15px 2px;line-height:1.3;color:#fffaf1;text-decoration:none}
+#stopList button[data-stop],#caseList a{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:11px 0;line-height:1.3;color:#fffaf1;text-decoration:none}
+/* A line joins the stops, from the first pin to the last. */
+#stopList h3,#stopList button[data-stop]{position:relative}
+#stopList h3{margin:0;padding:12px 0 3px 50px;font-size:.95rem}
+#stopList h3:before,#stopList button[data-stop]:before{content:"";position:absolute;left:17.5px;top:0;bottom:0;width:1px;background:#f5d19759}
+#stopList .guideHint+h3:before{display:none}
+#stopList .guideHint+h3+button:before{top:50%}
+#stopList button[data-stop]:has(+#frontWalk):before{bottom:50%}
+.when{font-size:.85rem;color:#acb9c7}
+.when b{font-weight:600;color:var(--gold)}
 #stopList button[data-stop]:hover,#caseList a:hover{background:#ffd59710}
-#caseList a{padding:12px 5px;gap:17px}
+#caseList a{padding:12px 5px;gap:17px;border-bottom:1px solid #fff2}
 #caseList a:last-child{border-bottom:none}
 #caseList a[aria-current] .itemName strong,#caseList a[aria-current]>svg{color:#ffddab}
 #caseList .houseLine{width:62px;height:40px;color:#dbbe92;stroke-width:1.5}
@@ -115,8 +124,8 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 .itemName strong{font-weight:560;font-size:1.04rem}
 .itemName small,.floor{font-size:.887rem;color:#ccd4dc}
 .floor{color:#acb9c7;font-size:.811rem}
-.num{display:grid;place-items:center;color:#ffe0a9;background:#c7974e18;width:36px;height:36px;border-radius:50%;flex:none}
-#frontWalk{border:none}
+.num{position:relative;display:grid;place-items:center;color:#ffe0a9;background:#282a2c;width:36px;height:36px;border-radius:50%;flex:none}
+#frontWalk{margin-top:9px}
 #landmark,#routeMessage,#history{position:absolute;z-index:2}
 #landmark{transform:translate(-50%,-100%);display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 2px 4px #0003)}
 #landmark span,#routeMessage{background:#141d28f2;color:#fff8ed;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #fcd998ab;font-size:.91rem;border-radius:30px;padding:9px 14px;white-space:nowrap;min-height:43px}
@@ -128,11 +137,16 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 #routeMessage{top:100px;left:50%;transform:translateX(-50%)}
 #history{left:max(var(--edge),env(safe-area-inset-left));top:max(94px,calc(env(safe-area-inset-top) + 81px));width:min(356px,calc(100% - 2 * var(--edge)));background:#131e29ef;color:#fffaf1;border:1px solid #fff3;border-radius:17px;box-shadow:0 7px 38px #0002;padding:18px 20px 14px;max-height:calc(100dvh - 15.375rem);display:flex;flex-direction:column}
 #history>*{flex:none}
-.date{display:flex;align-items:center;text-transform:uppercase;letter-spacing:.1em;gap:7px;color:var(--gold);font-weight:600;font-size:.742rem}
+.date{position:relative;padding:0 26px 0 25px;color:var(--gold);font-size:.9rem;line-height:1.32}
+.date svg{position:absolute;left:0;top:0}
+.date b,.date span{display:inline-block;font-weight:600;margin-right:6px}
+.date span{color:#fffaf1}
 #history h2{margin:9px 0 6px;font-size:1.82rem}
 #history p{flex:0 1 auto;min-height:3.9em;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:1rem;line-height:1.42;margin:0;color:#eef0f3}
-#history .cite{display:flex;justify-content:space-between;margin-top:6px;align-items:center;font-size:.91rem}
-#history .cite button{padding:8px 12px;color:#f9dbaa;background:#f9dbaa16;border-radius:14px;font-weight:550}
+#history .cite{display:flex;justify-content:space-between;gap:9px;margin-top:6px;align-items:center;font-size:.91rem}
+#proof{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;color:#acb9c7}
+#proof span:empty{display:none}
+#history .cite button{flex:none;padding:8px 12px;color:#f9dbaa;background:#f9dbaa16;border-radius:14px;font-weight:550}
 #dismiss{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:43px;height:43px;color:#f0eee9}
 #mapStop{display:flex;gap:8px;justify-content:center;align-items:center;color:#ffda9c;font-size:.925rem;width:100%;padding:7px 0 11px}
 #mapStop svg{width:17px}
@@ -154,7 +168,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  #history p{line-height:1.37}
  #map #drawing svg{height:min(46dvh,92vw,calc(100dvh - 318px));min-height:185px}
  #guide .dialogHead h2{font-size:1.62rem}
- #stopList button[data-stop]{padding:12px 0;gap:10px}
+ #stopList button[data-stop]{gap:10px}#stopList h3{padding-left:46px}
  #caseList a{gap:12px}#caseList .houseLine{width:49px}
  #caseList .itemName strong{font-size:1.29rem}
  #stopList .floor{font-size:.781rem}
@@ -174,6 +188,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 @media(max-width:345px){
  #brand img{display:none}#caseList .houseLine{width:35px}
  #guide .dialogHead h2{font-size:1.41rem}
+ #history .cite{font-size:.8rem}
 }
 @media(max-height:525px)and (orientation:landscape){
  #actions button{padding:0 12px;font-size:.85rem}
@@ -228,7 +243,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
  .eyebrow{font-size:clamp(.669rem,2.85vw,.76rem);letter-spacing:.083em}
  .levels button{font-size:.868rem}
  #guide,#map{max-height:calc(100dvh - max(24px,env(safe-area-inset-bottom)) - max(24px,env(safe-area-inset-top)))}
- #stopList button[data-stop]{padding:10px 0}
+ #stopList button[data-stop]{padding:9px 0}
  #guide .levels{margin-top:14px}
 }
 @media(max-width:375px),(max-height:630px) and (orientation:portrait){
@@ -254,7 +269,7 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 .roomHeading{display:flex;align-items:center;gap:10px}
 #readNote{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#12202cc4;border:1px solid #ffefcf70;color:#ffdaa2;transition:background .15s}
 #readNote[aria-expanded=true],#readNote:hover{color:#24211e;background:#f9d9a6}
-#history .cite a{padding:8px 3px;color:#ffdb9d}
+#history .cite a{padding:8px 0;color:#ffdb9d}
 @media(max-height:525px){#readNote{width:39px;height:39px}}
 @media(max-width:540px){
  .roomHeading{gap:7px}
@@ -266,15 +281,15 @@ dialog,#about{padding:18px 17px}h2{font-size:1.74rem}}
 
 /* Short phones: a smaller note leaves room for its subject and the controls. */
 @media(max-height:630px) and (orientation:portrait),(max-height:525px){
- #history h2{font-size:1.3rem;margin:4px 0 3px}
+ .date{font-size:.82rem;line-height:1.2}
+ #history h2{font-size:1.3rem;margin:1px 0 3px}
  #history p{font-size:.9rem;line-height:1.3}
- #history .cite{margin-top:3px}
+ #history .cite{margin-top:0}
  #history .cite button{padding:5px 10px}
  .joystick #history{max-height:42dvh;padding:10px 13px 8px}
 }
 @media(max-height:525px) and (orientation:landscape){
  #history{left:max(14px,env(safe-area-inset-left));top:58px;width:46vw;max-height:calc(100dvh - 10.1875rem)}
  .joystick #history{max-height:calc(100dvh - 11rem)}
- #history .date{display:none}
  #history h2{margin-top:0}
 }

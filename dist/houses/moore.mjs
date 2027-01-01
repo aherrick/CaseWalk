@@ -1,5 +1,4 @@
 export default {
- date:'June 10, 1912',
  intro:'Explore the Villisca home where the Moore family and their two overnight guests were found on June 10, 1912.',
  floors:['Main floor','Upstairs'],height:2.81,north:0,
  porch:[[-.805,0,3.2,1.81],[-1.05,.333,-.805,1.103]],steps:[1.8,1.08,.52],inside:[.179,-1.165,.62],
@@ -28,10 +27,10 @@ export default {
   ['The Villisca Historical Society','https://villiscahistory.wordpress.com/2017/04/03/the-odyssey-of-the-axe/']
  ],
  stops:[
-  ['parlor','Parlor doorway','Two ways in from the porch','The porch opened separately into the kitchen and parlor. From the parlor, one doorway leads to the downstairs bedroom. A narrow stair between the kitchen and that bedroom rises to the family bedrooms.',[-1.063,1.36,.712],0],
-  ['guest','Downstairs bedroom','Where the Stillinger sisters stayed','Ina and Lena Stillinger stayed with the Moore family after a church program on June 9. The sisters slept in the downstairs room beside the parlor. The four Moore children slept one floor above.',[-4.39,1.14,-5.18],2],
-  ['parents','Head of the stairs','Josiah and Sara Moore’s room','The stairs ended inside one of the two upstairs bedrooms, shown here as Josiah and Sara Moore’s. Anyone using this stair to reach the children’s room passed through the parents’ room. The floor plan shows no separate upstairs hallway.',[-4.451,1.13,-4.81],0],
-  ['children','Front bedroom','The Moore children’s room','The four Moore children slept here, through a door from their parents’ room. The night before the family and their two guests were found, the children and the Stillinger sisters had participated in a church program.',[-4.45,1.04,.66],2]
+  ['guest','Downstairs bedroom','Where the Stillinger sisters stayed','Ina and Lena Stillinger took part in a church program with the Moore children on the evening of June 9, then stayed the night with the family. The sisters slept in this room beside the parlor. The four Moore children slept one floor above.',[-4.39,1.14,-5.18],2,'June 9, 1912','Evening','Reported'],
+  ['children','Front bedroom','The Moore children’s room','Herman, Katherine, Boyd and Paul Moore, aged 5 to 11, slept here, through a door from their parents’ room. Smithsonian Magazine’s account of the case says that there is no evidence that any of them woke.',[-4.45,1.04,.66],2,'June 9, 1912','Night','Reported'],
+  ['parents','Head of the stairs','Josiah and Sara Moore’s room','Smithsonian Magazine’s account, which draws on the coroner’s reconstruction, has someone come in by the back door shortly after midnight, climb these stairs and enter this room first. The plan shows no upstairs hallway, so the way to the children’s room led through here.',[-4.451,1.13,-4.81],[2,0],'June 10, 1912','After midnight','Reported'],
+  ['parlor','Parlor doorway','How the families were found','That morning a neighbor, worried that there was no sign of life in the house, telephoned Josiah Moore’s brother Ross. He unlocked the front door, barely went in and ran back out, calling for the town marshal. The porch has two entrances. This one opens into the parlor and the other into the kitchen.',[-1.063,1.36,.712],[2,0],'June 10, 1912','Morning','Reported']
  ],
  notes:{
   front:[0,'Ina and Lena Stillinger stayed overnight with the Moore family on June 9, 1912. All eight were found here the next morning. The porch has two entrances, one to the kitchen and one to the parlor.'],

@@ -1,5 +1,4 @@
 export default {
- date:'July 4, 1954',
  intro:'Explore the lakefront home in Bay Village, Ohio, where Marilyn Sheppard was killed in the early hours of July 4, 1954.',
  floors:['Main floor','Upstairs'],height:2.66,north:0,evening:true,
  facing:[[.14,.13],[.24,.13]],porch:[[-1.45,0,1.45,1.44]],steps:[1.44,.36,.3],inside:[0,-1.55,.05],
@@ -37,11 +36,11 @@ export default {
   ['Cleveland State University · Plan of the second floor','https://engagedscholarship.csuohio.edu/all_crime_scene_photos/50']
  ],
  stops:[
-  ['porch','Porch','Dinner by the lake','Sam Sheppard said that he, his wife Marilyn and their neighbors, the Aherns, ate dinner here on the evening of July 3. The children had eaten in the kitchen. The wind was coming off the lake. It was “quite breezy,” he said, so he put on a brown corduroy jacket.',[-5.4,.8,-9.7],0],
-  ['living','Living room','Asleep on the day bed','They watched a movie after dinner. Sheppard lay on the day bed beside the stairs, his head toward the television, and fell asleep. He hazily recalled his wife letting him know that she was going to bed. The next thing he remembered was hearing her cry out.',[-6.83,.55,-3.6],0],
-  ['bedroom','Bedroom','At the head of the stairs','Marilyn Sheppard was killed here, in her bed. The coroner put the time between 3 and 4 a.m. Her husband said that he woke on the day bed, ran upstairs, saw “a form with a light garment” and was struck down.',[-6.78,.75,-5.4],2],
-  ['lakedoor','Lake door','The chase he described','Sheppard said that he came back down, saw a form near this door and chased it to the beach. Nancy Ahern testified that she had locked and chained the door before she left at midnight. He testified that the doors of the house were never locked.',[-2.27,1.1,-7.82],2],
-  ['study','Study','When help arrived','The mayor, a neighbor, called the police from the house at 5:57 a.m. The first officer found Sheppard in this room, in a large red leather chair. All but one of the desk’s drawers had been taken out and set on the floor.',[4.3,.7,-2.96],1]
+  ['porch','Porch','Dinner by the lake','Sam Sheppard said that he, his wife Marilyn and their neighbors, the Aherns, ate dinner here on the evening of July 3. The children had eaten in the kitchen. The wind was coming off the lake. It was “quite breezy,” he said, so he put on a brown corduroy jacket.',[-5.4,.8,-9.7],0,'July 3, 1954','Evening','Reported'],
+  ['living','Living room','Asleep on the day bed','They watched a movie after dinner. Sheppard lay on the day bed beside the stairs, his head toward the television, and was asleep when the Aherns left at about midnight. He hazily recalled his wife letting him know that she was going to bed. The next thing he remembered was hearing her cry out.',[-6.83,.55,-3.6],[0,4],'July 3, 1954','By midnight','Reported'],
+  ['bedroom','Bedroom','At the head of the stairs','Marilyn Sheppard was killed here, in her bed. The coroner put the time between 3 and 4 a.m. Her husband said that he woke on the day bed, ran upstairs, saw “a form with a light garment” and was struck down.',[-6.78,.75,-5.4],2,'July 4, 1954','Between 3 and 4 a.m.','Found here'],
+  ['lakedoor','Lake door','The chase he described','Sheppard said that he came back down, saw a form near this door and chased it to the beach in the dark. Day was breaking when he came to there. Nancy Ahern testified that she had locked and chained the door before she left at midnight. He testified that the doors were never locked.',[-2.27,1.1,-7.82],2,'July 4, 1954','Before daybreak','Testified'],
+  ['study','Study','When help arrived','The mayor, a neighbor, called the police from the house at 5:57 a.m. The first officer found Sheppard in this room, in a large red leather chair. All but one of the desk’s drawers had been taken out and set on the floor.',[4.3,.7,-2.96],1,'July 4, 1954','5:57 a.m.','Found here']
  ],
  notes:{
   front:[4,'Marilyn Sheppard was killed here on July 4, 1954. Her husband, Dr. Sam Sheppard, was convicted that December. The Supreme Court ruled in 1966 that his trial had not been fair, and a second jury found him not guilty.'],

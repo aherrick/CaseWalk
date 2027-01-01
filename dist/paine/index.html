@@ -77,9 +77,9 @@ body{margin:0}
  <button id="landmark" hidden><span><svg><use href="#flag"/></svg><b></b></span><i></i></button>
  <aside id="history" aria-live="polite" hidden>
    <button id="dismiss" aria-label="Close historical note"><svg><use href="#close"/></svg></button>
-   <div class="date"><svg><use href="#flag"/></svg><span></span></div>
+   <div class="date"><svg><use href="#flag"/></svg><b></b> <span></span></div>
    <h2></h2><p></p>
-   <div class="cite"><a target="_blank" rel="noopener noreferrer">Source</a><button id="continueTour">Next stop</button></div>
+   <div class="cite"><div id="proof"></div><button id="continueTour">Next stop</button></div>
  </aside>
  <div id="routeMessage" role="status" hidden></div>
  <footer>
@@ -126,6 +126,14 @@ body{margin:0}
   <p>Move the joystick with your left thumb. Drag the view with your other thumb to look around. Push the stick farther to walk faster.</p>
   <p>Select the book beside the room name to read its history. Open <strong>Walk to</strong> for a guided walk to any historical stop. Choose <strong>Houses</strong> to switch tours or select the <strong>CaseWalk</strong> logo to return to all properties. Tap a gold marker to see the stop, or use <strong>Floor plan</strong> to jump to a room.</p>
   <p>Tap or click the floor to move. Drag to look around. You can also use the mouse wheel, arrow keys or WASD. Tap the scene to interrupt a walk.</p>
+  <h3>Following the story</h3>
+  <p>The stops run in time order, so <strong>Next stop</strong> follows the events through the house. Each date and time is as exact as its sources allow. A label tells you how it is known:</p>
+  <ul>
+   <li><strong>Found here</strong>: a person or a piece of evidence was found in this place.</li>
+   <li><strong>Testified</strong>: a witness said so under oath.</li>
+   <li><strong>Reported</strong>: it comes from a statement, an interview or a published account.</li>
+   <li><strong>On record</strong>: official or historical records say so.</li>
+  </ul>
   <h3>About the reconstruction</h3>
   <p id="scope"></p>
   <p>Room dimensions, lighting, finishes and objects are estimates. Markers identify rooms or objects. Guided walks show how the spaces connect and do not recreate anyone’s movements.</p>

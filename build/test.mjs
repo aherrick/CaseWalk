@@ -3,6 +3,19 @@ import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
 import {prepare,stride,builder} from '../dist/models/assemble.mjs'
+// The stops tell the story in order. A loose date or time, such as "Evening", passes
+// as long as its year fits.
+function inOrder(id,stops){
+ let last={}
+ for(const [stop,,,,,,day,time,known] of stops){
+   assert.ok(['Found here','Testified','Reported','On record'].includes(known),id+' '+stop+' needs a label')
+   const [,h,m=0,half]=time.match(/(\d+)(?::(\d+))?.*?([ap])\.m\./)||[]
+   const now={year:+day.match(/\d{4}$/)[0],date:/^\w+ \d+, \d+$/.test(day)?Date.parse(day):NaN,clock:(h%12+(half==='p'?12:0))*60+ +m}
+   assert.ok(!(last.year>now.year||last.date>now.date||last.date===now.date&&last.clock>now.clock),id+' '+stop+' is out of order')
+   if(last.date===now.date&&!now.clock)now.clock=last.clock
+   last=now
+ }
+}
 if(!process.argv[2]){
  globalThis.location=new URL('../dist/',import.meta.url)
  const {cases,propertyIds,key}=await import('../dist/cases.mjs')
@@ -14,6 +27,7 @@ if(!process.argv[2]){
  // The gallery counts without loading the records, and names its size in words.
  for(const id of propertyIds){
    const {floors,stops,sources}=(await import('../dist/houses/'+id+'.mjs')).default
+   inOrder(id,stops)
    assert.deepEqual(cases[id].count,{floors:floors.filter(Boolean).length,stops:stops.length,sources:sources.length},id)
    for(const [name,url] of sources)assert.match(url,/^https:\/\//,name)
  }
@@ -89,12 +103,12 @@ for(let [a] of views){
  }
 }
 for(let stop of site.stops){
- const [name,,,,,reference]=stop
- assert.ok(site.sources[reference])
+ const [name,,,,,references]=stop
+ for(const n of [references].flat())assert.ok(site.sources[n],name)
  let v=viewpoint(name)
- // Notes cover the top half of a phone, or the left of one held sideways.
+ // The tallest note covers this much of a phone, upright or held sideways.
  const eye=[v.x,ground(v.x,v.z,v.f)+1.584,v.z],point=subject(stop)
- for(const [w,h,card] of [[390,664,{width:364,right:377,bottom:335}],[375,553,{width:349,right:362,bottom:300}],[844,340,{width:346,right:360,bottom:239}]]){
+ for(const [w,h,card] of [[390,664,{width:356,right:369,bottom:376}],[375,553,{width:349,right:362,bottom:301}],[844,340,{width:388,right:402,bottom:222}]]){
   const [x,y,d]=project(point,eye,clearOf(card,point,eye,v,w,h),w,h)
   assert.ok(d<.24||x>card.right+9||y>card.bottom+9,name+' is hidden behind its note at '+w+'x'+h)
  }

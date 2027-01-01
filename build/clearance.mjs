@@ -13,7 +13,7 @@ const {noteFor,roomView}=await import('../dist/notes.mjs')
 const {site,rooms}=await import('../dist/cases.mjs')
 for(const [id] of views){
  const v=viewpoint(id),n=noteFor(id)
- assert.ok(n&&n[3].length>=75&&site.sources[n[5]],'Missing room context for '+key+' '+id)
+ assert.ok(n&&n[3].length>=75&&[n[5]].flat().every(s=>site.sources[s]),'Missing room context for '+key+' '+id)
  const name=loc(v.x,v.z,v.f)
  assert.equal(roomView(name)?.[0],id,'Room name at '+id)
 }

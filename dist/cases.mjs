@@ -2,7 +2,9 @@
 // also loads its own record from houses/, which holds these lists:
 //  rooms  [x min, z min, x max, z max, level, name]. Parts of one room share a name.
 //  views  [id, room, x, z, level, heading, tilt, plan label x, z, shorter label]
-//  stops  [view id, title, subtitle, text, [x, y, z] of the subject, source]
+//  stops  [view id, title, subtitle, text, [x, y, z] of the subject, source or list of
+//         them, day, time, how it is known], in time order. A day or time is as loose
+//         as its source leaves it, and the time is empty where only a day is known.
 //  notes  {view id: [source, text]} for the rooms without a stop
 //  also   {name: view id} for places that share another room's view and note
 //  stair  its sides, its ends and the headings to leave it on, main floor first
@@ -15,11 +17,11 @@
 //  fromRight  true where the front walk curves in from the right, not the left
 const house=(title,city,month,floors,stops,sources)=>({title,city,month,count:{floors,stops,sources}})
 export const cases={
- ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,6,12),
+ ramsey:house('The Ramsey House','Boulder, Colorado','December 1996',3,6,13),
  fox:house('Fox Hollow Farm','Westfield, Indiana','June 1996',2,4,6),
- borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,4,5),
+ borden:house('The Borden House','Fall River, Massachusetts','August 1892',2,4,6),
  moore:house('The Moore House','Villisca, Iowa','June 1912',2,4,4),
- petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,3),
+ petersen:house('The Petersen House','Washington, D.C.','April 1865',1,4,4),
  james:house('The Jesse James Home','St. Joseph, Missouri','April 1882',1,3,3),
  lindbergh:house('The Lindbergh House','Hopewell, New Jersey','March 1932',2,5,6),
  sheppard:house('The Sheppard House','Bay Village, Ohio','July 1954',2,5,7),

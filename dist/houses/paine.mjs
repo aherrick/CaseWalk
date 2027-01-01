@@ -1,5 +1,4 @@
 export default {
- date:'November 22, 1963',
  intro:'Explore the Texas home where Marina Oswald was staying and Lee Harvey Oswald spent the night before President Kennedy was assassinated.',
  floors:['Main floor'],height:2.44,north:0,fromRight:true,
  facing:[[-.13,.1],[-.17,.1]],porch:[[-.36,0,1.24,3.05]],steps:[3.05,.5,.14],inside:[.1,-1.7,.75],
@@ -30,11 +29,11 @@ export default {
   ['National Register nomination, Paine House','https://npgallery.nps.gov/GetAsset/f1930865-a4b3-4e6a-bb9e-f9f1185d1dc6']
  ],
  stops:[
-  ['bedroom','Front bedroom','The ring in the cup','Marina Oswald and her two daughters were staying in this room. When her husband left for work on Friday morning, he left his wedding ring in a cup on the dresser. The Warren Commission said that he had never done that before. He also left $170 in a wallet in a drawer.',[8.5,.99,-.33],3],
-  ['kitchen','Kitchen','A cup in the sink','When Ruth Paine woke at 7:30, the house was so quiet that she wondered whether Lee Oswald had overslept. Then she found a plastic coffee cup in the sink. It had clearly been used, so she judged that he had had his coffee and left.',[2.36,.88,-7.62],0],
-  ['living','Living room','News at lunchtime','Ruth Paine had just begun to prepare lunch when the television announced that the President had been shot. She translated the news for Marina, and they sat down to wait for more. She lit some candles. “Is that a way of praying?” Marina asked. “Yes, it is, just my own way.”',[1.02,.78,-.5],0],
-  ['yard','Back yard','Washing on the line','Marina was hanging out clothes when Ruth Paine came to tell her what the television had just said: the shot came from the Texas School Book Depository, where Lee Oswald worked. Ruth Paine thought that he might be able to tell them something about what had happened.',[2.6,1.35,-26.2],0],
-  ['garage','Garage','The empty blanket','At about 3 p.m. police asked Marina whether her husband had a rifle. She said yes and pointed to this rolled blanket. An officer picked it up, and it hung limp and empty. The Warren Commission concluded that he had taken the rifle out of it on Thursday evening.',[-2.96,.16,.1],2]
+  ['bedroom','Front bedroom','The ring in the cup','Marina Oswald and her two daughters were staying in this room. Her husband left for work at about 7:15, while she was still in bed. He left his wedding ring in a cup on the dresser, which the Warren Commission said that he had never done before. He also left $170 in a wallet in a drawer.',[8.5,.99,-.33],[3,2],'November 22, 1963','About 7:15 a.m.','Found here'],
+  ['kitchen','Kitchen','A cup in the sink','When Ruth Paine woke at 7:30, the house was so quiet that she wondered whether Lee Oswald had overslept. Then she found a plastic coffee cup in the sink. It had clearly been used, so she judged that he had had his coffee and left.',[2.36,.88,-7.62],0,'November 22, 1963','7:30 a.m.','Testified'],
+  ['living','Living room','News at lunchtime','Ruth Paine had just begun to prepare lunch when the television announced that the President had been shot. She translated the news for Marina, and they sat down to wait for more. She lit some candles. “Is that a way of praying?” Marina asked. “Yes, it is, just my own way.”',[1.02,.78,-.5],[0,2],'November 22, 1963','After 12:30 p.m.','Testified'],
+  ['yard','Back yard','Washing on the line','Marina was hanging out clothes when Ruth Paine came to tell her what the television had just said: the shot came from the Texas School Book Depository, where Lee Oswald worked. Ruth Paine thought that he might be able to tell them something about what had happened.',[2.6,1.35,-26.2],0,'November 22, 1963','Early afternoon','Testified'],
+  ['garage','Garage','The empty blanket','At about 3 p.m. police asked Marina whether her husband had a rifle. She said yes and pointed to this rolled blanket. An officer picked it up, and it hung limp and empty. The Warren Commission concluded that he had taken the rifle out of it on Thursday evening.',[-2.96,.16,.1],2,'November 22, 1963','About 3 p.m.','Found here']
  ],
  notes:{
   front:[0,'On Thursday, November 21, Ruth Paine came home from the grocery store at about 5:30 p.m. and was surprised to see Lee Oswald on the lawn. He had a room in Dallas and usually came on Fridays. He was playing with his elder daughter near the tree.'],

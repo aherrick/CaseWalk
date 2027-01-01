@@ -1,5 +1,4 @@
 export default {
- date:'April 3, 1882',
  intro:'Explore the small Missouri cottage where Jesse James lived under an assumed name with his wife and children.',
  floors:['Main floor'],height:2.87,north:0,
  porch:[[-.826,0,.826,2.99]],steps:[2.03,.898,.648],facing:[[.271,.112],[.271,.112]],
@@ -17,9 +16,9 @@ export default {
   ['An 1882 newspaper account, reproduced by Click Americana','https://clickamericana.com/media/newspapers/first-account-of-jesse-james-assassination-1882']
  ],
  stops:[
-  ['chair','The chair and picture','The shooting in the front room','The city’s account says Jesse James stood on a chair to straighten a picture when Robert Ford, a member of his gang, shot him from behind. The chair and frame show the reported activity. Their exact positions are uncertain.',[-2.184,1.67,-3.88],0],
-  ['dining','The middle room','Between the kitchen and front room','An early newspaper account places the dining room between Jesse James and his wife when the shot was fired. Look through the two openings to see the separation between the rooms. Their alignment here is an estimate.',[-1.169,.955,-6.21],2],
-  ['kitchen','The kitchen','Where his wife heard the shot','According to an 1882 account, James’s wife was working here when she heard a gunshot. She ran to the front room. Her reported starting point matters because she described the aftermath of the shooting.',[-1.583,1.107,-10.671],2]
+  ['dining','The middle room','Between the kitchen and front room','An 1882 newspaper account says that after breakfast Jesse James and Charley Ford came in from tending the horses. James’s wife was working in the kitchen. This dining room lay between her and the front room, where Robert Ford was. The alignment of the doors is an estimate.',[-1.169,.955,-6.21],2,'April 3, 1882','After breakfast','Reported'],
+  ['chair','The chair and picture','The shooting in the front room','The city’s account says that Jesse James stood on a chair to straighten a picture and Robert Ford, a member of his gang, shot him from behind. A newspaper put the time between 8 and 9 that morning. The chair and frame show the reported activity. Their exact positions are uncertain.',[-2.184,1.67,-3.88],[0,2],'April 3, 1882','Between 8 and 9 a.m.','On record'],
+  ['kitchen','The kitchen','Where his wife heard the shot','According to the 1882 account, James’s wife was working here when she heard the shot. She ran to the front room and found him on his back. The Ford brothers were making for the fence behind the house. She was holding him when he died.',[-1.583,1.107,-10.671],2,'April 3, 1882','Moments later','Reported']
  ],
  notes:{
   front:[0,'Jesse James lived here with his wife and two children under the name Tom Howard. In 1882 the cottage stood on a hill overlooking Patee House. The building was later moved twice.']

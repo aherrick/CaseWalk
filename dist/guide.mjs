@@ -22,12 +22,12 @@ export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}
   goal=null;dismiss();$('routeMessage').hidden=true;clearTimeout(notice)
  }
  function fill(item){
-  const [id,title,,body,anchor,ref]=item
-  card.querySelector('.date span').textContent=!anchor?'Room notes':key==='fox'&&id!=='patio'?'Fox Hollow Farm':site.date
+  const [,title,,body,anchor,ref,day='Room notes',time='',known='']=item,refs=[ref].flat()
+  card.querySelector('.date b').textContent=day
+  card.querySelector('.date span').textContent=time
   card.querySelector('h2').textContent=title
   card.querySelector('p').textContent=body
-  const link=card.querySelector('a')
-  link.href=site.sources[ref][1];link.title=site.sources[ref][0]
+  $('proof').innerHTML='<span>'+known+'</span>'+refs.map((n,i)=>'<a href="'+site.sources[n][1]+'" title="'+site.sources[n][0]+'" target="_blank" rel="noopener noreferrer">Source'+(refs.length>1?' '+(i+1):'')+'</a>').join('')
   $('continueTour').textContent=!anchor||site.stops.at(-1)===item?'All stops':'Next stop'
  }
  function display(item){
@@ -135,7 +135,8 @@ export function tourGuide({position,stop,jump,autoPath,request,onScreen,clearOf}
  $('lower').hidden=!site.stair
  $('first').parentElement.hidden=!site.stair
  $('upper').hidden=!ramsey
- $('stopList').innerHTML='<p class="guideHint">Choose a stop to walk there from your current position.</p>'+site.stops.map(([id,label,desc])=>'<button data-stop="'+id+'"><span class="num">'+svg('flag')+'</span><span class="itemName"><strong>'+label+'</strong><small>'+desc+'</small></span><span class="floor">'+(viewpoint(id).f?site.floors[viewpoint(id).f]:'Main')+'</span></button>').join('')+'<button class="subtle" id="frontWalk">'+svg('door')+'Return to front walk</button>'
+ let day
+ $('stopList').innerHTML='<p class="guideHint">The stops run in time order. Choose one to walk there from your current position.</p>'+site.stops.map(([id,label,desc,,,,date,time,known])=>(date===day?'':'<h3>'+(day=date)+'</h3>')+'<button data-stop="'+id+'"><span class="num">'+svg('flag')+'</span><span class="itemName"><span class="when">'+(time&&'<b>'+time+'</b> · ')+known+'</span><strong>'+label+'</strong><small>'+desc+'</small></span><span class="floor">'+(viewpoint(id).f?site.floors[viewpoint(id).f]:'Main')+'</span></button>').join('')+'<button class="subtle" id="frontWalk">'+svg('door')+'Return to front walk</button>'
  for(const el of $('stopList').querySelectorAll('[data-stop]'))el.onclick=()=>visit(stopFor(el.dataset.stop))
  $('frontWalk').onclick=()=>{guide.close();jump(viewpoint('front'))}
  $('caseList').innerHTML=propertyIds.map(id=>{const c=cases[id];return '<a href="'+address(id)+'" '+(id===key?'aria-current="page"':'')+'><svg class="houseLine" viewBox="0 0 64 40"><path d="'+houses[id]+'"/></svg><span class="itemName"><strong>'+c.title+'</strong><small>'+c.city+' · '+c.month.slice(-4)+'</small></span>'+(id===key?svg('check'):'')+'</a>'}).join('')
